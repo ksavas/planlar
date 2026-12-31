@@ -1,10 +1,10 @@
-const CACHE_NAME = "planlar-offline-v8";
+const CACHE_NAME = "planlar-offline-v9";
 const PRECACHE_URLS = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then((cache) => cache.addAll(PRECACHE_URLS.map((u) => new Request(u, { cache: "reload" }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -24,8 +24,11 @@ self.addEventListener("fetch", (event) => {
   // Never intercept cross-origin requests (e.g. api.github.com)
   if (url.origin !== self.location.origin) return;
 
+  // Bypass GitHub Pages 10-min HTTP max-age when online via cache: "no-cache" (ETag revalidation)
+  const freshReq = new Request(req, { cache: "no-cache" });
+
   event.respondWith(
-    fetch(req)
+    fetch(freshReq)
       .then((res) => {
         if (res && res.ok) {
           const copy = res.clone();

@@ -1419,6 +1419,7 @@
               <span>Yazdırılan Arşivler</span>
               <span id="archiveCountBadge">0</span>
             </button>
+            <button type="button" class="menu-item" id="btnForceUpdate">Uygulamayı Güncelle</button>
             <div class="menu-sep"></div>
             <button type="button" class="menu-item" id="btnExport">JSON Yedekle</button>
             <button type="button" class="menu-item" id="btnImport">JSON İçe Aktar</button>
@@ -3625,6 +3626,24 @@
       document.getElementById("archiveModal").classList.add("open");
     });
 
+    document.getElementById("btnForceUpdate").addEventListener("click", async () => {
+      document.getElementById("menuDropdown").classList.remove("open");
+      showToast("Güncelleme kontrol ediliyor...");
+      try {
+        if ("caches" in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+        if ("serviceWorker" in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.update().catch(() => {})));
+        }
+      } catch {}
+      const url = new URL(location.href);
+      url.searchParams.set("_v", String(Date.now()));
+      location.replace(url.toString());
+    });
+
     document.getElementById("btnExport").addEventListener("click", () => {
       document.getElementById("menuDropdown").classList.remove("open");
       const blob = new Blob([JSON.stringify(getSyncPayload(), null, 2)], { type: "application/json" });
@@ -3762,9 +3781,17 @@
     if (isSyncConfigured()) {
       pullFromGist({ silent: true });
     }
+    let swReg = null;
     if (typeof navigator !== "undefined" && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+        .then((reg) => { swReg = reg; })
+        .catch(() => {});
     }
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && swReg) {
+        swReg.update().catch(() => {});
+      }
+    });
   </script>
 </body>
 </html>
