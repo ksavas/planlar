@@ -3680,6 +3680,10 @@
           await Promise.all(regs.map(r => r.update().catch(() => {})));
         }
       } catch {}
+      if (location.protocol === "file:") {
+        location.reload();
+        return;
+      }
       const url = new URL(location.href);
       url.searchParams.set("_v", String(Date.now()));
       location.replace(url.toString());
@@ -3816,6 +3820,14 @@
 
     if (typeof navigator !== "undefined" && navigator.storage && typeof navigator.storage.persist === "function") {
       navigator.storage.persist().catch(() => {});
+    }
+
+    if (location.protocol !== "file:" && location.search && location.search.includes("_v=")) {
+      try {
+        const cleanUrl = new URL(location.href);
+        cleanUrl.searchParams.delete("_v");
+        history.replaceState(null, "", cleanUrl.toString());
+      } catch {}
     }
 
     ensureDefaultDailyTasks();
