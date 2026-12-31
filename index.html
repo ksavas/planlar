@@ -61,6 +61,10 @@
       box-sizing: border-box;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     html {
       margin: 0;
       padding: 0;
@@ -1291,18 +1295,14 @@
       </button>
     </nav>
 
-    <div class="a4-strip" id="a4Strip" title="Günlük (ön yüz) ve Genel (arka yüz) için tahmini A4 doluluk oranı">
+    <div class="a4-strip" id="a4Strip" title="Aktif planın arkalı-önlü (2 sayfa) A4 doluluk oranı">
       <div class="a4-meters">
         <div class="a4-meter">
-          <span>Ön yüz (Günlük):</span>
-          <div class="a4-bar"><div class="a4-bar-fill" id="barFront"></div></div>
-          <strong id="pctFront">0%</strong>
+          <span id="a4SheetLabel">Günlük A4 (Arkalı Önlü):</span>
+          <div class="a4-bar"><div class="a4-bar-fill" id="barTotal"></div></div>
+          <strong id="pctTotal">0%</strong>
         </div>
-        <div class="a4-meter">
-          <span>Arka yüz (Genel):</span>
-          <div class="a4-bar"><div class="a4-bar-fill" id="barBack"></div></div>
-          <strong id="pctBack">0%</strong>
-        </div>
+        <span class="card-sub" id="a4FacesDetail">Ön yüz: 0% · Arka yüz: 0%</span>
       </div>
       <span class="a4-status" id="a4Status">A4 arkalı önlü doluluk</span>
     </div>
@@ -1337,36 +1337,28 @@
         <div class="summary-box">
           <div class="s-label">Sayfa 1 · Ön Yüz</div>
           <div class="s-val" id="modalFrontPct">0%</div>
-          <div class="s-sub" id="modalFrontSub">Günlük Yapılacaklar</div>
+          <div class="s-sub" id="modalFrontSub">1. sayfa doluluğu</div>
         </div>
         <div class="summary-box">
           <div class="s-label">Sayfa 2 · Arka Yüz</div>
           <div class="s-val" id="modalBackPct">0%</div>
-          <div class="s-sub" id="modalBackSub">Genel Plan</div>
+          <div class="s-sub" id="modalBackSub">2. sayfa doluluğu</div>
         </div>
       </div>
 
       <div class="opt-list">
         <label class="opt-row">
-          <input type="checkbox" id="optDuplex" />
-          <span>Arkalı önlü sayfa ayır (Sayfa 1: Günlük · Sayfa 2: Genel)</span>
-        </label>
-        <label class="opt-row">
           <input type="checkbox" id="optBlankLines" />
-          <span>Sayfa altındaki boşluğa elle eklemek için boş satır çizgileri koy</span>
-        </label>
-        <label class="opt-row">
-          <input type="checkbox" id="optIncludeLongTerm" />
-          <span>Uzun Vade Plan'ı da ekle (Sayfa 3+)</span>
+          <span>Kağıdın kalan boş kısmına elle yazmak için satır çizgileri koy</span>
         </label>
       </div>
 
-      <div class="tip-box">
+      <div class="tip-box" id="printTipBox">
         Yazdırma her zaman <strong>sade beyaz kağıt + siyah yazı</strong> görünümünde çıkar. Kırtasiyede çıktı almak için yazıcı olarak <strong>"PDF olarak kaydet"</strong> seçip arkalı-önlü yazdırabilirsin.
       </div>
 
       <div class="modal-actions">
-        <button type="button" class="btn" id="btnArchiveAfterPrint" title="Bu kağıdı arşive kaydeder, tamamlananları temizler ve yeni boş kağıda geçer">Arşivle &amp; Yeni Kağıt</button>
+        <button type="button" class="btn" id="btnArchiveAfterPrint" title="Yalnızca bu planın kağıdını arşive kaydeder, tamamlananları temizler ve yeni kağıda geçer">Arşivle &amp; Yeni Kağıt</button>
         <button type="button" class="btn btn-primary" id="btnDoPrint">PDF Kaydet / Yazdır</button>
       </div>
     </div>
@@ -1586,7 +1578,11 @@
     let undoSnapshot = null;
     let toastTimer = null;
     let lastKnownTodayKey = getTodayKey();
-    let lastMeasure = { frontPct: 0, backPct: 0, frontItems: 0, backItems: 0, frontFreePx: 0, backFreePx: 0 };
+    let activePrintKind = "daily";
+    let lastMeasure = {
+      daily: { totalPct: 0, frontPct: 0, backPct: 0, items: 0, freePx: 0 },
+      general: { totalPct: 0, frontPct: 0, backPct: 0, items: 0, freePx: 0 }
+    };
 
     function saveSyncConfig() {
       try {
@@ -2424,7 +2420,7 @@
         html: `
           <div class="print-page-header">
             <span class="print-page-title">GÜNLÜK YAPILACAKLAR</span>
-            <span class="print-page-meta">${escapeHtml(rangeText)} · Ön Yüz</span>
+            <span class="print-page-meta">${escapeHtml(rangeText)}</span>
           </div>
           ${body}
         `
@@ -2472,52 +2468,6 @@
         html: `
           <div class="print-page-header">
             <span class="print-page-title">GENEL PLAN</span>
-            <span class="print-page-meta">${escapeHtml(formatDateShort(getTodayKey()))} · Arka Yüz</span>
-          </div>
-          ${body}
-        `
-      };
-    }
-
-    function buildLongTermPrintInner(longArr) {
-      const items = Array.isArray(longArr) ? longArr : [];
-      const active = items.filter(i => !i.done);
-      const done = items.filter(i => i.done);
-
-      const renderPrintList = (arr) => `<ul class="print-list">
-        ${arr.map(item => `
-          <li class="print-item ${item.done ? "done" : ""} ${item.important ? "important" : ""}">
-            ${printCheckboxSvg(item.done)}
-            <span class="print-text">
-              ${escapeHtml(item.text)}
-              ${Array.isArray(item.subitems) && item.subitems.length
-                ? `<ul class="print-sublist">${item.subitems.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>`
-                : ""}
-            </span>
-          </li>
-        `).join("")}
-      </ul>`;
-
-      let body = "";
-      if (!items.length) {
-        body = `<div class="print-empty">Uzun vade planında madde yok.</div>`;
-      } else {
-        if (active.length) body += renderPrintList(active);
-        if (done.length) {
-          body += `
-            <div class="print-day-block" style="margin-top:10px;">
-              <div class="print-day-title">Tamamlananlar (${done.length})</div>
-              ${renderPrintList(done)}
-            </div>
-          `;
-        }
-      }
-
-      return {
-        totalItems: items.length,
-        html: `
-          <div class="print-page-header">
-            <span class="print-page-title">GENEL UZUN VADE PLAN</span>
             <span class="print-page-meta">${escapeHtml(formatDateShort(getTodayKey()))}</span>
           </div>
           ${body}
@@ -2525,98 +2475,116 @@
       };
     }
 
+    function calcDuplexMetrics(contentH, maxPageH, itemCount) {
+      const duplexH = maxPageH * 2;
+      if (!itemCount || contentH <= 0) {
+        return { totalPct: 0, frontPct: 0, backPct: 0, items: 0, freePx: duplexH };
+      }
+      const totalPct = Math.round((contentH / duplexH) * 100);
+      const frontPct = Math.min(100, Math.round((contentH / maxPageH) * 100));
+      const backPct = contentH <= maxPageH ? 0 : Math.round(((contentH - maxPageH) / maxPageH) * 100);
+      const freePx = Math.max(0, duplexH - contentH);
+      return { totalPct, frontPct, backPct, items: itemCount, freePx };
+    }
+
     function measureA4Fill() {
       const refEl = document.getElementById("a4HeightRef");
       const mFront = document.getElementById("measureFront");
       const mBack = document.getElementById("measureBack");
-      const maxH = refEl.getBoundingClientRect().height || 1016;
+      const maxPageH = refEl.getBoundingClientRect().height || 1016;
 
-      const front = buildDailyPrintInner(state.daily);
-      const back = buildGeneralPrintInner(state.general);
+      const dailyBuilt = buildDailyPrintInner(state.daily);
+      const generalBuilt = buildGeneralPrintInner(state.general);
 
-      mFront.innerHTML = front.html;
-      mBack.innerHTML = back.html;
+      mFront.innerHTML = dailyBuilt.html;
+      mBack.innerHTML = generalBuilt.html;
 
-      const frontH = front.totalItems ? mFront.getBoundingClientRect().height : 0;
-      const backH = back.totalItems ? mBack.getBoundingClientRect().height : 0;
-
-      const frontPct = Math.round((frontH / maxH) * 100);
-      const backPct = Math.round((backH / maxH) * 100);
+      const dailyH = dailyBuilt.totalItems ? mFront.getBoundingClientRect().height : 0;
+      const generalH = generalBuilt.totalItems ? mBack.getBoundingClientRect().height : 0;
 
       lastMeasure = {
-        frontPct,
-        backPct,
-        frontItems: front.totalItems,
-        backItems: back.totalItems,
-        frontFreePx: Math.max(0, maxH - mFront.getBoundingClientRect().height),
-        backFreePx: Math.max(0, maxH - mBack.getBoundingClientRect().height)
+        daily: calcDuplexMetrics(dailyH, maxPageH, dailyBuilt.totalItems),
+        general: calcDuplexMetrics(generalH, maxPageH, generalBuilt.totalItems)
       };
 
-      updateA4Bar(frontPct, backPct);
+      updateA4Bar();
     }
 
-    function updateA4Bar(frontPct, backPct) {
+    function updateA4Bar() {
       const strip = document.getElementById("a4Strip");
-      const barFront = document.getElementById("barFront");
-      const barBack = document.getElementById("barBack");
-      const pctFrontEl = document.getElementById("pctFront");
-      const pctBackEl = document.getElementById("pctBack");
+      const printBtn = document.getElementById("btnOpenPrint");
+      const isPrintableTab = state.activeTab === "daily" || state.activeTab === "general";
+
+      strip.hidden = !isPrintableTab;
+      printBtn.hidden = !isPrintableTab;
+
+      if (!isPrintableTab) return;
+
+      const kind = state.activeTab;
+      const m = lastMeasure[kind];
+      const titlePrefix = kind === "daily" ? "Günlük A4 (Arkalı Önlü):" : "Genel A4 (Arkalı Önlü):";
+      printBtn.textContent = kind === "daily" ? "Günlük PDF / Yazdır" : "Genel PDF / Yazdır";
+
+      document.getElementById("a4SheetLabel").textContent = titlePrefix;
+      document.getElementById("pctTotal").textContent = `${m.totalPct}%`;
+      document.getElementById("a4FacesDetail").textContent = `Ön yüz: ${m.frontPct}% · Arka yüz: ${m.backPct}%`;
+
+      const bar = document.getElementById("barTotal");
+      bar.style.width = `${Math.min(100, m.totalPct)}%`;
+      bar.className = "a4-bar-fill" + (m.totalPct > 100 ? " over" : m.totalPct >= 85 ? " full" : "");
+
       const statusEl = document.getElementById("a4Status");
-
-      pctFrontEl.textContent = `${frontPct}%`;
-      pctBackEl.textContent = `${backPct}%`;
-
-      barFront.style.width = `${Math.min(100, frontPct)}%`;
-      barBack.style.width = `${Math.min(100, backPct)}%`;
-
-      barFront.className = "a4-bar-fill" + (frontPct > 100 ? " over" : frontPct >= 80 ? " full" : "");
-      barBack.className = "a4-bar-fill" + (backPct > 100 ? " over" : backPct >= 80 ? " full" : "");
-
       strip.classList.remove("ready", "overflow");
       statusEl.className = "a4-status";
 
-      if (frontPct > 100 || backPct > 100) {
+      if (m.totalPct > 100) {
         strip.classList.add("overflow");
         statusEl.classList.add("over");
-        statusEl.textContent = "1 A4 yüzünü aşıyor — PDF alıp arşive kaldırabilirsin";
-      } else if (frontPct >= 80 || backPct >= 80) {
+        statusEl.textContent = "1 arkalı-önlü A4'ü (2 sayfayı) aşıyor — PDF alıp yeni kağıda geç";
+      } else if (m.totalPct >= 85) {
         strip.classList.add("ready");
         statusEl.classList.add("ready");
-        statusEl.textContent = "A4 kağıt dolmak üzere · PDF çıkarmaya hazır";
+        statusEl.textContent = "Arkalı önlü A4 dolmak üzere · PDF çıkarmaya hazır";
       } else {
-        statusEl.textContent = "A4 arkalı önlü doluluk";
+        statusEl.textContent = `${m.items} madde · ayrı arkalı-önlü A4`;
       }
     }
 
-    function buildPrintMarkup(customData = null) {
+    function buildPrintMarkup(kindOverride = null, customData = null) {
       measureA4Fill();
-      const dailySrc = customData ? customData.daily : state.daily;
-      const generalSrc = customData ? customData.general : state.general;
-      const opts = state.printOpts;
+      const kind = kindOverride || state.activeTab;
 
-      const front = buildDailyPrintInner(dailySrc);
-      const back = buildGeneralPrintInner(generalSrc);
-      const frontBlanks = !customData && opts.blankLines ? buildBlankRows(lastMeasure.frontFreePx) : "";
-      const backBlanks = !customData && opts.blankLines ? buildBlankRows(lastMeasure.backFreePx) : "";
-
-      const breakCls = opts.duplex ? "break-after" : "";
-      let html = `
-        <section class="print-page ${breakCls}">
-          ${front.html}
-          ${frontBlanks}
-        </section>
-        <section class="print-page ${!customData && opts.includeLongTerm ? "break-after" : ""}" style="${opts.duplex ? "" : "margin-top:16px;"}">
-          ${back.html}
-          ${backBlanks}
-        </section>
-      `;
-
-      if (!customData && opts.includeLongTerm) {
-        const lt = buildLongTermPrintInner(state.longTerm);
-        html += `<section class="print-page">${lt.html}</section>`;
+      if (kind !== "daily" && kind !== "general") {
+        document.getElementById("printArea").innerHTML = `
+          <section class="print-page">
+            <div class="print-empty">Uzun Vade Plan yazdırmaya kapalıdır. Günlük Plan veya Genel Plan sekmesinden ayrı A4 PDF çıkarabilirsin.</div>
+          </section>
+        `;
+        return;
       }
 
-      document.getElementById("printArea").innerHTML = html;
+      const opts = state.printOpts;
+      if (kind === "daily") {
+        const src = customData ? customData.daily : state.daily;
+        const built = buildDailyPrintInner(src);
+        const blanks = !customData && opts.blankLines ? buildBlankRows(lastMeasure.daily.freePx) : "";
+        document.getElementById("printArea").innerHTML = `
+          <section class="print-page">
+            ${built.html}
+            ${blanks}
+          </section>
+        `;
+      } else {
+        const src = customData ? customData.general : state.general;
+        const built = buildGeneralPrintInner(src);
+        const blanks = !customData && opts.blankLines ? buildBlankRows(lastMeasure.general.freePx) : "";
+        document.getElementById("printArea").innerHTML = `
+          <section class="print-page">
+            ${built.html}
+            ${blanks}
+          </section>
+        `;
+      }
     }
 
     function renderMain() {
@@ -2635,19 +2603,23 @@
         }
       }
       measureA4Fill();
+      buildPrintMarkup();
     }
 
     function openPrintModal() {
+      if (state.activeTab !== "daily" && state.activeTab !== "general") return;
+      activePrintKind = state.activeTab;
       measureA4Fill();
-      document.getElementById("modalFrontPct").textContent = `${lastMeasure.frontPct}%`;
-      document.getElementById("modalFrontSub").textContent = `Günlük · ${lastMeasure.frontItems} madde`;
-      document.getElementById("modalBackPct").textContent = `${lastMeasure.backPct}%`;
-      document.getElementById("modalBackSub").textContent = `Genel · ${lastMeasure.backItems} madde`;
+      const m = lastMeasure[activePrintKind];
+      const name = activePrintKind === "daily" ? "Günlük Plan" : "Genel Plan";
 
-      document.getElementById("optDuplex").checked = Boolean(state.printOpts.duplex);
+      document.getElementById("printModalTitle").textContent = `${name} — A4 Arkalı Önlü PDF`;
+      document.getElementById("modalFrontPct").textContent = `${m.frontPct}%`;
+      document.getElementById("modalFrontSub").textContent = `${name} · 1. sayfa`;
+      document.getElementById("modalBackPct").textContent = `${m.backPct}%`;
+      document.getElementById("modalBackSub").textContent = `Toplam arkalı önlü: ${m.totalPct}% (${m.items} madde)`;
+
       document.getElementById("optBlankLines").checked = Boolean(state.printOpts.blankLines);
-      document.getElementById("optIncludeLongTerm").checked = Boolean(state.printOpts.includeLongTerm);
-
       document.getElementById("printModal").classList.add("open");
     }
 
@@ -2658,13 +2630,24 @@
         return;
       }
       box.innerHTML = state.archives.map(ar => {
-        const dCount = Object.values(ar.daily || {}).reduce((a, arr) => a + (arr ? arr.length : 0), 0);
-        const gCount = (ar.general || []).length;
+        const kind = ar.kind || (ar.daily && !ar.general ? "daily" : ar.general && !ar.daily ? "general" : "legacy");
+        let metaText = "";
+        if (kind === "daily") {
+          const dCount = Object.values(ar.daily || {}).reduce((a, arr) => a + (arr ? arr.length : 0), 0);
+          metaText = `Günlük A4 · ${dCount} madde`;
+        } else if (kind === "general") {
+          const gCount = (ar.general || []).length;
+          metaText = `Genel A4 · ${gCount} madde`;
+        } else {
+          const dCount = Object.values(ar.daily || {}).reduce((a, arr) => a + (arr ? arr.length : 0), 0);
+          const gCount = (ar.general || []).length;
+          metaText = `Günlük: ${dCount} · Genel: ${gCount} madde`;
+        }
         return `
           <div class="archive-item">
             <div>
               <strong>${escapeHtml(ar.label)}</strong>
-              <span>Günlük: ${dCount} madde · Genel: ${gCount} madde</span>
+              <span>${escapeHtml(metaText)}</span>
             </div>
             <div style="display:flex; gap:6px;">
               <button type="button" class="btn" data-print-archive="${ar.id}">Yazdır</button>
@@ -2755,10 +2738,8 @@
         return;
       }
 
-      if (e.target.id === "optDuplex" || e.target.id === "optBlankLines" || e.target.id === "optIncludeLongTerm") {
-        state.printOpts.duplex = document.getElementById("optDuplex").checked;
+      if (e.target.id === "optBlankLines") {
         state.printOpts.blankLines = document.getElementById("optBlankLines").checked;
-        state.printOpts.includeLongTerm = document.getElementById("optIncludeLongTerm").checked;
         saveState();
       }
     });
@@ -3028,7 +3009,8 @@
       if (printArcId) {
         const ar = state.archives.find(a => a.id === printArcId);
         if (ar) {
-          buildPrintMarkup({ daily: ar.daily, general: ar.general });
+          const kind = ar.kind || (ar.daily && !ar.general ? "daily" : "general");
+          buildPrintMarkup(kind, ar);
           document.getElementById("archiveModal").classList.remove("open");
           window.print();
         }
@@ -3113,55 +3095,72 @@
     document.getElementById("btnOpenPrint").addEventListener("click", openPrintModal);
 
     document.getElementById("btnDoPrint").addEventListener("click", () => {
-      buildPrintMarkup();
+      buildPrintMarkup(activePrintKind);
       document.getElementById("printModal").classList.remove("open");
       setTimeout(() => window.print(), 60);
     });
 
     document.getElementById("btnArchiveAfterPrint").addEventListener("click", () => {
-      const hasDaily = Object.keys(state.daily).some(k => getDayList(k).length > 0);
-      const hasGeneral = state.general.length > 0;
-      if (!hasDaily && !hasGeneral) {
-        showToast("Arşivlenecek madde yok.");
-        return;
-      }
-      if (!confirm("Mevcut Günlük ve Genel kağıt arşive kaydedilsin mi? Tamamlanan maddeler temizlenir, tamamlanmayanlar yeni kağıtta kalır.")) {
-        return;
-      }
-
-      const snap = cloneState();
-      const dailyKeys = Object.keys(state.daily).filter(k => getDayList(k).length > 0).sort();
-      const label = dailyKeys.length > 1
-        ? `${formatDateShort(dailyKeys[0])} – ${formatDateShort(dailyKeys[dailyKeys.length - 1])}`
-        : formatDateShort(getTodayKey());
-
-      state.archives.unshift({
-        id: makeId("arc"),
-        createdAt: Date.now(),
-        label,
-        daily: JSON.parse(JSON.stringify(state.daily)),
-        general: JSON.parse(JSON.stringify(state.general))
-      });
-
-      // Keep unfinished tasks on the new sheet; remove completed tasks & completed past days
-      const todayKey = getTodayKey();
-      const nextDaily = {};
-      for (const k of Object.keys(state.daily)) {
-        const unfinished = getDayList(k).filter(i => !i.done);
-        if (!unfinished.length) continue;
-        if (k < todayKey) {
-          nextDaily[todayKey] = (nextDaily[todayKey] || []).concat(unfinished);
-        } else {
-          nextDaily[k] = (nextDaily[k] || []).concat(unfinished);
+      if (activePrintKind === "daily") {
+        const hasDaily = Object.keys(state.daily).some(k => getDayList(k).length > 0);
+        if (!hasDaily) {
+          showToast("Arşivlenecek günlük madde yok.");
+          return;
         }
-      }
-      state.daily = nextDaily;
-      state.general = state.general.filter(i => !i.done);
+        if (!confirm("Yalnızca Günlük Plan kağıdı arşive kaydedilsin mi? Günlükteki tamamlanan maddeler temizlenir, tamamlanmayanlar yeni kağıtta kalır (Genel Plan'a dokunulmaz).")) {
+          return;
+        }
+        const snap = cloneState();
+        const dailyKeys = Object.keys(state.daily).filter(k => getDayList(k).length > 0).sort();
+        const rangeLabel = dailyKeys.length > 1
+          ? `${formatDateShort(dailyKeys[0])} – ${formatDateShort(dailyKeys[dailyKeys.length - 1])}`
+          : formatDateShort(getTodayKey());
 
-      saveState();
-      document.getElementById("printModal").classList.remove("open");
-      renderMain();
-      showToast("Kağıt arşive alındı, yeni kağıt hazır.", snap);
+        state.archives.unshift({
+          id: makeId("arc"),
+          kind: "daily",
+          createdAt: Date.now(),
+          label: `Günlük · ${rangeLabel}`,
+          daily: JSON.parse(JSON.stringify(state.daily))
+        });
+
+        const todayKey = getTodayKey();
+        const nextDaily = {};
+        for (const k of Object.keys(state.daily)) {
+          const unfinished = getDayList(k).filter(i => !i.done);
+          if (!unfinished.length) continue;
+          if (k < todayKey) nextDaily[todayKey] = (nextDaily[todayKey] || []).concat(unfinished);
+          else nextDaily[k] = (nextDaily[k] || []).concat(unfinished);
+        }
+        state.daily = nextDaily;
+
+        saveState();
+        document.getElementById("printModal").classList.remove("open");
+        renderMain();
+        showToast("Günlük A4 arşive alındı, yeni kağıt hazır.", snap);
+      } else if (activePrintKind === "general") {
+        if (!state.general.length) {
+          showToast("Arşivlenecek genel plan maddesi yok.");
+          return;
+        }
+        if (!confirm("Yalnızca Genel Plan kağıdı arşive kaydedilsin mi? Genel Plandaki tamamlanan maddeler temizlenir, tamamlanmayanlar yeni kağıtta kalır (Günlük Plan'a dokunulmaz).")) {
+          return;
+        }
+        const snap = cloneState();
+        state.archives.unshift({
+          id: makeId("arc"),
+          kind: "general",
+          createdAt: Date.now(),
+          label: `Genel · ${formatDateShort(getTodayKey())}`,
+          general: JSON.parse(JSON.stringify(state.general))
+        });
+        state.general = state.general.filter(i => !i.done);
+
+        saveState();
+        document.getElementById("printModal").classList.remove("open");
+        renderMain();
+        showToast("Genel A4 arşive alındı, yeni kağıt hazır.", snap);
+      }
     });
 
     document.getElementById("btnOpenArchive").addEventListener("click", () => {
@@ -3237,13 +3236,12 @@
 
     window.addEventListener("beforeprint", () => {
       if (!document.getElementById("printArea").innerHTML.trim()) {
-        buildPrintMarkup();
+        buildPrintMarkup(state.activeTab);
       }
     });
 
     window.addEventListener("afterprint", () => {
-      // Refresh printArea for next Ctrl+P
-      buildPrintMarkup();
+      buildPrintMarkup(state.activeTab);
     });
 
     // Auto-rollover at midnight + auto-pull when returning to tab / iPhone app
