@@ -1500,6 +1500,10 @@
       return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
     }
 
+    function isOffline() {
+      return typeof navigator !== "undefined" && navigator.onLine === false;
+    }
+
     function updateSyncIndicator() {
       const dot = document.getElementById("syncDot");
       const label = document.getElementById("syncBtnLabel");
@@ -1513,7 +1517,11 @@
         return;
       }
 
-      if (syncRuntime.status === "busy") {
+      if (isOffline() || syncRuntime.status === "offline") {
+        dot.classList.add("warn");
+        label.textContent = syncCfg.dirty ? "Çevrimdışı •" : "Çevrimdışı";
+        btn.title = "İnternet yok — değişiklikler yerelde saklanır, internet gelince otomatik senkronlanır";
+      } else if (syncRuntime.status === "busy") {
         dot.classList.add("busy");
         label.textContent = "Senkron...";
         btn.title = "GitHub Gist ile senkronlanıyor";
@@ -1715,10 +1723,16 @@
       }
     }
 
-    async function pullFromGist({ silent = false } = {}) {
+    async function pullFromGist({ silent = false, forceCheck = false } = {}) {
       if (!isSyncConfigured() || syncBusy) return;
+      if (isOffline()) {
+        syncRuntime = { ...syncRuntime, status: "offline", error: "" };
+        updateSyncIndicator();
+        if (!silent) showToast("Çevrimdışısın — internet gelince otomatik senkronlanacak.");
+        return;
+      }
       const now = Date.now();
-      if (silent && now - lastPullAttempt < 5000) return;
+      if (silent && !forceCheck && now - lastPullAttempt < 5000) return;
       lastPullAttempt = now;
 
       syncBusy = true;
@@ -1741,7 +1755,7 @@
           }
         } else if (syncCfg.dirty) {
           await patchGist(syncCfg.gistId);
-          if (!silent) showToast("Değişiklikler buluta gönderildi.");
+          showToast("Çevrimdışı değişiklikler senkronlandı.");
         } else {
           syncCfg.lastSyncAt = Date.now();
           syncRuntime = { status: "ok", error: "", conflictRemote: null };
@@ -1749,8 +1763,12 @@
           if (!silent) showToast("Zaten güncel.");
         }
       } catch (err) {
-        syncRuntime = { status: "err", error: err.message || "Senkron hatası.", conflictRemote: null };
-        if (!silent) showToast("Senkron hatası: " + syncRuntime.error);
+        if (isOffline()) {
+          syncRuntime = { status: "offline", error: "", conflictRemote: null };
+        } else {
+          syncRuntime = { status: "err", error: err.message || "Senkron hatası.", conflictRemote: null };
+          if (!silent) showToast("Senkron hatası: " + syncRuntime.error);
+        }
       } finally {
         syncBusy = false;
         updateSyncIndicator();
@@ -1763,6 +1781,11 @@
     async function pushToGist({ force = false } = {}) {
       if (!isSyncConfigured() || syncBusy) return;
       clearTimeout(pushTimer);
+      if (isOffline()) {
+        syncRuntime = { ...syncRuntime, status: "offline", error: "" };
+        updateSyncIndicator();
+        return;
+      }
       syncBusy = true;
       syncRuntime = { ...syncRuntime, status: "busy", error: "" };
       updateSyncIndicator();
@@ -1779,7 +1802,11 @@
         }
         await patchGist(syncCfg.gistId);
       } catch (err) {
-        syncRuntime = { status: "err", error: err.message || "Buluta yazılamadı.", conflictRemote: null };
+        if (isOffline()) {
+          syncRuntime = { status: "offline", error: "", conflictRemote: null };
+        } else {
+          syncRuntime = { status: "err", error: err.message || "Buluta yazılamadı.", conflictRemote: null };
+        }
       } finally {
         syncBusy = false;
         updateSyncIndicator();
@@ -3009,8 +3036,19 @@
       checkDayRollover();
       pullFromGist({ silent: true });
     });
+    window.addEventListener("online", () => {
+      if (isSyncConfigured()) {
+        pullFromGist({ silent: true, forceCheck: true });
+      }
+    });
+    window.addEventListener("offline", () => {
+      if (isSyncConfigured()) {
+        syncRuntime = { ...syncRuntime, status: "offline", error: "" };
+        updateSyncIndicator();
+      }
+    });
     window.addEventListener("pagehide", () => {
-      if (isSyncConfigured() && syncCfg.dirty) {
+      if (isSyncConfigured() && syncCfg.dirty && !isOffline()) {
         try {
           const body = JSON.stringify({
             description: GIST_DESCRIPTION,
@@ -3038,6 +3076,9 @@
     updateSyncIndicator();
     if (isSyncConfigured()) {
       pullFromGist({ silent: true });
+    }
+    if (typeof navigator !== "undefined" && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
   </script>
 </body>
