@@ -1,0 +1,3044 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Planlar" />
+  <meta name="theme-color" content="#0b0e14" />
+  <title>Planlar — Günlük · Genel · Uzun Vade</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121620'/%3E%3Cpath d='M19 33l9 9 18-20' fill='none' stroke='%236aa6ff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFuUlEQVR42u3dy2tUZxiA8fwNLQZvIdEOGXQam8ZoNINpZ0hIQoZEOyQ1aRp1wtQaAjYMWKnYopSgiCglGCVIJUgWQhZCBRcFF10IFoQuXBRcdCF0IXThQnBR2hcGpDSmnct7znd74EEkDsGT/HLmfOfypuGtxhaiN9bAl4DAQeAgcBA4CBwEDgIHgYPAQeAgAgeBg8BB4CBwEDgIHAQOAgeBgwgcBA4CB4GDwEHgIHAQOAgcBA4icBA4CBwEDgIHgYPAQeAgcBA4CBxE4CBwEDgIHAQOAgeBg8BBddX8brZjqJQpLA7OreZO/SB/yt/lI/JxcITb1mQ6PX5h9NufZ1b+Wpt8XP5VXgOO4EruH5P9xBtZ/DN5jbwSHGHJ+Oibn/5XRjl5pSkf4Ii7be0Dw6fvVyjj9f7DyPsLOOI9zmjtHjh5pyoZ5eT4Axw+19iUyhaXapBRPj6Nf/0Cjvg6MHn5xO0/a8MhyfoWHH7Wlf96eumPmmVImcIiODzs/cEvPv3ut3pkSINzq+DwrdSHxw5f+KVOGeU1Czi8qrUrX/kpDfYcAdXS1ps7dU9FBsccXrU5sbd/dkVLBqsVf9qwJZmZvq4og/Mc/pSeuHh8+ZUiDs6QetKeg2cKN54ryuDaiie1989OXnmqKCN/7iFXZX1oZ8/U2PxjRRnjl560ZYvcz+F8ic6RQ2cfKMo4svBsd65kcIvAoXQraCozVLqrKKN488W+0fPcQ+p8m7Z39M0sK8qQeqaucoOx8729MfHBsQVdGb2ff7+x+T1wOF/3x/Of3XqpKGNwbrVpxwGeW3G+zuEvj177XVHGyFc/vtOR46Em59vVd+KTy7+qniN/tCM9wRNvziffRfleKsoQZ6LNqm0ERy3Jnl/2/4oy5L1J3qFs20xwVJ0cLcoxo6IMOZ6Vo1oLtxQc1SUrTFln6i5cZSUs62FwOF/P1FVdGX0zy5u2d9i5seCoon2j54s3XyjKGCrdbU5lrN1ecFTa7lzpyMIzRRmHzj5IdI7YvMngqKi2bHH80hNFGWPzj3f2TFm+1RbhsHbGTXL/WP7cQ0UZk1eetvfP2v8jYQUOm2fc1DAx4b8r3Hi+5+AZJ/aX5nHYPOOm5okJ63V8+VV64qIrb6YNxmVUNeMmzksP9UxMWPfBpOnrG7YkwVHRu0kl+wxTPuqcmLC2/tmVzYm9Dh2Gm8QhRxI1fInj8VH/xIQ1b4v3Wtp63VqjNRhcm6x3BGrch8rEhH/9h1u78s4t4I3hkDVqnV/uiHxoTUx4nXw2+Zwunt0xhiNTWKz/x1Hdh+LEhHKyB5L9kKOn/ozhULnqretDd2KCJEctcuzi7nlhYziqXadE7UN9YoKsdGS94/RFA7f3HFo+1CcmSNniUmNTChxmjjkUfahPTBg4eWdra7frlxtdXa0o+lCfmDB8+v629gEPrkU7eZ5D0YdPExM4Q6rpw7OJCaFfW1H04d/EhKCvyir68HJigof3c8h3MWYfvk5M8PNOsDh9eDwxwdt7SGPz4fHEBJ9vMI7Bh98TEzx/NCFSH95PTPD/uZXofHg/MSGIh5oi8uH9xIRQnniz2Ye1ExMCehzSWh/WTkwI61lZC33YPDEhuAeprfJh+cSEEJ+yt8SH/RMTAh3BYNyHExMTwp3PYdCHKxMTwsVhyodDExOCxhG/D7cmJoSOI2Yfbk1MAEd8PpybmACOmHy4ODEBHHH4cHRiAjgi9+HuxARwROvD6YkJ4IjQh+sTE8ARlQ8PJiaAIyofHkxMAEckPvyYmAAOfR/eTEwAh7IPeaU3ExPAUenz2dbOUweH+Wz+TQzgsCJrf4cLOAgcBA4CBxE4CBwEDgIHgYPAQeAgcBA4CBwEDr4EBA4CB4GDwEHgIHAQOAgcBA4CBxE4CBwEDgIHgYPAQeAgcBA4CBxE4CBwEDgIHAQOAgeBg8BB4CBwEIGDwEHV9ze67wuvKiRFOwAAAABJRU5ErkJggg==" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121620;
+      --surface-2: #171c28;
+      --hover: #1c2231;
+      --border: #232a3b;
+      --border-strong: #343f58;
+      --text: #e6ebf5;
+      --text-2: #a5b0c7;
+      --muted: #6e7994;
+      --accent: #6aa6ff;
+      --accent-soft: rgba(106, 166, 255, 0.13);
+      --done: #4ade80;
+      --done-soft: rgba(74, 222, 128, 0.12);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    :root.light,
+    body.light {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-2: #f1f3f6;
+      --hover: #eceff4;
+      --border: #e2e6ee;
+      --border-strong: #cbd2df;
+      --text: #111827;
+      --text-2: #4b5563;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --done: #16a34a;
+      --done-soft: rgba(22, 163, 74, 0.1);
+      --warn: #b45309;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      transition: background-color 0.15s ease;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    button, input, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    /* ── Layout ── */
+    .app-shell {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: calc(18px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(64px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));
+    }
+
+    /* ── Top Header ── */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-date {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+    }
+
+    .btn:hover {
+      background: var(--hover);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--accent-soft);
+      border-color: rgba(106, 166, 255, 0.35);
+      color: var(--accent);
+    }
+
+    body.light .btn-primary {
+      border-color: rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .btn-icon {
+      padding: 7px 9px;
+      min-width: 34px;
+      justify-content: center;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .sync-dot.ok { background: var(--done); }
+    .sync-dot.busy { background: var(--accent); animation: syncPulse 1s infinite; }
+    .sync-dot.warn { background: var(--warn); }
+    .sync-dot.err { background: var(--danger); }
+
+    @keyframes syncPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+
+    .field-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .field-input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .field-input:focus {
+      border-color: var(--accent);
+    }
+
+    .field-help {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .field-help a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .field-help a:hover {
+      text-decoration: underline;
+    }
+
+    .sync-banner {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .sync-banner.ok {
+      border-color: rgba(74, 222, 128, 0.4);
+    }
+
+    .sync-banner.warn {
+      border-color: rgba(251, 191, 36, 0.55);
+      background: var(--warn-soft);
+    }
+
+    .sync-banner.err {
+      border-color: rgba(248, 113, 113, 0.5);
+      background: var(--danger-soft);
+    }
+
+    .sync-steps {
+      margin: 0 0 14px;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--text-2);
+      line-height: 1.55;
+    }
+
+    .sync-steps a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .sync-steps a:hover {
+      text-decoration: underline;
+    }
+
+    /* ── Dropdown Menu ── */
+    .menu-wrap {
+      position: relative;
+    }
+
+    .menu-dropdown {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      min-width: 210px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow);
+      padding: 6px;
+      display: none;
+      z-index: 40;
+    }
+
+    .menu-dropdown.open {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .menu-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text-2);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .menu-item:hover {
+      background: var(--hover);
+      color: var(--text);
+    }
+
+    .menu-item.danger:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .menu-sep {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    /* ── Tabs ── */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .tab-count {
+      font-size: 12px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(106, 166, 255, 0.2);
+      color: var(--accent);
+    }
+
+    body.light .tab-btn.active .tab-count {
+      background: rgba(37, 99, 235, 0.15);
+    }
+
+    /* ── A4 Fill Strip ── */
+    .a4-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      color: var(--text-2);
+    }
+
+    .a4-strip.ready {
+      border-color: rgba(74, 222, 128, 0.45);
+    }
+
+    .a4-strip.overflow {
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+
+    .a4-meters {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .a4-meter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .a4-bar {
+      width: 68px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .a4-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    .a4-bar-fill.full {
+      background: var(--done);
+    }
+
+    .a4-bar-fill.over {
+      background: var(--warn);
+    }
+
+    .a4-status {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .a4-status.ready {
+      color: var(--done);
+      font-weight: 500;
+    }
+
+    .a4-status.over {
+      color: var(--warn);
+      font-weight: 500;
+    }
+
+    /* ── Cards / Sections ── */
+    .panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .daily-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .daily-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .card-muted {
+      background: transparent;
+      border: 1px dashed var(--border);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .card-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .reminder-note {
+      font-size: 13px;
+      color: var(--text-2);
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 9px 12px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 14px;
+    }
+
+    /* ── Add Task Form ── */
+    .add-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .add-input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.12s;
+    }
+
+    .add-input:focus {
+      border-color: var(--accent);
+    }
+
+    .add-input::placeholder {
+      color: var(--muted);
+    }
+
+    /* ── Task List ── */
+    .task-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .task-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 8px 6px;
+      border-radius: 8px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.1s;
+    }
+
+    .task-row:last-child {
+      border-bottom: none;
+    }
+
+    .task-row:hover {
+      background: var(--hover);
+    }
+
+    .task-check {
+      appearance: none;
+      -webkit-appearance: none;
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      margin: 3px 0 0;
+      border: 1.7px solid var(--border-strong);
+      border-radius: 5px;
+      background: transparent;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.12s, border-color 0.12s;
+    }
+
+    .task-check:hover {
+      border-color: var(--accent);
+    }
+
+    .task-check:checked {
+      background: var(--done);
+      border-color: var(--done);
+    }
+
+    .task-check:checked::after {
+      content: "";
+      width: 5px;
+      height: 9px;
+      border: solid #0b0e14;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translate(-0.5px, -0.5px);
+    }
+
+    body.light .task-check:checked::after {
+      border-color: #ffffff;
+    }
+
+    .task-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-text {
+      display: block;
+      word-break: break-word;
+      cursor: pointer;
+      user-select: text;
+    }
+
+    .task-row.important .task-text {
+      font-weight: 600;
+    }
+
+    .task-row.done .task-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .task-sublist {
+      margin: 4px 0 0 18px;
+      padding: 0;
+      color: var(--text-2);
+      font-size: 13.5px;
+    }
+
+    .task-row.done .task-sublist {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .task-sent-tag {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      vertical-align: middle;
+      font-weight: 500;
+    }
+
+    .task-edit-input {
+      width: 100%;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--accent);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      font-size: 14.5px;
+    }
+
+    .task-actions {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+      opacity: 0;
+      transition: opacity 0.12s;
+    }
+
+    .task-row:hover .task-actions,
+    .task-row:focus-within .task-actions {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      .task-actions { opacity: 1; }
+    }
+
+    .mini-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 3px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mini-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .mini-btn.del:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: transparent;
+    }
+
+    .empty {
+      padding: 12px 4px 4px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* ── Past Days Divider ── */
+    .past-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+      padding: 0 2px;
+    }
+
+    .past-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .past-day-block {
+      padding: 14px 18px;
+    }
+
+    .past-day-block .card-title {
+      font-size: 14.5px;
+      color: var(--text-2);
+    }
+
+    /* ── Modal ── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 650;
+    }
+
+    .modal-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .summary-box {
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .summary-box .s-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .summary-box .s-val {
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .summary-box .s-sub {
+      font-size: 12px;
+      color: var(--text-2);
+      margin-top: 2px;
+    }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .opt-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13.5px;
+      color: var(--text-2);
+      cursor: pointer;
+    }
+
+    .opt-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .tip-box {
+      font-size: 12.5px;
+      color: var(--text-2);
+      background: var(--surface-2);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .archive-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      margin-bottom: 8px;
+    }
+
+    .archive-item strong {
+      display: block;
+      font-size: 13.5px;
+    }
+
+    .archive-item span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-undo {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    .footer-hint {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ── Print Sheet Styling (Paper Look ONLY) ── */
+    #printArea {
+      display: none;
+    }
+
+    #printMeasureHost {
+      position: fixed;
+      left: -12000px;
+      top: 0;
+      width: 180mm;
+      visibility: hidden;
+      pointer-events: none;
+      background: #ffffff;
+      color: #111111;
+    }
+
+    .print-sheet-doc {
+      font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.42;
+      color: #111111;
+      background: #ffffff;
+    }
+
+    .print-page {
+      background: #ffffff;
+      color: #111111;
+    }
+
+    .print-page.break-after {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .print-page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1.5px solid #111111;
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+    }
+
+    .print-page-title {
+      font-size: 12.5pt;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #000000;
+    }
+
+    .print-page-meta {
+      font-size: 8.5pt;
+      color: #444444;
+    }
+
+    .print-day-block {
+      margin-bottom: 9px;
+    }
+
+    .print-day-title {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #111111;
+      border-bottom: 0.75px solid #cccccc;
+      padding-bottom: 2px;
+      margin-bottom: 4px;
+    }
+
+    .print-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .print-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      padding: 2.5px 0;
+      border-bottom: 0.5px solid #ececec;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .print-item:last-child {
+      border-bottom: none;
+    }
+
+    .print-item.done .print-text {
+      text-decoration: line-through;
+      color: #666666;
+    }
+
+    .print-item.important .print-text {
+      font-weight: 700;
+    }
+
+    .print-box {
+      width: 11px;
+      height: 11px;
+      margin-top: 2.5px;
+      flex-shrink: 0;
+    }
+
+    .print-text {
+      flex: 1;
+      word-break: break-word;
+      color: #111111;
+    }
+
+    .print-sublist {
+      margin: 2px 0 0 14px;
+      padding: 0;
+      font-size: 9.2pt;
+      color: #222222;
+    }
+
+    .print-empty {
+      font-size: 9.5pt;
+      color: #666666;
+      font-style: italic;
+      padding: 4px 0;
+    }
+
+    .print-blank-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      height: 21px;
+      border-bottom: 0.6px solid #d8d8d8;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 14mm 15mm;
+    }
+
+    @media print {
+      html, :root.light, body, body.light {
+        background: #ffffff !important;
+        color: #111111 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: auto !important;
+      }
+
+      .app-shell,
+      .modal-backdrop,
+      .toast,
+      #printMeasureHost {
+        display: none !important;
+      }
+
+      #printArea {
+        display: block !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .app-shell {
+        padding: calc(14px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(68px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+      }
+      .card { padding: 14px 14px; }
+      .tabs { gap: 4px; }
+      .tab-btn { font-size: 13px; padding: 9px 6px; }
+      .add-input, .task-edit-input { font-size: 16px; }
+      .task-check { width: 20px; height: 20px; }
+      .modal-summary { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Planlar</h1>
+        <span class="brand-date" id="todayLabel"></span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn" id="btnSync" title="GitHub Gist Bulut Senkron">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncBtnLabel">Senkron</span>
+        </button>
+        <button type="button" class="btn btn-icon" id="btnTheme" title="Tema değiştir (Koyu / Açık)" aria-label="Tema değiştir">☀️</button>
+        <button type="button" class="btn btn-primary" id="btnOpenPrint">PDF / Yazdır</button>
+        <div class="menu-wrap">
+          <button type="button" class="btn btn-icon" id="btnMenu" title="Diğer işlemler" aria-label="Diğer işlemler">⋯</button>
+          <div class="menu-dropdown" id="menuDropdown">
+            <button type="button" class="menu-item" id="btnOpenArchive">
+              <span>Yazdırılan Arşivler</span>
+              <span id="archiveCountBadge">0</span>
+            </button>
+            <div class="menu-sep"></div>
+            <button type="button" class="menu-item" id="btnExport">JSON Yedekle</button>
+            <button type="button" class="menu-item" id="btnImport">JSON İçe Aktar</button>
+            <div class="menu-sep"></div>
+            <button type="button" class="menu-item danger" id="btnResetAll">Tüm Verileri Sıfırla</button>
+          </div>
+        </div>
+        <input type="file" id="importInput" accept="application/json,.json" hidden />
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Plan türleri">
+      <button type="button" class="tab-btn" data-tab="daily" role="tab">
+        <span>Günlük Plan</span>
+        <span class="tab-count" id="countDaily">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="general" role="tab">
+        <span>Genel Plan</span>
+        <span class="tab-count" id="countGeneral">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="longTerm" role="tab">
+        <span>Uzun Vade</span>
+        <span class="tab-count" id="countLongTerm">0</span>
+      </button>
+    </nav>
+
+    <div class="a4-strip" id="a4Strip" title="Günlük (ön yüz) ve Genel (arka yüz) için tahmini A4 doluluk oranı">
+      <div class="a4-meters">
+        <div class="a4-meter">
+          <span>Ön yüz (Günlük):</span>
+          <div class="a4-bar"><div class="a4-bar-fill" id="barFront"></div></div>
+          <strong id="pctFront">0%</strong>
+        </div>
+        <div class="a4-meter">
+          <span>Arka yüz (Genel):</span>
+          <div class="a4-bar"><div class="a4-bar-fill" id="barBack"></div></div>
+          <strong id="pctBack">0%</strong>
+        </div>
+      </div>
+      <span class="a4-status" id="a4Status">A4 arkalı önlü doluluk</span>
+    </div>
+
+    <main id="mainPanel" class="panel"></main>
+
+    <div class="footer-hint">
+      Veriler bu tarayıcıda saklanır · Bulut senkron için sağ üstteki Senkron düğmesini kullan · Kısayollar: 1 Günlük · 2 Genel · 3 Uzun Vade
+    </div>
+  </div>
+
+  <!-- Sync Modal (GitHub Gist) -->
+  <div class="modal-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="syncModalTitle">Bulut Senkron (GitHub Gist)</h2>
+        <button type="button" class="btn btn-icon" data-close-modal="syncModal">✕</button>
+      </div>
+      <div id="syncModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Print Modal -->
+  <div class="modal-backdrop" id="printModal" role="dialog" aria-modal="true" aria-labelledby="printModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="printModalTitle">A4 Arkalı Önlü PDF / Yazdır</h2>
+        <button type="button" class="btn btn-icon" data-close-modal="printModal">✕</button>
+      </div>
+
+      <div class="modal-summary">
+        <div class="summary-box">
+          <div class="s-label">Sayfa 1 · Ön Yüz</div>
+          <div class="s-val" id="modalFrontPct">0%</div>
+          <div class="s-sub" id="modalFrontSub">Günlük Yapılacaklar</div>
+        </div>
+        <div class="summary-box">
+          <div class="s-label">Sayfa 2 · Arka Yüz</div>
+          <div class="s-val" id="modalBackPct">0%</div>
+          <div class="s-sub" id="modalBackSub">Genel Plan</div>
+        </div>
+      </div>
+
+      <div class="opt-list">
+        <label class="opt-row">
+          <input type="checkbox" id="optDuplex" />
+          <span>Arkalı önlü sayfa ayır (Sayfa 1: Günlük · Sayfa 2: Genel)</span>
+        </label>
+        <label class="opt-row">
+          <input type="checkbox" id="optBlankLines" />
+          <span>Sayfa altındaki boşluğa elle eklemek için boş satır çizgileri koy</span>
+        </label>
+        <label class="opt-row">
+          <input type="checkbox" id="optIncludeLongTerm" />
+          <span>Uzun Vade Plan'ı da ekle (Sayfa 3+)</span>
+        </label>
+      </div>
+
+      <div class="tip-box">
+        Yazdırma her zaman <strong>sade beyaz kağıt + siyah yazı</strong> görünümünde çıkar. Kırtasiyede çıktı almak için yazıcı olarak <strong>"PDF olarak kaydet"</strong> seçip arkalı-önlü yazdırabilirsin.
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn" id="btnArchiveAfterPrint" title="Bu kağıdı arşive kaydeder, tamamlananları temizler ve yeni boş kağıda geçer">Arşivle &amp; Yeni Kağıt</button>
+        <button type="button" class="btn btn-primary" id="btnDoPrint">PDF Kaydet / Yazdır</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Archive Modal -->
+  <div class="modal-backdrop" id="archiveModal" role="dialog" aria-modal="true" aria-labelledby="archiveModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="archiveModalTitle">Yazdırılan Kağıt Arşivi</h2>
+        <button type="button" class="btn btn-icon" data-close-modal="archiveModal">✕</button>
+      </div>
+      <div id="archiveList"></div>
+    </div>
+  </div>
+
+  <!-- Hidden measurement host (exact A4 printable width = 180mm) -->
+  <div id="printMeasureHost" aria-hidden="true">
+    <div id="a4HeightRef" style="position:absolute; top:0; left:0; width:1px; height:269mm;"></div>
+    <div id="measureFront" class="print-sheet-doc"></div>
+    <div id="measureBack" class="print-sheet-doc"></div>
+  </div>
+
+  <!-- Actual Print Area (visible only in @media print) -->
+  <div id="printArea" class="print-sheet-doc"></div>
+
+  <div class="toast" id="toast">
+    <span id="toastText"></span>
+    <button type="button" class="toast-undo" id="toastUndo" hidden>Geri al</button>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "personal_plans_v1";
+    const THEME_KEY = "personal_plans_theme_v1";
+    const SYNC_KEY = "personal_plans_sync_v1";
+    const GIST_FILENAME = "planlar-data.json";
+    const GIST_DESCRIPTION = "Planlar — Günlük · Genel · Uzun Vade (Otomatik Senkron)";
+
+    const LONG_TERM_REMINDER =
+      "Her gün, ertesi gün planlanırken buraya bakılacak. Yapılabilecek olanlar buradan Genel Plan veya Günlük Plan'a yazılacak ve tamamlanınca buradan silinecek.";
+
+    const DEFAULT_LONG_TERM = [];
+
+    const MONTHS_TR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+    const MONTHS_SHORT_TR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+    const DAYS_TR = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
+
+    function formatDateKey(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseDateKey(key) {
+      const [y, m, d] = key.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function getTodayKey() {
+      return formatDateKey(new Date());
+    }
+
+    function getTomorrowKey() {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      return formatDateKey(d);
+    }
+
+    function formatDateLong(key) {
+      const d = parseDateKey(key);
+      return `${d.getDate()} ${MONTHS_TR[d.getMonth()]} ${d.getFullYear()}, ${DAYS_TR[d.getDay()]}`;
+    }
+
+    function formatDateShort(key) {
+      const d = parseDateKey(key);
+      return `${d.getDate()} ${MONTHS_SHORT_TR[d.getMonth()]} ${d.getFullYear()} · ${DAYS_TR[d.getDay()]}`;
+    }
+
+    function makeId(prefix) {
+      return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function buildDefaultLongTerm() {
+      return DEFAULT_LONG_TERM.map(item => ({
+        id: item.id,
+        text: item.text,
+        subitems: item.subitems ? [...item.subitems] : undefined,
+        important: Boolean(item.important),
+        done: false,
+        sentTo: [],
+        createdAt: Date.now()
+      }));
+    }
+
+    function buildDefaultState() {
+      return {
+        version: 1,
+        updatedAt: 0,
+        revision: "",
+        activeTab: "daily",
+        daily: {},
+        general: [],
+        longTerm: buildDefaultLongTerm(),
+        archives: [],
+        printOpts: {
+          duplex: true,
+          blankLines: false,
+          includeLongTerm: false
+        }
+      };
+    }
+
+    function normalizeState(parsed) {
+      const def = buildDefaultState();
+      return {
+        ...def,
+        ...parsed,
+        updatedAt: typeof parsed.updatedAt === "number" ? parsed.updatedAt : 0,
+        revision: typeof parsed.revision === "string" ? parsed.revision : "",
+        daily: parsed.daily && typeof parsed.daily === "object" ? parsed.daily : {},
+        general: Array.isArray(parsed.general) ? parsed.general : [],
+        longTerm: Array.isArray(parsed.longTerm) ? parsed.longTerm : def.longTerm,
+        archives: Array.isArray(parsed.archives) ? parsed.archives : [],
+        printOpts: { ...def.printOpts, ...(parsed.printOpts || {}) }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return buildDefaultState();
+        return normalizeState(JSON.parse(raw));
+      } catch {
+        return buildDefaultState();
+      }
+    }
+
+    function loadTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === "light" || saved === "dark") return saved;
+        const legacyRaw = localStorage.getItem(STORAGE_KEY);
+        if (legacyRaw) {
+          const legacy = JSON.parse(legacyRaw);
+          if (legacy && (legacy.theme === "light" || legacy.theme === "dark")) return legacy.theme;
+        }
+      } catch {}
+      return "dark";
+    }
+
+    function loadSyncConfig() {
+      try {
+        const raw = localStorage.getItem(SYNC_KEY);
+        if (!raw) return { token: "", gistId: "", lastRemoteUpdatedAt: 0, lastRemoteRevision: "", lastSyncAt: 0, dirty: false };
+        const p = JSON.parse(raw);
+        return {
+          token: typeof p.token === "string" ? p.token : "",
+          gistId: typeof p.gistId === "string" ? p.gistId : "",
+          lastRemoteUpdatedAt: typeof p.lastRemoteUpdatedAt === "number" ? p.lastRemoteUpdatedAt : 0,
+          lastRemoteRevision: typeof p.lastRemoteRevision === "string" ? p.lastRemoteRevision : "",
+          lastSyncAt: typeof p.lastSyncAt === "number" ? p.lastSyncAt : 0,
+          dirty: Boolean(p.dirty)
+        };
+      } catch {
+        return { token: "", gistId: "", lastRemoteUpdatedAt: 0, lastRemoteRevision: "", lastSyncAt: 0, dirty: false };
+      }
+    }
+
+    let state = loadState();
+    let currentTheme = loadTheme();
+    let syncCfg = loadSyncConfig();
+    let syncRuntime = { status: syncCfg.token && syncCfg.gistId ? "ok" : "idle", error: "", conflictRemote: null };
+    let pushTimer = null;
+    let lastPullAttempt = 0;
+    let syncBusy = false;
+
+    let editingTarget = null; // { scope, dateKey?, id }
+    let undoSnapshot = null;
+    let toastTimer = null;
+    let lastKnownTodayKey = getTodayKey();
+    let lastMeasure = { frontPct: 0, backPct: 0, frontItems: 0, backItems: 0, frontFreePx: 0, backFreePx: 0 };
+
+    function saveSyncConfig() {
+      try {
+        localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg));
+      } catch {}
+    }
+
+    function getSyncPayload() {
+      return {
+        version: 1,
+        updatedAt: state.updatedAt || Date.now(),
+        revision: state.revision || makeId("rev"),
+        daily: state.daily,
+        general: state.general,
+        longTerm: state.longTerm,
+        archives: state.archives,
+        printOpts: state.printOpts
+      };
+    }
+
+    function saveState(opts = {}) {
+      const shouldSync = opts.sync !== false;
+      if (shouldSync) {
+        state.updatedAt = Date.now();
+        state.revision = makeId("rev");
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        showToast("Tarayıcı depolama alanı dolu — JSON yedek al.");
+      }
+      if (shouldSync && isSyncConfigured()) {
+        syncCfg.dirty = true;
+        saveSyncConfig();
+        schedulePush();
+      }
+    }
+
+    function applyTheme() {
+      const isLight = currentTheme === "light";
+      document.documentElement.classList.toggle("light", isLight);
+      document.body.classList.toggle("light", isLight);
+      const btn = document.getElementById("btnTheme");
+      btn.textContent = isLight ? "🌙" : "☀️";
+      btn.title = isLight ? "Koyu temaya geç" : "Açık temaya geç";
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", isLight ? "#f6f7f9" : "#0b0e14");
+    }
+
+    /* ── GitHub Gist Cloud Sync ── */
+    function isSyncConfigured() {
+      return Boolean(syncCfg.token && syncCfg.gistId);
+    }
+
+    function formatClock(ts) {
+      if (!ts) return "—";
+      const d = new Date(ts);
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function updateSyncIndicator() {
+      const dot = document.getElementById("syncDot");
+      const label = document.getElementById("syncBtnLabel");
+      const btn = document.getElementById("btnSync");
+      if (!dot || !label || !btn) return;
+
+      dot.className = "sync-dot";
+      if (!isSyncConfigured()) {
+        label.textContent = "Senkron";
+        btn.title = "GitHub Gist ile iPhone & PC bulut senkronunu kur";
+        return;
+      }
+
+      if (syncRuntime.status === "busy") {
+        dot.classList.add("busy");
+        label.textContent = "Senkron...";
+        btn.title = "GitHub Gist ile senkronlanıyor";
+      } else if (syncRuntime.status === "conflict") {
+        dot.classList.add("warn");
+        label.textContent = "Çakışma";
+        btn.title = "Başka cihazda değişiklik var — tıklayıp seç";
+      } else if (syncRuntime.status === "err") {
+        dot.classList.add("err");
+        label.textContent = "Senkron !";
+        btn.title = syncRuntime.error || "Senkron hatası";
+      } else if (syncCfg.dirty) {
+        dot.classList.add("warn");
+        label.textContent = "Bekliyor";
+        btn.title = "Değişiklikler buluta gönderilmeyi bekliyor";
+      } else {
+        dot.classList.add("ok");
+        label.textContent = "Senkron";
+        btn.title = `Bağlı · Son senkron: ${formatClock(syncCfg.lastSyncAt)}`;
+      }
+    }
+
+    async function ghFetch(path, options = {}, tokenOverride = null) {
+      const tok = (tokenOverride !== null ? tokenOverride : syncCfg.token).trim();
+      const res = await fetch(`https://api.github.com${path}`, {
+        cache: "no-store",
+        ...options,
+        headers: {
+          "Accept": "application/vnd.github+json",
+          "Authorization": `Bearer ${tok}`,
+          "X-GitHub-Api-Version": "2022-11-28",
+          ...(options.body ? { "Content-Type": "application/json" } : {}),
+          ...(options.headers || {})
+        }
+      });
+      if (!res.ok) {
+        let detail = "";
+        try {
+          const j = await res.json();
+          detail = j.message ? ` (${j.message})` : "";
+        } catch {}
+        throw new Error(`GitHub API ${res.status}${detail}`);
+      }
+      return res.json();
+    }
+
+    async function readGistPayload(gist) {
+      const file = gist && gist.files && gist.files[GIST_FILENAME];
+      if (!file) return null;
+      let raw = file.content || "";
+      if (file.truncated && file.raw_url) {
+        const rawRes = await fetch(file.raw_url, { cache: "no-store" });
+        if (rawRes.ok) raw = await rawRes.text();
+      }
+      if (!raw.trim()) return null;
+      return normalizeState(JSON.parse(raw));
+    }
+
+    function hasUserData(st) {
+      const dailyCount = Object.values(st.daily || {}).reduce((a, arr) => a + (Array.isArray(arr) ? arr.length : 0), 0);
+      if (dailyCount > 0 || (st.general && st.general.length > 0) || (st.archives && st.archives.length > 0)) return true;
+      if (st.longTerm && st.longTerm.length > 0) return true;
+      if (st.updatedAt > 0) return true;
+      return false;
+    }
+
+    function remoteHasChanged(remoteData) {
+      if (!remoteData) return false;
+      if (remoteData.revision && syncCfg.lastRemoteRevision) {
+        return remoteData.revision !== syncCfg.lastRemoteRevision;
+      }
+      return remoteData.updatedAt > (syncCfg.lastRemoteUpdatedAt || 0) && remoteData.updatedAt !== state.updatedAt;
+    }
+
+    function applyRemoteState(remoteData) {
+      const keepTab = state.activeTab;
+      state = normalizeState(remoteData);
+      state.activeTab = keepTab;
+      syncCfg.lastRemoteUpdatedAt = state.updatedAt || Date.now();
+      syncCfg.lastRemoteRevision = state.revision || "";
+      syncCfg.lastSyncAt = Date.now();
+      syncCfg.dirty = false;
+      syncRuntime = { status: "ok", error: "", conflictRemote: null };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      saveSyncConfig();
+      renderMain();
+      updateSyncIndicator();
+    }
+
+    async function patchGist(gistId, tokenOverride = null) {
+      if (!state.updatedAt) state.updatedAt = Date.now();
+      if (!state.revision) state.revision = makeId("rev");
+      const payload = getSyncPayload();
+      await ghFetch(`/gists/${encodeURIComponent(gistId)}`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          description: GIST_DESCRIPTION,
+          files: {
+            [GIST_FILENAME]: { content: JSON.stringify(payload, null, 2) }
+          }
+        })
+      }, tokenOverride);
+      syncCfg.lastRemoteUpdatedAt = payload.updatedAt;
+      syncCfg.lastRemoteRevision = payload.revision;
+      syncCfg.lastSyncAt = Date.now();
+      syncCfg.dirty = false;
+      syncRuntime = { status: "ok", error: "", conflictRemote: null };
+      saveSyncConfig();
+      updateSyncIndicator();
+    }
+
+    async function connectGist(rawToken, rawGistId) {
+      const token = rawToken.trim();
+      const manualGistId = rawGistId.trim();
+      if (!token) {
+        syncRuntime = { status: "err", error: "Lütfen GitHub Token yapıştır.", conflictRemote: null };
+        renderSyncModal();
+        return;
+      }
+
+      syncBusy = true;
+      syncRuntime = { status: "busy", error: "", conflictRemote: null };
+      updateSyncIndicator();
+      renderSyncModal();
+
+      try {
+        let foundGist = null;
+
+        if (manualGistId) {
+          foundGist = await ghFetch(`/gists/${encodeURIComponent(manualGistId)}`, {}, token);
+        } else {
+          const list = await ghFetch("/gists?per_page=100", {}, token);
+          const match = Array.isArray(list)
+            ? list.find(g => g.files && g.files[GIST_FILENAME])
+            : null;
+          if (match) {
+            foundGist = await ghFetch(`/gists/${encodeURIComponent(match.id)}`, {}, token);
+          }
+        }
+
+        if (foundGist) {
+          const remoteData = await readGistPayload(foundGist);
+          syncCfg.token = token;
+          syncCfg.gistId = foundGist.id;
+
+          if (!remoteData || !hasUserData(remoteData)) {
+            await patchGist(foundGist.id, token);
+            showToast("Mevcut gizli Gist bulundu ve bu cihaz yüklendi.");
+          } else if (!hasUserData(state)) {
+            applyRemoteState(remoteData);
+            showToast("Gizli Gist bulundu, buluttaki planlar indirildi.");
+          } else if ((remoteData.revision && remoteData.revision === state.revision) || remoteData.updatedAt === state.updatedAt) {
+            syncCfg.lastRemoteUpdatedAt = remoteData.updatedAt;
+            syncCfg.lastRemoteRevision = remoteData.revision || "";
+            syncCfg.lastSyncAt = Date.now();
+            syncCfg.dirty = false;
+            syncRuntime = { status: "ok", error: "", conflictRemote: null };
+            saveSyncConfig();
+            showToast("Gizli Gist ile bağlantı kuruldu.");
+          } else {
+            syncCfg.dirty = true;
+            saveSyncConfig();
+            syncRuntime = { status: "conflict", error: "", conflictRemote: remoteData };
+            showToast("Hem bu cihazda hem bulutta veri var — hangisini kullanacağını seç.");
+          }
+        } else {
+          if (!state.updatedAt) state.updatedAt = Date.now();
+          if (!state.revision) state.revision = makeId("rev");
+          const created = await ghFetch("/gists", {
+            method: "POST",
+            body: JSON.stringify({
+              description: GIST_DESCRIPTION,
+              public: false,
+              files: {
+                [GIST_FILENAME]: { content: JSON.stringify(getSyncPayload(), null, 2) }
+              }
+            })
+          }, token);
+
+          syncCfg = {
+            token,
+            gistId: created.id,
+            lastRemoteUpdatedAt: state.updatedAt,
+            lastRemoteRevision: state.revision,
+            lastSyncAt: Date.now(),
+            dirty: false
+          };
+          saveSyncConfig();
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+          syncRuntime = { status: "ok", error: "", conflictRemote: null };
+          showToast("Gizli GitHub Gist oluşturuldu ve senkronlandı!");
+        }
+      } catch (err) {
+        syncRuntime = { status: "err", error: err.message || "Bağlantı başarısız.", conflictRemote: null };
+      } finally {
+        syncBusy = false;
+        updateSyncIndicator();
+        renderSyncModal();
+      }
+    }
+
+    async function pullFromGist({ silent = false } = {}) {
+      if (!isSyncConfigured() || syncBusy) return;
+      const now = Date.now();
+      if (silent && now - lastPullAttempt < 5000) return;
+      lastPullAttempt = now;
+
+      syncBusy = true;
+      syncRuntime = { ...syncRuntime, status: "busy", error: "" };
+      updateSyncIndicator();
+
+      try {
+        const gist = await ghFetch(`/gists/${encodeURIComponent(syncCfg.gistId)}`);
+        const remoteData = await readGistPayload(gist);
+
+        if (!remoteData) {
+          await patchGist(syncCfg.gistId);
+        } else if (remoteHasChanged(remoteData)) {
+          if (!syncCfg.dirty) {
+            applyRemoteState(remoteData);
+            if (!silent) showToast("Buluttaki güncel planlar alındı.");
+          } else {
+            syncRuntime = { status: "conflict", error: "", conflictRemote: remoteData };
+            showToast("Başka cihazda değişiklik var — Senkron düğmesinden seç.");
+          }
+        } else if (syncCfg.dirty) {
+          await patchGist(syncCfg.gistId);
+          if (!silent) showToast("Değişiklikler buluta gönderildi.");
+        } else {
+          syncCfg.lastSyncAt = Date.now();
+          syncRuntime = { status: "ok", error: "", conflictRemote: null };
+          saveSyncConfig();
+          if (!silent) showToast("Zaten güncel.");
+        }
+      } catch (err) {
+        syncRuntime = { status: "err", error: err.message || "Senkron hatası.", conflictRemote: null };
+        if (!silent) showToast("Senkron hatası: " + syncRuntime.error);
+      } finally {
+        syncBusy = false;
+        updateSyncIndicator();
+        if (document.getElementById("syncModal").classList.contains("open")) {
+          renderSyncModal();
+        }
+      }
+    }
+
+    async function pushToGist({ force = false } = {}) {
+      if (!isSyncConfigured() || syncBusy) return;
+      clearTimeout(pushTimer);
+      syncBusy = true;
+      syncRuntime = { ...syncRuntime, status: "busy", error: "" };
+      updateSyncIndicator();
+
+      try {
+        if (!force) {
+          const gist = await ghFetch(`/gists/${encodeURIComponent(syncCfg.gistId)}`);
+          const remoteData = await readGistPayload(gist);
+          if (remoteHasChanged(remoteData)) {
+            syncRuntime = { status: "conflict", error: "", conflictRemote: remoteData };
+            showToast("Çakışma: başka cihazda daha yeni kayıt var.");
+            return;
+          }
+        }
+        await patchGist(syncCfg.gistId);
+      } catch (err) {
+        syncRuntime = { status: "err", error: err.message || "Buluta yazılamadı.", conflictRemote: null };
+      } finally {
+        syncBusy = false;
+        updateSyncIndicator();
+        if (document.getElementById("syncModal").classList.contains("open")) {
+          renderSyncModal();
+        }
+      }
+    }
+
+    function schedulePush() {
+      clearTimeout(pushTimer);
+      updateSyncIndicator();
+      pushTimer = setTimeout(() => {
+        pushToGist();
+      }, 1200);
+    }
+
+    function renderSyncModal() {
+      const box = document.getElementById("syncModalBody");
+      if (!box) return;
+
+      if (syncRuntime.status === "conflict" && syncRuntime.conflictRemote) {
+        const rem = syncRuntime.conflictRemote;
+        const locTime = formatClock(state.updatedAt);
+        const remTime = formatClock(rem.updatedAt);
+        box.innerHTML = `
+          <div class="sync-banner warn">
+            <strong>Senkron Çakışması:</strong> Hem bu cihazda (${locTime}) hem de bulutta (${remTime}) farklı değişiklikler var. Hangisi geçerli olsun?
+          </div>
+          <div class="modal-actions" style="justify-content:space-between;">
+            <button type="button" class="btn btn-primary" id="btnUseRemote">Buluttakini Al</button>
+            <button type="button" class="btn" id="btnForcePush">Bu Cihazdakini Buluta Yaz</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (isSyncConfigured()) {
+        const statusBanner = syncRuntime.status === "err"
+          ? `<div class="sync-banner err"><strong>Hata:</strong> ${escapeHtml(syncRuntime.error)}</div>`
+          : `<div class="sync-banner ok"><strong>Bağlı · Gizli GitHub Gist</strong><br><span style="color:var(--muted);font-size:12px;">Son senkron: ${formatClock(syncCfg.lastSyncAt)} ${syncCfg.dirty ? "· Gönderilmeyi bekleyen değişiklik var" : "· Güncel"}</span></div>`;
+
+        box.innerHTML = `
+          ${statusBanner}
+          <div class="field-group">
+            <label class="field-label">Gist ID (iPhone'da sadece aynı Token'ı girmen yeterli, bunu otomatik bulur)</label>
+            <div class="field-row">
+              <input type="text" class="field-input" value="${escapeHtml(syncCfg.gistId)}" readonly />
+              <button type="button" class="btn" id="btnCopyGistId">Kopyala</button>
+            </div>
+          </div>
+          <div class="tip-box">
+            Token yalnızca bu tarayıcının yerel hafızasında tutulur; Gist dosyasına veya JSON yedeğine <strong>asla</strong> yazılmaz.
+          </div>
+          <div class="modal-actions" style="justify-content:space-between;">
+            <button type="button" class="btn btn-danger" id="btnDisconnectSync">Bağlantıyı Kes</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn" id="btnForcePullNow" title="Buluttaki kopyayı bu cihazın üzerine yazar">Buluttan Al</button>
+              <button type="button" class="btn btn-primary" id="btnSyncNow" ${syncBusy ? "disabled" : ""}>${syncBusy ? "Senkronlanıyor..." : "Şimdi Senkronla"}</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const errHtml = syncRuntime.status === "err" && syncRuntime.error
+        ? `<div class="sync-banner err">${escapeHtml(syncRuntime.error)}</div>`
+        : "";
+
+      box.innerHTML = `
+        ${errHtml}
+        <ol class="sync-steps">
+          <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Token oluşturma sayfasını aç</a>, yalnızca <strong>Account permissions → Gists: Read and write</strong> iznini verip token oluştur.</li>
+          <li>Token'ı aşağıya yapıştırıp <strong>Bağlan</strong>'a bas. İlk cihazda gizli (secret) Gist otomatik oluşturulur.</li>
+          <li>iPhone'da sayfayı açıp aynı token'ı yapıştır; aynı gizli Gist otomatik bulunup senkronlanır.</li>
+        </ol>
+        <form id="syncConnectForm">
+          <div class="field-group">
+            <label class="field-label" for="syncTokenInput">GitHub Personal Access Token</label>
+            <input type="password" id="syncTokenInput" class="field-input" placeholder="github_pat_... veya ghp_..." autocomplete="off" value="${escapeHtml(syncCfg.token)}" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="syncGistInput">Gist ID (İsteğe bağlı — boş bırakırsan otomatik bulunur/oluşturulur)</label>
+            <input type="text" id="syncGistInput" class="field-input" placeholder="Otomatik" autocomplete="off" value="${escapeHtml(syncCfg.gistId)}" />
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-primary" ${syncBusy ? "disabled" : ""}>${syncBusy ? "Bağlanıyor..." : "Bağlan"}</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function showToast(msg, snapshotForUndo = null) {
+      const toast = document.getElementById("toast");
+      const text = document.getElementById("toastText");
+      const undoBtn = document.getElementById("toastUndo");
+      text.textContent = msg;
+      undoSnapshot = snapshotForUndo;
+      undoBtn.hidden = !snapshotForUndo;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+        undoSnapshot = null;
+      }, snapshotForUndo ? 4500 : 2300);
+    }
+
+    function cloneState() {
+      return JSON.parse(JSON.stringify(state));
+    }
+
+    function getDayList(dateKey) {
+      return Array.isArray(state.daily[dateKey]) ? state.daily[dateKey] : [];
+    }
+
+    function ensureDayList(dateKey) {
+      if (!Array.isArray(state.daily[dateKey])) state.daily[dateKey] = [];
+      return state.daily[dateKey];
+    }
+
+    function cleanupEmptyDays() {
+      for (const k of Object.keys(state.daily)) {
+        if (!Array.isArray(state.daily[k]) || state.daily[k].length === 0) {
+          delete state.daily[k];
+        }
+      }
+    }
+
+    /* ── Counts & Tabs ── */
+    function updateHeaderAndCounts() {
+      const todayKey = getTodayKey();
+      const tomorrowKey = getTomorrowKey();
+      document.getElementById("todayLabel").textContent = formatDateLong(todayKey);
+
+      const dailyPending = [...getDayList(todayKey), ...getDayList(tomorrowKey)].filter(i => !i.done).length;
+      const generalPending = state.general.filter(i => !i.done).length;
+      const longPending = state.longTerm.filter(i => !i.done).length;
+
+      document.getElementById("countDaily").textContent = String(dailyPending);
+      document.getElementById("countGeneral").textContent = String(generalPending);
+      document.getElementById("countLongTerm").textContent = String(longPending);
+      document.getElementById("archiveCountBadge").textContent = String(state.archives.length);
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.getAttribute("data-tab") === state.activeTab;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+    }
+
+    /* ── Rendering Tasks ── */
+    function renderTaskItem(item, opts) {
+      const isEditing = editingTarget &&
+        editingTarget.scope === opts.scope &&
+        editingTarget.id === item.id &&
+        (opts.dateKey ? editingTarget.dateKey === opts.dateKey : true);
+
+      const chkId = `chk-${opts.scope}-${item.id}`;
+      const subMarkup = Array.isArray(item.subitems) && item.subitems.length
+        ? `<ul class="task-sublist">${item.subitems.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>`
+        : "";
+
+      const sentMarkup = Array.isArray(item.sentTo) && item.sentTo.length
+        ? `<span class="task-sent-tag">${escapeHtml(item.sentTo.join(", "))}</span>`
+        : "";
+
+      const dateAttr = opts.dateKey ? `data-date="${opts.dateKey}"` : "";
+
+      return `
+        <li class="task-row ${item.done ? "done" : ""} ${item.important ? "important" : ""}">
+          <input type="checkbox" class="task-check" id="${chkId}" data-check-scope="${opts.scope}" ${dateAttr} data-id="${item.id}" ${item.done ? "checked" : ""} />
+          <div class="task-body">
+            ${isEditing ? `
+              <input type="text" class="task-edit-input" data-edit-input="1" value="${escapeHtml(item.text)}" />
+            ` : `
+              <label class="task-text" for="${chkId}" data-dbl-edit="${opts.scope}" ${dateAttr} data-id="${item.id}">${escapeHtml(item.text)}${sentMarkup}</label>
+            `}
+            ${subMarkup}
+          </div>
+          <div class="task-actions">
+            ${opts.actionsHtml || ""}
+            <button type="button" class="mini-btn" data-edit-start="${opts.scope}" ${dateAttr} data-id="${item.id}" title="Düzenle">✎</button>
+            <button type="button" class="mini-btn del" data-delete="${opts.scope}" ${dateAttr} data-id="${item.id}" title="Sil">×</button>
+          </div>
+        </li>
+      `;
+    }
+
+    function renderDailyTab() {
+      const todayKey = getTodayKey();
+      const tomorrowKey = getTomorrowKey();
+      const todayItems = getDayList(todayKey);
+      const tomorrowItems = getDayList(tomorrowKey);
+
+      const pastKeys = Object.keys(state.daily)
+        .filter(k => k < todayKey && getDayList(k).length > 0)
+        .sort((a, b) => (a < b ? 1 : -1));
+
+      const futureOverflowKeys = Object.keys(state.daily)
+        .filter(k => k > tomorrowKey && getDayList(k).length > 0)
+        .sort();
+
+      const uncheckedPastCount = pastKeys.reduce((acc, k) => acc + getDayList(k).filter(i => !i.done).length, 0);
+
+      const todayDone = todayItems.filter(i => i.done).length;
+      const tomorrowDone = tomorrowItems.filter(i => i.done).length;
+
+      let html = `
+        <div class="daily-grid">
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title-group">
+              <h2 class="card-title">Bugün</h2>
+              <span class="card-sub">${formatDateLong(todayKey)}</span>
+            </div>
+            <div class="card-meta">${todayDone} / ${todayItems.length}</div>
+          </div>
+          <form class="add-form" data-add-daily="${todayKey}">
+            <input type="text" class="add-input" placeholder="Bugün için görev yaz ve Enter'a bas..." aria-label="Bugün için görev" autocomplete="off" />
+            <button type="submit" class="btn btn-primary">Ekle</button>
+          </form>
+          ${todayItems.length ? `
+            <ul class="task-list">
+              ${todayItems.map(item => renderTaskItem(item, {
+                scope: "daily",
+                dateKey: todayKey,
+                actionsHtml: `
+                  <button type="button" class="mini-btn" data-move-daily="${todayKey}" data-target-date="${tomorrowKey}" data-id="${item.id}" title="Yarına taşı">→ Yarın</button>
+                  <button type="button" class="mini-btn" data-daily-to-general="${todayKey}" data-id="${item.id}" title="Genel Plana taşı">→ Genel</button>
+                `
+              })).join("")}
+            </ul>
+          ` : `<div class="empty">Bugün için henüz görev eklenmedi.</div>`}
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title-group">
+              <h2 class="card-title">Yarın</h2>
+              <span class="card-sub">${formatDateLong(tomorrowKey)}</span>
+            </div>
+            <div class="card-meta">${tomorrowDone} / ${tomorrowItems.length}</div>
+          </div>
+          <form class="add-form" data-add-daily="${tomorrowKey}">
+            <input type="text" class="add-input" placeholder="Yarın için görev yaz (en fazla 1 gün sonrası)..." aria-label="Yarın için görev" autocomplete="off" />
+            <button type="submit" class="btn btn-primary">Ekle</button>
+          </form>
+          ${tomorrowItems.length ? `
+            <ul class="task-list">
+              ${tomorrowItems.map(item => renderTaskItem(item, {
+                scope: "daily",
+                dateKey: tomorrowKey,
+                actionsHtml: `
+                  <button type="button" class="mini-btn" data-move-daily="${tomorrowKey}" data-target-date="${todayKey}" data-id="${item.id}" title="Bugüne taşı">← Bugün</button>
+                  <button type="button" class="mini-btn" data-daily-to-general="${tomorrowKey}" data-id="${item.id}" title="Genel Plana taşı">→ Genel</button>
+                `
+              })).join("")}
+            </ul>
+          ` : `<div class="empty">Yarın için henüz görev eklenmedi.</div>`}
+        </section>
+        </div>
+      `;
+
+      if (futureOverflowKeys.length) {
+        for (const fk of futureOverflowKeys) {
+          const items = getDayList(fk);
+          html += `
+            <section class="card past-day-block">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3 class="card-title">${formatDateLong(fk)}</h3>
+                  <span class="card-sub">Kayıtlı gün</span>
+                </div>
+                <div class="card-meta">${items.filter(i => i.done).length} / ${items.length}</div>
+              </div>
+              <ul class="task-list">
+                ${items.map(item => renderTaskItem(item, {
+                  scope: "daily",
+                  dateKey: fk,
+                  actionsHtml: `<button type="button" class="mini-btn" data-move-daily="${fk}" data-target-date="${todayKey}" data-id="${item.id}">Bugüne</button>`
+                })).join("")}
+              </ul>
+            </section>
+          `;
+        }
+      }
+
+      if (pastKeys.length) {
+        html += `
+          <div class="past-header">
+            <span class="past-label">Bu Kağıtta Biriken Geçmiş Günler (${pastKeys.length})</span>
+            ${uncheckedPastCount > 0 ? `<button type="button" class="mini-btn" id="btnCarryPast">Tamamlanmayanları Bugüne Taşı (${uncheckedPastCount})</button>` : ""}
+          </div>
+        `;
+        for (const pk of pastKeys) {
+          const items = getDayList(pk);
+          html += `
+            <section class="card card-muted past-day-block">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3 class="card-title">${formatDateLong(pk)}</h3>
+                </div>
+                <div class="card-meta">${items.filter(i => i.done).length} / ${items.length}</div>
+              </div>
+              <ul class="task-list">
+                ${items.map(item => renderTaskItem(item, {
+                  scope: "daily",
+                  dateKey: pk,
+                  actionsHtml: !item.done
+                    ? `<button type="button" class="mini-btn" data-move-daily="${pk}" data-target-date="${todayKey}" data-id="${item.id}" title="Bugüne taşı">Bugüne taşı</button>`
+                    : ""
+                })).join("")}
+              </ul>
+            </section>
+          `;
+        }
+      }
+
+      return html;
+    }
+
+    function renderGeneralTab() {
+      const doneCount = state.general.filter(i => i.done).length;
+      return `
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title-group">
+              <h2 class="card-title">Genel Plan</h2>
+              <span class="card-sub">Önümüzdeki birkaç gün · en fazla 1–2 hafta</span>
+            </div>
+            <div class="card-meta">
+              <span>${doneCount} / ${state.general.length}</span>
+              ${doneCount > 0 ? `<button type="button" class="mini-btn" data-clear-done="general">Tamamlananları sil</button>` : ""}
+            </div>
+          </div>
+          <form class="add-form" data-add-general="1">
+            <input type="text" class="add-input" placeholder="Önümüzdeki 1–2 hafta için görev ekle..." aria-label="Genel plan görevi" autocomplete="off" />
+            <button type="submit" class="btn btn-primary">Ekle</button>
+          </form>
+          ${state.general.length ? `
+            <ul class="task-list">
+              ${state.general.map(item => renderTaskItem(item, {
+                scope: "general",
+                actionsHtml: `
+                  <button type="button" class="mini-btn" data-general-to-daily="today" data-id="${item.id}" title="Bugüne aktar">→ Bugün</button>
+                  <button type="button" class="mini-btn" data-general-to-daily="tomorrow" data-id="${item.id}" title="Yarına aktar">→ Yarın</button>
+                  <button type="button" class="mini-btn" data-general-to-long="${item.id}" title="Uzun Vadeye taşı">→ Uzun</button>
+                `
+              })).join("")}
+            </ul>
+          ` : `<div class="empty">Genel planda henüz madde yok.</div>`}
+        </section>
+      `;
+    }
+
+    function renderLongTermTab() {
+      const doneCount = state.longTerm.filter(i => i.done).length;
+      return `
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title-group">
+              <h2 class="card-title">Genel Uzun Vade Plan</h2>
+              <span class="card-sub">Uzun vadeli hedefler &amp; hatırlatmalar</span>
+            </div>
+            <div class="card-meta">
+              <span>${doneCount} / ${state.longTerm.length}</span>
+              ${doneCount > 0 ? `<button type="button" class="mini-btn" data-clear-done="longTerm">Tamamlananları sil</button>` : ""}
+            </div>
+          </div>
+          <div class="reminder-note">${escapeHtml(LONG_TERM_REMINDER)}</div>
+          <form class="add-form" data-add-longterm="1">
+            <input type="text" class="add-input" placeholder="Uzun vade planına yeni madde ekle..." aria-label="Uzun vade maddesi" autocomplete="off" />
+            <button type="submit" class="btn btn-primary">Ekle</button>
+          </form>
+          ${state.longTerm.length ? `
+            <ul class="task-list">
+              ${state.longTerm.map(item => renderTaskItem(item, {
+                scope: "longTerm",
+                actionsHtml: `
+                  <button type="button" class="mini-btn" data-long-send="general" data-id="${item.id}" title="Genel Plana ekle">→ Genel</button>
+                  <button type="button" class="mini-btn" data-long-send="today" data-id="${item.id}" title="Bugüne ekle">→ Bugün</button>
+                  <button type="button" class="mini-btn" data-long-send="tomorrow" data-id="${item.id}" title="Yarına ekle">→ Yarın</button>
+                `
+              })).join("")}
+            </ul>
+          ` : `<div class="empty">Uzun vade planında madde yok.</div>`}
+        </section>
+      `;
+    }
+
+    /* ── Print HTML Builders (Paper Look ONLY) ── */
+    function printCheckboxSvg(checked) {
+      if (checked) {
+        return `<svg class="print-box" viewBox="0 0 14 14" aria-hidden="true">
+          <rect x="1" y="1" width="12" height="12" rx="2" fill="none" stroke="#111111" stroke-width="1.3"/>
+          <path d="M3.5 7.2L6 9.7L10.6 4.4" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
+      }
+      return `<svg class="print-box" viewBox="0 0 14 14" aria-hidden="true">
+        <rect x="1" y="1" width="12" height="12" rx="2" fill="none" stroke="#111111" stroke-width="1.3"/>
+      </svg>`;
+    }
+
+    function buildBlankRows(freePx) {
+      const count = Math.max(0, Math.floor((freePx - 10) / 21));
+      let out = "";
+      for (let i = 0; i < count; i++) {
+        out += `<div class="print-blank-row">${printCheckboxSvg(false)}</div>`;
+      }
+      return out;
+    }
+
+    function buildDailyPrintInner(dailyObj) {
+      const keys = Object.keys(dailyObj || {})
+        .filter(k => Array.isArray(dailyObj[k]) && dailyObj[k].length > 0)
+        .sort();
+
+      const rangeText = keys.length > 1
+        ? `${formatDateShort(keys[0])} – ${formatDateShort(keys[keys.length - 1])}`
+        : keys.length === 1
+          ? formatDateShort(keys[0])
+          : formatDateShort(getTodayKey());
+
+      let totalItems = 0;
+      const body = keys.length
+        ? keys.map(k => {
+            const items = dailyObj[k];
+            totalItems += items.length;
+            return `
+              <div class="print-day-block">
+                <div class="print-day-title">${escapeHtml(formatDateLong(k))}</div>
+                <ul class="print-list">
+                  ${items.map(item => `
+                    <li class="print-item ${item.done ? "done" : ""}">
+                      ${printCheckboxSvg(item.done)}
+                      <span class="print-text">${escapeHtml(item.text)}</span>
+                    </li>
+                  `).join("")}
+                </ul>
+              </div>
+            `;
+          }).join("")
+        : `<div class="print-empty">Henüz günlük görev yok.</div>`;
+
+      return {
+        totalItems,
+        html: `
+          <div class="print-page-header">
+            <span class="print-page-title">GÜNLÜK YAPILACAKLAR</span>
+            <span class="print-page-meta">${escapeHtml(rangeText)} · Ön Yüz</span>
+          </div>
+          ${body}
+        `
+      };
+    }
+
+    function buildGeneralPrintInner(generalArr) {
+      const items = Array.isArray(generalArr) ? generalArr : [];
+      const body = items.length
+        ? `<ul class="print-list">
+            ${items.map(item => `
+              <li class="print-item ${item.done ? "done" : ""}">
+                ${printCheckboxSvg(item.done)}
+                <span class="print-text">${escapeHtml(item.text)}</span>
+              </li>
+            `).join("")}
+          </ul>`
+        : `<div class="print-empty">Genel planda henüz madde yok.</div>`;
+
+      return {
+        totalItems: items.length,
+        html: `
+          <div class="print-page-header">
+            <span class="print-page-title">GENEL PLAN</span>
+            <span class="print-page-meta">${escapeHtml(formatDateShort(getTodayKey()))} · Arka Yüz</span>
+          </div>
+          ${body}
+        `
+      };
+    }
+
+    function buildLongTermPrintInner(longArr) {
+      const items = Array.isArray(longArr) ? longArr : [];
+      const body = items.length
+        ? `<ul class="print-list">
+            ${items.map(item => `
+              <li class="print-item ${item.done ? "done" : ""} ${item.important ? "important" : ""}">
+                ${printCheckboxSvg(item.done)}
+                <span class="print-text">
+                  ${escapeHtml(item.text)}
+                  ${Array.isArray(item.subitems) && item.subitems.length
+                    ? `<ul class="print-sublist">${item.subitems.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>`
+                    : ""}
+                </span>
+              </li>
+            `).join("")}
+          </ul>`
+        : `<div class="print-empty">Uzun vade planında madde yok.</div>`;
+
+      return {
+        totalItems: items.length,
+        html: `
+          <div class="print-page-header">
+            <span class="print-page-title">GENEL UZUN VADE PLAN</span>
+            <span class="print-page-meta">${escapeHtml(formatDateShort(getTodayKey()))}</span>
+          </div>
+          ${body}
+        `
+      };
+    }
+
+    function measureA4Fill() {
+      const refEl = document.getElementById("a4HeightRef");
+      const mFront = document.getElementById("measureFront");
+      const mBack = document.getElementById("measureBack");
+      const maxH = refEl.getBoundingClientRect().height || 1016;
+
+      const front = buildDailyPrintInner(state.daily);
+      const back = buildGeneralPrintInner(state.general);
+
+      mFront.innerHTML = front.html;
+      mBack.innerHTML = back.html;
+
+      const frontH = front.totalItems ? mFront.getBoundingClientRect().height : 0;
+      const backH = back.totalItems ? mBack.getBoundingClientRect().height : 0;
+
+      const frontPct = Math.round((frontH / maxH) * 100);
+      const backPct = Math.round((backH / maxH) * 100);
+
+      lastMeasure = {
+        frontPct,
+        backPct,
+        frontItems: front.totalItems,
+        backItems: back.totalItems,
+        frontFreePx: Math.max(0, maxH - mFront.getBoundingClientRect().height),
+        backFreePx: Math.max(0, maxH - mBack.getBoundingClientRect().height)
+      };
+
+      updateA4Bar(frontPct, backPct);
+    }
+
+    function updateA4Bar(frontPct, backPct) {
+      const strip = document.getElementById("a4Strip");
+      const barFront = document.getElementById("barFront");
+      const barBack = document.getElementById("barBack");
+      const pctFrontEl = document.getElementById("pctFront");
+      const pctBackEl = document.getElementById("pctBack");
+      const statusEl = document.getElementById("a4Status");
+
+      pctFrontEl.textContent = `${frontPct}%`;
+      pctBackEl.textContent = `${backPct}%`;
+
+      barFront.style.width = `${Math.min(100, frontPct)}%`;
+      barBack.style.width = `${Math.min(100, backPct)}%`;
+
+      barFront.className = "a4-bar-fill" + (frontPct > 100 ? " over" : frontPct >= 80 ? " full" : "");
+      barBack.className = "a4-bar-fill" + (backPct > 100 ? " over" : backPct >= 80 ? " full" : "");
+
+      strip.classList.remove("ready", "overflow");
+      statusEl.className = "a4-status";
+
+      if (frontPct > 100 || backPct > 100) {
+        strip.classList.add("overflow");
+        statusEl.classList.add("over");
+        statusEl.textContent = "1 A4 yüzünü aşıyor — PDF alıp arşive kaldırabilirsin";
+      } else if (frontPct >= 80 || backPct >= 80) {
+        strip.classList.add("ready");
+        statusEl.classList.add("ready");
+        statusEl.textContent = "A4 kağıt dolmak üzere · PDF çıkarmaya hazır";
+      } else {
+        statusEl.textContent = "A4 arkalı önlü doluluk";
+      }
+    }
+
+    function buildPrintMarkup(customData = null) {
+      measureA4Fill();
+      const dailySrc = customData ? customData.daily : state.daily;
+      const generalSrc = customData ? customData.general : state.general;
+      const opts = state.printOpts;
+
+      const front = buildDailyPrintInner(dailySrc);
+      const back = buildGeneralPrintInner(generalSrc);
+      const frontBlanks = !customData && opts.blankLines ? buildBlankRows(lastMeasure.frontFreePx) : "";
+      const backBlanks = !customData && opts.blankLines ? buildBlankRows(lastMeasure.backFreePx) : "";
+
+      const breakCls = opts.duplex ? "break-after" : "";
+      let html = `
+        <section class="print-page ${breakCls}">
+          ${front.html}
+          ${frontBlanks}
+        </section>
+        <section class="print-page ${!customData && opts.includeLongTerm ? "break-after" : ""}" style="${opts.duplex ? "" : "margin-top:16px;"}">
+          ${back.html}
+          ${backBlanks}
+        </section>
+      `;
+
+      if (!customData && opts.includeLongTerm) {
+        const lt = buildLongTermPrintInner(state.longTerm);
+        html += `<section class="print-page">${lt.html}</section>`;
+      }
+
+      document.getElementById("printArea").innerHTML = html;
+    }
+
+    function renderMain() {
+      applyTheme();
+      updateHeaderAndCounts();
+      const panel = document.getElementById("mainPanel");
+      if (state.activeTab === "daily") panel.innerHTML = renderDailyTab();
+      else if (state.activeTab === "general") panel.innerHTML = renderGeneralTab();
+      else panel.innerHTML = renderLongTermTab();
+
+      if (editingTarget) {
+        const input = panel.querySelector("[data-edit-input]");
+        if (input) {
+          input.focus();
+          input.setSelectionRange(input.value.length, input.value.length);
+        }
+      }
+      measureA4Fill();
+    }
+
+    function openPrintModal() {
+      measureA4Fill();
+      document.getElementById("modalFrontPct").textContent = `${lastMeasure.frontPct}%`;
+      document.getElementById("modalFrontSub").textContent = `Günlük · ${lastMeasure.frontItems} madde`;
+      document.getElementById("modalBackPct").textContent = `${lastMeasure.backPct}%`;
+      document.getElementById("modalBackSub").textContent = `Genel · ${lastMeasure.backItems} madde`;
+
+      document.getElementById("optDuplex").checked = Boolean(state.printOpts.duplex);
+      document.getElementById("optBlankLines").checked = Boolean(state.printOpts.blankLines);
+      document.getElementById("optIncludeLongTerm").checked = Boolean(state.printOpts.includeLongTerm);
+
+      document.getElementById("printModal").classList.add("open");
+    }
+
+    function renderArchiveModal() {
+      const box = document.getElementById("archiveList");
+      if (!state.archives.length) {
+        box.innerHTML = `<div class="empty">Henüz arşivlenmiş kağıt yok. PDF aldıktan sonra "Arşivle &amp; Yeni Kağıt" ile burada saklayabilirsin.</div>`;
+        return;
+      }
+      box.innerHTML = state.archives.map(ar => {
+        const dCount = Object.values(ar.daily || {}).reduce((a, arr) => a + (arr ? arr.length : 0), 0);
+        const gCount = (ar.general || []).length;
+        return `
+          <div class="archive-item">
+            <div>
+              <strong>${escapeHtml(ar.label)}</strong>
+              <span>Günlük: ${dCount} madde · Genel: ${gCount} madde</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn" data-print-archive="${ar.id}">Yazdır</button>
+              <button type="button" class="btn btn-danger" data-del-archive="${ar.id}">Sil</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ── Edit Helpers ── */
+    function commitEdit(newText) {
+      if (!editingTarget) return;
+      const trimmed = newText.trim();
+      const { scope, dateKey, id } = editingTarget;
+      editingTarget = null;
+      if (!trimmed) {
+        renderMain();
+        return;
+      }
+      const list = scope === "daily" ? getDayList(dateKey) : state[scope];
+      const item = list.find(i => i.id === id);
+      if (item && item.text !== trimmed) {
+        item.text = trimmed;
+        saveState();
+      }
+      renderMain();
+    }
+
+    /* ── Event Delegation ── */
+    document.addEventListener("submit", (e) => {
+      const dailyKey = e.target.getAttribute && e.target.getAttribute("data-add-daily");
+      if (dailyKey) {
+        e.preventDefault();
+        const todayKey = getTodayKey();
+        const tomorrowKey = getTomorrowKey();
+        if (dailyKey !== todayKey && dailyKey !== tomorrowKey) return;
+        const input = e.target.querySelector("input");
+        const text = input.value.trim();
+        if (!text) return;
+        ensureDayList(dailyKey).push({ id: makeId("d"), text, done: false, createdAt: Date.now() });
+        saveState();
+        renderMain();
+        const nextInput = document.querySelector(`[data-add-daily="${dailyKey}"] input`);
+        if (nextInput) nextInput.focus();
+        return;
+      }
+
+      if (e.target.getAttribute && e.target.getAttribute("data-add-general")) {
+        e.preventDefault();
+        const input = e.target.querySelector("input");
+        const text = input.value.trim();
+        if (!text) return;
+        state.general.push({ id: makeId("g"), text, done: false, createdAt: Date.now() });
+        saveState();
+        renderMain();
+        const nextInput = document.querySelector(`[data-add-general] input`);
+        if (nextInput) nextInput.focus();
+        return;
+      }
+
+      if (e.target.getAttribute && e.target.getAttribute("data-add-longterm")) {
+        e.preventDefault();
+        const input = e.target.querySelector("input");
+        const text = input.value.trim();
+        if (!text) return;
+        state.longTerm.push({ id: makeId("lt"), text, done: false, sentTo: [], createdAt: Date.now() });
+        saveState();
+        renderMain();
+        const nextInput = document.querySelector(`[data-add-longterm] input`);
+        if (nextInput) nextInput.focus();
+      }
+    });
+
+    document.addEventListener("change", (e) => {
+      const scope = e.target.getAttribute && e.target.getAttribute("data-check-scope");
+      if (scope) {
+        const id = e.target.getAttribute("data-id");
+        const dateKey = e.target.getAttribute("data-date");
+        const list = scope === "daily" ? getDayList(dateKey) : state[scope];
+        const item = list.find(i => i.id === id);
+        if (item) {
+          item.done = e.target.checked;
+          item.doneAt = item.done ? Date.now() : null;
+          saveState();
+          renderMain();
+        }
+        return;
+      }
+
+      if (e.target.id === "optDuplex" || e.target.id === "optBlankLines" || e.target.id === "optIncludeLongTerm") {
+        state.printOpts.duplex = document.getElementById("optDuplex").checked;
+        state.printOpts.blankLines = document.getElementById("optBlankLines").checked;
+        state.printOpts.includeLongTerm = document.getElementById("optIncludeLongTerm").checked;
+        saveState();
+      }
+    });
+
+    document.addEventListener("dblclick", (e) => {
+      const lbl = e.target.closest("[data-dbl-edit]");
+      if (!lbl) return;
+      e.preventDefault();
+      editingTarget = {
+        scope: lbl.getAttribute("data-dbl-edit"),
+        dateKey: lbl.getAttribute("data-date") || null,
+        id: lbl.getAttribute("data-id")
+      };
+      renderMain();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target && e.target.getAttribute && e.target.getAttribute("data-edit-input")) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          commitEdit(e.target.value);
+        } else if (e.key === "Escape") {
+          editingTarget = null;
+          renderMain();
+        }
+        return;
+      }
+
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+        document.getElementById("menuDropdown").classList.remove("open");
+        return;
+      }
+
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === "1") { state.activeTab = "daily"; saveState({ sync: false }); renderMain(); }
+      else if (e.key === "2") { state.activeTab = "general"; saveState({ sync: false }); renderMain(); }
+      else if (e.key === "3") { state.activeTab = "longTerm"; saveState({ sync: false }); renderMain(); }
+    });
+
+    document.addEventListener("focusout", (e) => {
+      if (e.target && e.target.getAttribute && e.target.getAttribute("data-edit-input")) {
+        commitEdit(e.target.value);
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      // Close menu if clicking outside
+      const menu = document.getElementById("menuDropdown");
+      if (!e.target.closest(".menu-wrap")) {
+        menu.classList.remove("open");
+      }
+
+      // Close modal by backdrop or close button
+      const closeModalId = e.target.closest("[data-close-modal]")?.getAttribute("data-close-modal");
+      if (closeModalId) {
+        document.getElementById(closeModalId).classList.remove("open");
+        return;
+      }
+      if (e.target.classList.contains("modal-backdrop")) {
+        e.target.classList.remove("open");
+        return;
+      }
+
+      // Tabs
+      const tabBtn = e.target.closest("[data-tab]");
+      if (tabBtn) {
+        state.activeTab = tabBtn.getAttribute("data-tab");
+        editingTarget = null;
+        saveState({ sync: false });
+        renderMain();
+        return;
+      }
+
+      // Edit button
+      const editBtn = e.target.closest("[data-edit-start]");
+      if (editBtn) {
+        editingTarget = {
+          scope: editBtn.getAttribute("data-edit-start"),
+          dateKey: editBtn.getAttribute("data-date") || null,
+          id: editBtn.getAttribute("data-id")
+        };
+        renderMain();
+        return;
+      }
+
+      // Delete item
+      const delBtn = e.target.closest("[data-delete]");
+      if (delBtn) {
+        const snap = cloneState();
+        const scope = delBtn.getAttribute("data-delete");
+        const id = delBtn.getAttribute("data-id");
+        const dateKey = delBtn.getAttribute("data-date");
+        if (scope === "daily") {
+          state.daily[dateKey] = getDayList(dateKey).filter(i => i.id !== id);
+          cleanupEmptyDays();
+        } else {
+          state[scope] = state[scope].filter(i => i.id !== id);
+        }
+        saveState();
+        renderMain();
+        showToast("Madde silindi.", snap);
+        return;
+      }
+
+      // Move between daily dates (Bugün <-> Yarın / Past -> Bugün)
+      const moveDailyBtn = e.target.closest("[data-move-daily]");
+      if (moveDailyBtn) {
+        const fromDate = moveDailyBtn.getAttribute("data-move-daily");
+        const toDate = moveDailyBtn.getAttribute("data-target-date");
+        const id = moveDailyBtn.getAttribute("data-id");
+        const list = getDayList(fromDate);
+        const idx = list.findIndex(i => i.id === id);
+        if (idx !== -1) {
+          const [item] = list.splice(idx, 1);
+          ensureDayList(toDate).push(item);
+          cleanupEmptyDays();
+          saveState();
+          renderMain();
+          showToast(toDate === getTodayKey() ? "Bugüne taşındı." : "Yarına taşındı.");
+        }
+        return;
+      }
+
+      // Daily -> General
+      const dToG = e.target.closest("[data-daily-to-general]");
+      if (dToG) {
+        const fromDate = dToG.getAttribute("data-daily-to-general");
+        const id = dToG.getAttribute("data-id");
+        const list = getDayList(fromDate);
+        const idx = list.findIndex(i => i.id === id);
+        if (idx !== -1) {
+          const [item] = list.splice(idx, 1);
+          state.general.push({ id: makeId("g"), text: item.text, done: item.done, createdAt: Date.now() });
+          cleanupEmptyDays();
+          saveState();
+          renderMain();
+          showToast("Genel Plan'a taşındı.");
+        }
+        return;
+      }
+
+      // Carry all unchecked past daily tasks to Today
+      if (e.target.id === "btnCarryPast") {
+        const todayKey = getTodayKey();
+        const pastKeys = Object.keys(state.daily).filter(k => k < todayKey);
+        let moved = 0;
+        for (const pk of pastKeys) {
+          const keep = [];
+          for (const item of getDayList(pk)) {
+            if (!item.done) {
+              ensureDayList(todayKey).push(item);
+              moved++;
+            } else {
+              keep.push(item);
+            }
+          }
+          state.daily[pk] = keep;
+        }
+        cleanupEmptyDays();
+        saveState();
+        renderMain();
+        showToast(`${moved} tamamlanmayan görev bugüne taşındı.`);
+        return;
+      }
+
+      // General -> Today / Tomorrow
+      const gToD = e.target.closest("[data-general-to-daily]");
+      if (gToD) {
+        const target = gToD.getAttribute("data-general-to-daily");
+        const id = gToD.getAttribute("data-id");
+        const idx = state.general.findIndex(i => i.id === id);
+        if (idx !== -1) {
+          const [item] = state.general.splice(idx, 1);
+          const dateKey = target === "today" ? getTodayKey() : getTomorrowKey();
+          ensureDayList(dateKey).push({ id: makeId("d"), text: item.text, done: item.done, createdAt: Date.now() });
+          saveState();
+          renderMain();
+          showToast(target === "today" ? "Bugüne taşındı." : "Yarına taşındı.");
+        }
+        return;
+      }
+
+      // General -> Long Term
+      const gToL = e.target.closest("[data-general-to-long]");
+      if (gToL) {
+        const id = gToL.getAttribute("data-general-to-long");
+        const idx = state.general.findIndex(i => i.id === id);
+        if (idx !== -1) {
+          const [item] = state.general.splice(idx, 1);
+          state.longTerm.push({ id: makeId("lt"), text: item.text, done: item.done, sentTo: [], createdAt: Date.now() });
+          saveState();
+          renderMain();
+          showToast("Uzun Vade Plan'a taşındı.");
+        }
+        return;
+      }
+
+      // Long Term -> Send copy to General / Today / Tomorrow
+      const ltSend = e.target.closest("[data-long-send]");
+      if (ltSend) {
+        const target = ltSend.getAttribute("data-long-send");
+        const id = ltSend.getAttribute("data-id");
+        const item = state.longTerm.find(i => i.id === id);
+        if (item) {
+          const textWithSubs = item.subitems && item.subitems.length
+            ? `${item.text} (${item.subitems.join(" / ")})`
+            : item.text;
+          item.sentTo = Array.isArray(item.sentTo) ? item.sentTo : [];
+          if (target === "general") {
+            state.general.push({ id: makeId("g"), text: textWithSubs, done: false, createdAt: Date.now() });
+            if (!item.sentTo.includes("Genel")) item.sentTo.push("Genel");
+            showToast("Genel Plan'a eklendi.");
+          } else if (target === "today") {
+            ensureDayList(getTodayKey()).push({ id: makeId("d"), text: textWithSubs, done: false, createdAt: Date.now() });
+            if (!item.sentTo.includes("Bugün")) item.sentTo.push("Bugün");
+            showToast("Bugüne eklendi.");
+          } else if (target === "tomorrow") {
+            ensureDayList(getTomorrowKey()).push({ id: makeId("d"), text: textWithSubs, done: false, createdAt: Date.now() });
+            if (!item.sentTo.includes("Yarın")) item.sentTo.push("Yarın");
+            showToast("Yarına eklendi.");
+          }
+          saveState();
+          renderMain();
+        }
+        return;
+      }
+
+      // Clear done in General or LongTerm
+      const clearScope = e.target.closest("[data-clear-done]")?.getAttribute("data-clear-done");
+      if (clearScope) {
+        const snap = cloneState();
+        const before = state[clearScope].length;
+        state[clearScope] = state[clearScope].filter(i => !i.done);
+        const removed = before - state[clearScope].length;
+        saveState();
+        renderMain();
+        showToast(`${removed} tamamlanan madde temizlendi.`, snap);
+        return;
+      }
+
+      // Archive print / delete
+      const printArcId = e.target.closest("[data-print-archive]")?.getAttribute("data-print-archive");
+      if (printArcId) {
+        const ar = state.archives.find(a => a.id === printArcId);
+        if (ar) {
+          buildPrintMarkup({ daily: ar.daily, general: ar.general });
+          document.getElementById("archiveModal").classList.remove("open");
+          window.print();
+        }
+        return;
+      }
+
+      const delArcId = e.target.closest("[data-del-archive]")?.getAttribute("data-del-archive");
+      if (delArcId) {
+        state.archives = state.archives.filter(a => a.id !== delArcId);
+        saveState();
+        updateHeaderAndCounts();
+        renderArchiveModal();
+        showToast("Arşiv kaydı silindi.");
+      }
+    });
+
+    /* ── Topbar & Modal Buttons ── */
+    document.getElementById("btnSync").addEventListener("click", () => {
+      renderSyncModal();
+      document.getElementById("syncModal").classList.add("open");
+    });
+
+    document.getElementById("syncModalBody").addEventListener("submit", (e) => {
+      if (e.target && e.target.id === "syncConnectForm") {
+        e.preventDefault();
+        const tok = document.getElementById("syncTokenInput").value;
+        const gid = document.getElementById("syncGistInput").value;
+        connectGist(tok, gid);
+      }
+    });
+
+    document.getElementById("syncModalBody").addEventListener("click", async (e) => {
+      const id = e.target && e.target.id;
+      if (id === "btnCopyGistId") {
+        try {
+          await navigator.clipboard.writeText(syncCfg.gistId);
+          showToast("Gist ID kopyalandı.");
+        } catch {
+          showToast("Kopyalanamadı — elle seçip kopyalayabilirsin.");
+        }
+      } else if (id === "btnSyncNow") {
+        pullFromGist({ silent: false });
+      } else if (id === "btnForcePullNow") {
+        if (!confirm("Bu cihazdaki veriler buluttaki kopyayla değiştirilsin mi?")) return;
+        syncCfg.dirty = false;
+        syncCfg.lastRemoteUpdatedAt = 0;
+        syncCfg.lastRemoteRevision = "";
+        pullFromGist({ silent: false });
+      } else if (id === "btnUseRemote") {
+        if (syncRuntime.conflictRemote) {
+          applyRemoteState(syncRuntime.conflictRemote);
+          renderSyncModal();
+          showToast("Buluttaki planlar uygulandı.");
+        }
+      } else if (id === "btnForcePush") {
+        await pushToGist({ force: true });
+        renderSyncModal();
+        showToast("Bu cihazdaki planlar buluta yazıldı.");
+      } else if (id === "btnDisconnectSync") {
+        if (!confirm("Bulut senkron bağlantısı bu cihazdan kaldırılsın mı? Yerel görevlerin silinmez.")) return;
+        clearTimeout(pushTimer);
+        syncCfg = { token: "", gistId: "", lastRemoteUpdatedAt: 0, lastRemoteRevision: "", lastSyncAt: 0, dirty: false };
+        syncRuntime = { status: "idle", error: "", conflictRemote: null };
+        saveSyncConfig();
+        updateSyncIndicator();
+        renderSyncModal();
+        showToast("Bulut bağlantısı kesildi.");
+      }
+    });
+
+    document.getElementById("btnTheme").addEventListener("click", () => {
+      currentTheme = currentTheme === "light" ? "dark" : "light";
+      try { localStorage.setItem(THEME_KEY, currentTheme); } catch {}
+      applyTheme();
+    });
+
+    document.getElementById("btnMenu").addEventListener("click", (e) => {
+      e.stopPropagation();
+      document.getElementById("menuDropdown").classList.toggle("open");
+    });
+
+    document.getElementById("btnOpenPrint").addEventListener("click", openPrintModal);
+
+    document.getElementById("btnDoPrint").addEventListener("click", () => {
+      buildPrintMarkup();
+      document.getElementById("printModal").classList.remove("open");
+      setTimeout(() => window.print(), 60);
+    });
+
+    document.getElementById("btnArchiveAfterPrint").addEventListener("click", () => {
+      const hasDaily = Object.keys(state.daily).some(k => getDayList(k).length > 0);
+      const hasGeneral = state.general.length > 0;
+      if (!hasDaily && !hasGeneral) {
+        showToast("Arşivlenecek madde yok.");
+        return;
+      }
+      if (!confirm("Mevcut Günlük ve Genel kağıt arşive kaydedilsin mi? Tamamlanan maddeler temizlenir, tamamlanmayanlar yeni kağıtta kalır.")) {
+        return;
+      }
+
+      const snap = cloneState();
+      const dailyKeys = Object.keys(state.daily).filter(k => getDayList(k).length > 0).sort();
+      const label = dailyKeys.length > 1
+        ? `${formatDateShort(dailyKeys[0])} – ${formatDateShort(dailyKeys[dailyKeys.length - 1])}`
+        : formatDateShort(getTodayKey());
+
+      state.archives.unshift({
+        id: makeId("arc"),
+        createdAt: Date.now(),
+        label,
+        daily: JSON.parse(JSON.stringify(state.daily)),
+        general: JSON.parse(JSON.stringify(state.general))
+      });
+
+      // Keep unfinished tasks on the new sheet; remove completed tasks & completed past days
+      const todayKey = getTodayKey();
+      const nextDaily = {};
+      for (const k of Object.keys(state.daily)) {
+        const unfinished = getDayList(k).filter(i => !i.done);
+        if (!unfinished.length) continue;
+        if (k < todayKey) {
+          nextDaily[todayKey] = (nextDaily[todayKey] || []).concat(unfinished);
+        } else {
+          nextDaily[k] = (nextDaily[k] || []).concat(unfinished);
+        }
+      }
+      state.daily = nextDaily;
+      state.general = state.general.filter(i => !i.done);
+
+      saveState();
+      document.getElementById("printModal").classList.remove("open");
+      renderMain();
+      showToast("Kağıt arşive alındı, yeni kağıt hazır.", snap);
+    });
+
+    document.getElementById("btnOpenArchive").addEventListener("click", () => {
+      document.getElementById("menuDropdown").classList.remove("open");
+      renderArchiveModal();
+      document.getElementById("archiveModal").classList.add("open");
+    });
+
+    document.getElementById("btnExport").addEventListener("click", () => {
+      document.getElementById("menuDropdown").classList.remove("open");
+      const blob = new Blob([JSON.stringify(getSyncPayload(), null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `planlar-yedek-${getTodayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("JSON yedeği indirildi.");
+    });
+
+    document.getElementById("btnImport").addEventListener("click", () => {
+      document.getElementById("menuDropdown").classList.remove("open");
+      document.getElementById("importInput").click();
+    });
+
+    document.getElementById("importInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          const def = buildDefaultState();
+          state = {
+            ...def,
+            ...parsed,
+            daily: parsed.daily && typeof parsed.daily === "object" ? parsed.daily : {},
+            general: Array.isArray(parsed.general) ? parsed.general : [],
+            longTerm: Array.isArray(parsed.longTerm) ? parsed.longTerm : def.longTerm,
+            archives: Array.isArray(parsed.archives) ? parsed.archives : [],
+            printOpts: { ...def.printOpts, ...(parsed.printOpts || {}) }
+          };
+          saveState();
+          renderMain();
+          showToast("Yedek içe aktarıldı.");
+        } catch {
+          showToast("Geçersiz JSON dosyası.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    /* btnResetLongTerm disabled on hosted build */
+
+    document.getElementById("btnResetAll").addEventListener("click", () => {
+      document.getElementById("menuDropdown").classList.remove("open");
+      if (!confirm("Tüm günlük, genel, uzun vade ve arşiv kayıtları varsayılana sıfırlansın mı?")) return;
+      state = buildDefaultState();
+      saveState();
+      renderMain();
+      showToast("Tüm veriler sıfırlandı.");
+    });
+
+    document.getElementById("toastUndo").addEventListener("click", () => {
+      if (!undoSnapshot) return;
+      state = undoSnapshot;
+      undoSnapshot = null;
+      saveState();
+      renderMain();
+      document.getElementById("toast").classList.remove("show");
+    });
+
+    window.addEventListener("beforeprint", () => {
+      if (!document.getElementById("printArea").innerHTML.trim()) {
+        buildPrintMarkup();
+      }
+    });
+
+    window.addEventListener("afterprint", () => {
+      // Refresh printArea for next Ctrl+P
+      buildPrintMarkup();
+    });
+
+    // Auto-rollover at midnight + auto-pull when returning to tab / iPhone app
+    function checkDayRollover() {
+      const nowKey = getTodayKey();
+      if (nowKey !== lastKnownTodayKey) {
+        lastKnownTodayKey = nowKey;
+        renderMain();
+      }
+    }
+    setInterval(checkDayRollover, 60000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        checkDayRollover();
+        pullFromGist({ silent: true });
+      }
+    });
+    window.addEventListener("focus", () => {
+      checkDayRollover();
+      pullFromGist({ silent: true });
+    });
+    window.addEventListener("pagehide", () => {
+      if (isSyncConfigured() && syncCfg.dirty) {
+        try {
+          const body = JSON.stringify({
+            description: GIST_DESCRIPTION,
+            files: { [GIST_FILENAME]: { content: JSON.stringify(getSyncPayload(), null, 2) } }
+          });
+          if (body.length < 60000) {
+            fetch(`https://api.github.com/gists/${encodeURIComponent(syncCfg.gistId)}`, {
+              method: "PATCH",
+              keepalive: true,
+              headers: {
+                "Accept": "application/vnd.github+json",
+                "Authorization": `Bearer ${syncCfg.token.trim()}`,
+                "X-GitHub-Api-Version": "2022-11-28",
+                "Content-Type": "application/json"
+              },
+              body
+            });
+          }
+        } catch {}
+      }
+    });
+
+    renderMain();
+    buildPrintMarkup();
+    updateSyncIndicator();
+    if (isSyncConfigured()) {
+      pullFromGist({ silent: true });
+    }
+  </script>
+</body>
+</html>

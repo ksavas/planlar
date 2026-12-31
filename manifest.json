@@ -1,0 +1,9 @@
+{
+  "name": "Planlar — Günlük · Genel · Uzun Vade",
+  "short_name": "Planlar",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "lang": "tr"
+}
