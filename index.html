@@ -1392,11 +1392,14 @@
 
   <script>
     const STORAGE_KEY = "personal_plans_v1";
+    const STORAGE_BACKUP_KEY = "personal_plans_backup_v1";
+    const DRAFTS_KEY = "personal_plans_drafts_v1";
     const THEME_KEY = "personal_plans_theme_v1";
     const UI_KEY = "personal_plans_ui_v1";
     const SYNC_KEY = "personal_plans_sync_v1";
     const GIST_FILENAME = "planlar-data.json";
     const GIST_DESCRIPTION = "Planlar — Günlük · Genel · Uzun Vade (Otomatik Senkron)";
+    const TOMBSTONE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
     const LONG_TERM_REMINDER =
       "Her gün, ertesi gün planlanırken buraya bakılacak. Yapılabilecek olanlar buradan Genel Plan veya Günlük Plan'a yazılacak ve tamamlanınca buradan silinecek.";
@@ -1473,6 +1476,7 @@
         general: [],
         longTerm: buildDefaultLongTerm(),
         archives: [],
+        deletedIds: {},
         printOpts: {
           duplex: true,
           blankLines: false,
@@ -1492,18 +1496,148 @@
         general: Array.isArray(parsed.general) ? parsed.general : [],
         longTerm: Array.isArray(parsed.longTerm) ? parsed.longTerm : def.longTerm,
         archives: Array.isArray(parsed.archives) ? parsed.archives : [],
+        deletedIds: parsed.deletedIds && typeof parsed.deletedIds === "object" ? parsed.deletedIds : {},
         printOpts: { ...def.printOpts, ...(parsed.printOpts || {}) }
       };
     }
 
     function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return buildDefaultState();
-        return normalizeState(JSON.parse(raw));
-      } catch {
-        return buildDefaultState();
+      for (const key of [STORAGE_KEY, STORAGE_BACKUP_KEY]) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) continue;
+          return normalizeState(JSON.parse(raw));
+        } catch {}
       }
+      return buildDefaultState();
+    }
+
+    function loadDrafts() {
+      try {
+        const raw = localStorage.getItem(DRAFTS_KEY);
+        if (!raw) return {};
+        const p = JSON.parse(raw);
+        return p && typeof p === "object" ? p : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveDrafts() {
+      try { localStorage.setItem(DRAFTS_KEY, JSON.stringify(drafts)); } catch {}
+    }
+
+    function pruneTombstones(map) {
+      const now = Date.now();
+      const out = {};
+      for (const [id, ts] of Object.entries(map || {})) {
+        if (typeof ts === "number" && now - ts < TOMBSTONE_TTL_MS) {
+          out[id] = ts;
+        }
+      }
+      return out;
+    }
+
+    function markDeleted(id) {
+      if (!id) return;
+      state.deletedIds = state.deletedIds && typeof state.deletedIds === "object" ? state.deletedIds : {};
+      state.deletedIds[id] = Date.now();
+    }
+
+    function mergeItemLists(localList, remoteList, mergedDeleted, localUpdatedAt, remoteUpdatedAt) {
+      const byId = new Map();
+      const order = [];
+      const addAll = (list, sideUpdatedAt) => {
+        for (const item of Array.isArray(list) ? list : []) {
+          if (!item || !item.id) continue;
+          const itemTs = item.updatedAt || item.doneAt || item.createdAt || sideUpdatedAt || 0;
+          const delTs = mergedDeleted[item.id] || 0;
+          if (delTs && delTs >= itemTs) continue;
+          if (!byId.has(item.id)) {
+            byId.set(item.id, { item: JSON.parse(JSON.stringify(item)), ts: itemTs });
+            order.push(item.id);
+          } else {
+            const existing = byId.get(item.id);
+            if (itemTs > existing.ts) {
+              byId.set(item.id, { item: JSON.parse(JSON.stringify(item)), ts: itemTs });
+            }
+          }
+        }
+      };
+      // Prefer newer side first for tie-breaking, while keeping unique items from BOTH sides
+      if (remoteUpdatedAt >= localUpdatedAt) {
+        addAll(remoteList, remoteUpdatedAt);
+        addAll(localList, localUpdatedAt);
+      } else {
+        addAll(localList, localUpdatedAt);
+        addAll(remoteList, remoteUpdatedAt);
+      }
+      return order.map(id => byId.get(id).item);
+    }
+
+    function mergeStates(localSt, remoteSt) {
+      const mergedDeleted = {};
+      for (const src of [localSt.deletedIds || {}, remoteSt.deletedIds || {}]) {
+        for (const [id, ts] of Object.entries(src)) {
+          if (typeof ts === "number") {
+            mergedDeleted[id] = Math.max(mergedDeleted[id] || 0, ts);
+          }
+        }
+      }
+      const cleanDeleted = pruneTombstones(mergedDeleted);
+
+      const allDayKeys = new Set([
+        ...Object.keys(localSt.daily || {}),
+        ...Object.keys(remoteSt.daily || {})
+      ]);
+      const mergedDaily = {};
+      for (const dk of allDayKeys) {
+        const list = mergeItemLists(
+          (localSt.daily && localSt.daily[dk]) || [],
+          (remoteSt.daily && remoteSt.daily[dk]) || [],
+          cleanDeleted,
+          localSt.updatedAt || 0,
+          remoteSt.updatedAt || 0
+        );
+        if (list.length) mergedDaily[dk] = list;
+      }
+
+      const mergedGeneral = mergeItemLists(
+        localSt.general || [],
+        remoteSt.general || [],
+        cleanDeleted,
+        localSt.updatedAt || 0,
+        remoteSt.updatedAt || 0
+      );
+
+      const mergedLongTerm = mergeItemLists(
+        localSt.longTerm || [],
+        remoteSt.longTerm || [],
+        cleanDeleted,
+        localSt.updatedAt || 0,
+        remoteSt.updatedAt || 0
+      );
+
+      const mergedArchives = mergeItemLists(
+        localSt.archives || [],
+        remoteSt.archives || [],
+        cleanDeleted,
+        localSt.updatedAt || 0,
+        remoteSt.updatedAt || 0
+      ).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      return normalizeState({
+        version: 1,
+        updatedAt: Date.now(),
+        revision: makeId("rev"),
+        activeTab: localSt.activeTab,
+        daily: mergedDaily,
+        general: mergedGeneral,
+        longTerm: mergedLongTerm,
+        archives: mergedArchives,
+        deletedIds: cleanDeleted,
+        printOpts: { ...(remoteSt.printOpts || {}), ...(localSt.printOpts || {}) }
+      });
     }
 
     function loadTheme() {
@@ -1555,9 +1689,11 @@
     }
 
     let state = loadState();
+    let drafts = loadDrafts();
     let currentTheme = loadTheme();
     let uiPrefs = loadUiPrefs();
     let syncCfg = loadSyncConfig();
+    let pendingPushAfterBusy = false;
 
     function saveUiPrefs() {
       try { localStorage.setItem(UI_KEY, JSON.stringify(uiPrefs)); } catch {}
@@ -1591,6 +1727,7 @@
     }
 
     function getSyncPayload() {
+      state.deletedIds = pruneTombstones(state.deletedIds);
       return {
         version: 1,
         updatedAt: state.updatedAt || Date.now(),
@@ -1599,8 +1736,19 @@
         general: state.general,
         longTerm: state.longTerm,
         archives: state.archives,
+        deletedIds: state.deletedIds,
         printOpts: state.printOpts
       };
+    }
+
+    function persistLocalState() {
+      const serialized = JSON.stringify(state);
+      try {
+        localStorage.setItem(STORAGE_KEY, serialized);
+        localStorage.setItem(STORAGE_BACKUP_KEY, serialized);
+      } catch {
+        showToast("Tarayıcı depolama alanı dolu — JSON yedek al.");
+      }
     }
 
     function saveState(opts = {}) {
@@ -1609,11 +1757,7 @@
         state.updatedAt = Date.now();
         state.revision = makeId("rev");
       }
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {
-        showToast("Tarayıcı depolama alanı dolu — JSON yedek al.");
-      }
+      persistLocalState();
       if (shouldSync && isSyncConfigured()) {
         syncCfg.dirty = true;
         saveSyncConfig();
@@ -1733,6 +1877,9 @@
 
     function remoteHasChanged(remoteData) {
       if (!remoteData) return false;
+      if (remoteData.revision && state.revision && remoteData.revision === state.revision) {
+        return false;
+      }
       if (remoteData.revision && syncCfg.lastRemoteRevision) {
         return remoteData.revision !== syncCfg.lastRemoteRevision;
       }
@@ -1748,7 +1895,7 @@
       syncCfg.lastSyncAt = Date.now();
       syncCfg.dirty = false;
       syncRuntime = { status: "ok", error: "", conflictRemote: null };
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      persistLocalState();
       saveSyncConfig();
       renderMain();
       updateSyncIndicator();
@@ -1758,6 +1905,7 @@
       if (!state.updatedAt) state.updatedAt = Date.now();
       if (!state.revision) state.revision = makeId("rev");
       const payload = getSyncPayload();
+      const pushedRevision = payload.revision;
       await ghFetch(`/gists/${encodeURIComponent(gistId)}`, {
         method: "PATCH",
         body: JSON.stringify({
@@ -1768,17 +1916,30 @@
         })
       }, tokenOverride);
       syncCfg.lastRemoteUpdatedAt = payload.updatedAt;
-      syncCfg.lastRemoteRevision = payload.revision;
+      syncCfg.lastRemoteRevision = pushedRevision;
       syncCfg.lastSyncAt = Date.now();
-      syncCfg.dirty = false;
-      syncRuntime = { status: "ok", error: "", conflictRemote: null };
+      // CRITICAL: only clear dirty if user did not make a newer edit while PATCH was in flight
+      if (state.revision === pushedRevision) {
+        syncCfg.dirty = false;
+        syncRuntime = { status: "ok", error: "", conflictRemote: null };
+      } else {
+        syncCfg.dirty = true;
+        pendingPushAfterBusy = true;
+      }
       saveSyncConfig();
       updateSyncIndicator();
     }
 
+    function drainPendingPush() {
+      if ((pendingPushAfterBusy || syncCfg.dirty) && isSyncConfigured() && !isOffline() && !syncBusy && syncRuntime.status !== "conflict" && syncRuntime.status !== "err") {
+        pendingPushAfterBusy = false;
+        schedulePush(350);
+      }
+    }
+
     async function connectGist(rawToken, rawGistId) {
-      const token = rawToken.trim();
-      const manualGistId = rawGistId.trim();
+      const token = String(rawToken || "").replace(/[\s\u200B-\u200D\uFEFF]/g, "");
+      const manualGistId = String(rawGistId || "").replace(/[\s\u200B-\u200D\uFEFF]/g, "");
       if (!token) {
         syncRuntime = { status: "err", error: "Lütfen GitHub Token yapıştır.", conflictRemote: null };
         renderSyncModal();
@@ -1918,11 +2079,16 @@
         if (document.getElementById("syncModal").classList.contains("open")) {
           renderSyncModal();
         }
+        drainPendingPush();
       }
     }
 
     async function pushToGist({ force = false } = {}) {
-      if (!isSyncConfigured() || syncBusy) return;
+      if (!isSyncConfigured()) return;
+      if (syncBusy) {
+        pendingPushAfterBusy = true;
+        return;
+      }
       clearTimeout(pushTimer);
       if (isOffline()) {
         syncRuntime = { ...syncRuntime, status: "offline", error: "" };
@@ -1930,6 +2096,7 @@
         return;
       }
       syncBusy = true;
+      pendingPushAfterBusy = false;
       syncRuntime = { ...syncRuntime, status: "busy", error: "" };
       updateSyncIndicator();
 
@@ -1956,15 +2123,16 @@
         if (document.getElementById("syncModal").classList.contains("open")) {
           renderSyncModal();
         }
+        drainPendingPush();
       }
     }
 
-    function schedulePush() {
+    function schedulePush(delayMs = 500) {
       clearTimeout(pushTimer);
       updateSyncIndicator();
       pushTimer = setTimeout(() => {
         pushToGist();
-      }, 1200);
+      }, delayMs);
     }
 
     function renderSyncModal() {
@@ -1977,11 +2145,14 @@
         const remTime = formatClock(rem.updatedAt);
         box.innerHTML = `
           <div class="sync-banner warn">
-            <strong>Senkron Çakışması:</strong> Hem bu cihazda (${locTime}) hem de bulutta (${remTime}) farklı değişiklikler var. Hangisi geçerli olsun?
+            <strong>Senkron Çakışması:</strong> Hem bu cihazda (${locTime}) hem de bulutta (${remTime}) farklı değişiklikler var. İkisini birleştirirsen hiçbir cihazdaki görev kaybolmaz.
           </div>
-          <div class="modal-actions" style="justify-content:space-between;">
-            <button type="button" class="btn btn-primary" id="btnUseRemote">Buluttakini Al</button>
-            <button type="button" class="btn" id="btnForcePush">Bu Cihazdakini Buluta Yaz</button>
+          <div class="modal-actions" style="flex-direction:column; align-items:stretch;">
+            <button type="button" class="btn btn-primary" id="btnMergeBoth" style="justify-content:center;">İkisini Birleştir (Önerilen · Kayıp Olmaz)</button>
+            <div style="display:flex; gap:8px; justify-content:space-between; flex-wrap:wrap; margin-top:4px;">
+              <button type="button" class="btn" id="btnUseRemote">Sadece Buluttakini Al</button>
+              <button type="button" class="btn" id="btnForcePush">Sadece Bu Cihazı Yaz</button>
+            </div>
           </div>
         `;
         return;
@@ -2181,7 +2352,7 @@
           <div class="day-body">
             ${canAdd ? `
               <form class="add-form" data-add-daily="${dateKey}">
-                <input type="text" class="add-input" placeholder="${placeholder}" aria-label="${escapeHtml(badgeTitle)} için görev" autocomplete="off" />
+                <input type="text" class="add-input" data-draft-key="daily:${dateKey}" value="${escapeHtml(drafts["daily:" + dateKey] || "")}" placeholder="${placeholder}" aria-label="${escapeHtml(badgeTitle)} için görev" autocomplete="off" />
                 <button type="submit" class="btn btn-primary">Ekle</button>
               </form>
             ` : ""}
@@ -2313,7 +2484,7 @@
             </div>
           </div>
           <form class="add-form" data-add-general="1">
-            <input type="text" class="add-input" placeholder="Önümüzdeki 1–2 hafta için görev ekle..." aria-label="Genel plan görevi" autocomplete="off" />
+            <input type="text" class="add-input" data-draft-key="general" value="${escapeHtml(drafts.general || "")}" placeholder="Önümüzdeki 1–2 hafta için görev ekle..." aria-label="Genel plan görevi" autocomplete="off" />
             <button type="submit" class="btn btn-primary">Ekle</button>
           </form>
           ${activeItems.length ? `
@@ -2348,7 +2519,7 @@
           </div>
           <div class="reminder-note">${escapeHtml(LONG_TERM_REMINDER)}</div>
           <form class="add-form" data-add-longterm="1">
-            <input type="text" class="add-input" placeholder="Uzun vade planına yeni madde ekle..." aria-label="Uzun vade maddesi" autocomplete="off" />
+            <input type="text" class="add-input" data-draft-key="longTerm" value="${escapeHtml(drafts.longTerm || "")}" placeholder="Uzun vade planına yeni madde ekle..." aria-label="Uzun vade maddesi" autocomplete="off" />
             <button type="submit" class="btn btn-primary">Ekle</button>
           </form>
           ${activeItems.length ? `
@@ -2588,6 +2759,17 @@
     }
 
     function renderMain() {
+      // Preserve active draft input focus & selection across background sync re-renders
+      const activeEl = document.activeElement;
+      let focusRestore = null;
+      if (activeEl && activeEl.getAttribute && activeEl.getAttribute("data-draft-key")) {
+        focusRestore = {
+          draftKey: activeEl.getAttribute("data-draft-key"),
+          start: activeEl.selectionStart,
+          end: activeEl.selectionEnd
+        };
+      }
+
       applyTheme();
       updateHeaderAndCounts();
       const panel = document.getElementById("mainPanel");
@@ -2600,6 +2782,16 @@
         if (input) {
           input.focus();
           input.setSelectionRange(input.value.length, input.value.length);
+        }
+      } else if (focusRestore) {
+        const inp = panel.querySelector(`[data-draft-key="${focusRestore.draftKey}"]`);
+        if (inp) {
+          inp.focus();
+          try {
+            if (typeof focusRestore.start === "number") {
+              inp.setSelectionRange(focusRestore.start, focusRestore.end);
+            }
+          } catch {}
         }
       }
       measureA4Fill();
@@ -2672,12 +2864,22 @@
       const item = list.find(i => i.id === id);
       if (item && item.text !== trimmed) {
         item.text = trimmed;
+        item.updatedAt = Date.now();
         saveState();
       }
       renderMain();
     }
 
     /* ── Event Delegation ── */
+    document.addEventListener("input", (e) => {
+      const draftKey = e.target && e.target.getAttribute && e.target.getAttribute("data-draft-key");
+      if (draftKey) {
+        if (e.target.value) drafts[draftKey] = e.target.value;
+        else delete drafts[draftKey];
+        saveDrafts();
+      }
+    });
+
     document.addEventListener("submit", (e) => {
       const dailyKey = e.target.getAttribute && e.target.getAttribute("data-add-daily");
       if (dailyKey) {
@@ -2688,7 +2890,10 @@
         const input = e.target.querySelector("input");
         const text = input.value.trim();
         if (!text) return;
-        ensureDayList(dailyKey).push({ id: makeId("d"), text, done: false, createdAt: Date.now() });
+        const now = Date.now();
+        ensureDayList(dailyKey).push({ id: makeId("d"), text, done: false, createdAt: now, updatedAt: now });
+        delete drafts["daily:" + dailyKey];
+        saveDrafts();
         saveState();
         renderMain();
         const nextInput = document.querySelector(`[data-add-daily="${dailyKey}"] input`);
@@ -2701,7 +2906,10 @@
         const input = e.target.querySelector("input");
         const text = input.value.trim();
         if (!text) return;
-        state.general.push({ id: makeId("g"), text, done: false, createdAt: Date.now() });
+        const now = Date.now();
+        state.general.push({ id: makeId("g"), text, done: false, createdAt: now, updatedAt: now });
+        delete drafts.general;
+        saveDrafts();
         saveState();
         renderMain();
         const nextInput = document.querySelector(`[data-add-general] input`);
@@ -2714,7 +2922,10 @@
         const input = e.target.querySelector("input");
         const text = input.value.trim();
         if (!text) return;
-        state.longTerm.push({ id: makeId("lt"), text, done: false, sentTo: [], createdAt: Date.now() });
+        const now = Date.now();
+        state.longTerm.push({ id: makeId("lt"), text, done: false, sentTo: [], createdAt: now, updatedAt: now });
+        delete drafts.longTerm;
+        saveDrafts();
         saveState();
         renderMain();
         const nextInput = document.querySelector(`[data-add-longterm] input`);
@@ -2730,8 +2941,10 @@
         const list = scope === "daily" ? getDayList(dateKey) : state[scope];
         const item = list.find(i => i.id === id);
         if (item) {
+          const now = Date.now();
           item.done = e.target.checked;
-          item.doneAt = item.done ? Date.now() : null;
+          item.doneAt = item.done ? now : null;
+          item.updatedAt = now;
           saveState();
           renderMain();
         }
@@ -2862,6 +3075,7 @@
         } else {
           state[scope] = state[scope].filter(i => i.id !== id);
         }
+        markDeleted(id);
         saveState();
         renderMain();
         showToast("Madde silindi.", snap);
@@ -2896,7 +3110,9 @@
         const idx = list.findIndex(i => i.id === id);
         if (idx !== -1) {
           const [item] = list.splice(idx, 1);
-          state.general.push({ id: makeId("g"), text: item.text, done: item.done, createdAt: Date.now() });
+          markDeleted(item.id);
+          const now = Date.now();
+          state.general.push({ id: makeId("g"), text: item.text, done: item.done, createdAt: now, updatedAt: now });
           cleanupEmptyDays();
           saveState();
           renderMain();
@@ -2937,8 +3153,10 @@
         const idx = state.general.findIndex(i => i.id === id);
         if (idx !== -1) {
           const [item] = state.general.splice(idx, 1);
+          markDeleted(item.id);
+          const now = Date.now();
           const dateKey = target === "today" ? getTodayKey() : getTomorrowKey();
-          ensureDayList(dateKey).push({ id: makeId("d"), text: item.text, done: item.done, createdAt: Date.now() });
+          ensureDayList(dateKey).push({ id: makeId("d"), text: item.text, done: item.done, createdAt: now, updatedAt: now });
           saveState();
           renderMain();
           showToast(target === "today" ? "Bugüne taşındı." : "Yarına taşındı.");
@@ -2953,7 +3171,9 @@
         const idx = state.general.findIndex(i => i.id === id);
         if (idx !== -1) {
           const [item] = state.general.splice(idx, 1);
-          state.longTerm.push({ id: makeId("lt"), text: item.text, done: item.done, sentTo: [], createdAt: Date.now() });
+          markDeleted(item.id);
+          const now = Date.now();
+          state.longTerm.push({ id: makeId("lt"), text: item.text, done: item.done, sentTo: [], createdAt: now, updatedAt: now });
           saveState();
           renderMain();
           showToast("Uzun Vade Plan'a taşındı.");
@@ -2995,12 +3215,12 @@
       const clearScope = e.target.closest("[data-clear-done]")?.getAttribute("data-clear-done");
       if (clearScope) {
         const snap = cloneState();
-        const before = state[clearScope].length;
+        const removedItems = state[clearScope].filter(i => i.done);
+        removedItems.forEach(i => markDeleted(i.id));
         state[clearScope] = state[clearScope].filter(i => !i.done);
-        const removed = before - state[clearScope].length;
         saveState();
         renderMain();
-        showToast(`${removed} tamamlanan madde temizlendi.`, snap);
+        showToast(`${removedItems.length} tamamlanan madde temizlendi.`, snap);
         return;
       }
 
@@ -3020,6 +3240,7 @@
       const delArcId = e.target.closest("[data-del-archive]")?.getAttribute("data-del-archive");
       if (delArcId) {
         state.archives = state.archives.filter(a => a.id !== delArcId);
+        markDeleted(delArcId);
         saveState();
         updateHeaderAndCounts();
         renderArchiveModal();
@@ -3059,6 +3280,18 @@
         syncCfg.lastRemoteUpdatedAt = 0;
         syncCfg.lastRemoteRevision = "";
         pullFromGist({ silent: false });
+      } else if (id === "btnMergeBoth") {
+        if (syncRuntime.conflictRemote) {
+          state = mergeStates(state, syncRuntime.conflictRemote);
+          syncRuntime = { status: "ok", error: "", conflictRemote: null };
+          syncCfg.dirty = true;
+          persistLocalState();
+          saveSyncConfig();
+          renderMain();
+          await pushToGist({ force: true });
+          renderSyncModal();
+          showToast("İki cihazın kayıtları kayıpsız birleştirildi ve senkronlandı.");
+        }
       } else if (id === "btnUseRemote") {
         if (syncRuntime.conflictRemote) {
           applyRemoteState(syncRuntime.conflictRemote);
@@ -3127,6 +3360,7 @@
         const todayKey = getTodayKey();
         const nextDaily = {};
         for (const k of Object.keys(state.daily)) {
+          getDayList(k).filter(i => i.done).forEach(i => markDeleted(i.id));
           const unfinished = getDayList(k).filter(i => !i.done);
           if (!unfinished.length) continue;
           if (k < todayKey) nextDaily[todayKey] = (nextDaily[todayKey] || []).concat(unfinished);
@@ -3154,6 +3388,7 @@
           label: `Genel · ${formatDateShort(getTodayKey())}`,
           general: JSON.parse(JSON.stringify(state.general))
         });
+        state.general.filter(i => i.done).forEach(i => markDeleted(i.id));
         state.general = state.general.filter(i => !i.done);
 
         saveState();
@@ -3252,7 +3487,12 @@
         renderMain();
       }
     }
-    setInterval(checkDayRollover, 60000);
+    setInterval(() => {
+      checkDayRollover();
+      if (isSyncConfigured() && syncCfg.dirty && !isOffline() && !syncBusy && syncRuntime.status !== "conflict") {
+        pullFromGist({ silent: true, forceCheck: true });
+      }
+    }, 30000);
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) {
         checkDayRollover();
@@ -3274,29 +3514,26 @@
         updateSyncIndicator();
       }
     });
-    window.addEventListener("pagehide", () => {
-      if (isSyncConfigured() && syncCfg.dirty && !isOffline()) {
+    // Keep multiple tabs on the same browser in sync immediately
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY && e.newValue) {
         try {
-          const body = JSON.stringify({
-            description: GIST_DESCRIPTION,
-            files: { [GIST_FILENAME]: { content: JSON.stringify(getSyncPayload(), null, 2) } }
-          });
-          if (body.length < 60000) {
-            fetch(`https://api.github.com/gists/${encodeURIComponent(syncCfg.gistId)}`, {
-              method: "PATCH",
-              keepalive: true,
-              headers: {
-                "Accept": "application/vnd.github+json",
-                "Authorization": `Bearer ${syncCfg.token.trim()}`,
-                "X-GitHub-Api-Version": "2022-11-28",
-                "Content-Type": "application/json"
-              },
-              body
-            });
-          }
+          const keepTab = state.activeTab;
+          state = normalizeState(JSON.parse(e.newValue));
+          state.activeTab = keepTab;
+          renderMain();
         } catch {}
+      } else if (e.key === SYNC_KEY && e.newValue) {
+        syncCfg = loadSyncConfig();
+        updateSyncIndicator();
+      } else if (e.key === DRAFTS_KEY) {
+        drafts = loadDrafts();
       }
     });
+
+    if (typeof navigator !== "undefined" && navigator.storage && typeof navigator.storage.persist === "function") {
+      navigator.storage.persist().catch(() => {});
+    }
 
     renderMain();
     buildPrintMarkup();
