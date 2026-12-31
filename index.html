@@ -69,6 +69,8 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
+      width: 100%;
+      overflow-x: clip;
       background: var(--bg);
       transition: background-color 0.15s ease;
     }
@@ -78,6 +80,8 @@
       padding: 0;
       min-height: 100vh;
       min-height: 100dvh;
+      width: 100%;
+      overflow-x: clip;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
@@ -351,21 +355,23 @@
     /* ── Tabs ── */
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
       padding: 5px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       margin-bottom: 16px;
+      width: 100%;
     }
 
     .tab-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 9px 10px;
+      gap: 6px;
+      min-width: 0;
+      padding: 9px 8px;
       border: none;
       border-radius: 8px;
       background: transparent;
@@ -493,6 +499,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px 20px;
+      overflow-x: clip;
     }
 
     .day-card {
@@ -681,10 +688,13 @@
       display: flex;
       gap: 8px;
       margin-bottom: 12px;
+      width: 100%;
+      min-width: 0;
     }
 
     .add-input {
-      flex: 1;
+      flex: 1 1 0%;
+      width: 0;
       min-width: 0;
       padding: 9px 12px;
       border-radius: var(--radius-sm);
@@ -799,31 +809,38 @@
     .daily-status-group {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       flex-shrink: 0;
-      margin-top: 1px;
+      margin-top: 0;
     }
 
     .status-btn {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      border: 1.5px solid var(--border-strong);
-      background: transparent;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1;
-      display: grid;
-      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1.7px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       padding: 0;
       cursor: pointer;
-      transition: background 0.12s, border-color 0.12s, color 0.12s;
+      flex-shrink: 0;
+      transition: background 0.12s, border-color 0.12s, color 0.12s, transform 0.1s;
+    }
+
+    .status-btn svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+      pointer-events: none;
     }
 
     .status-btn.ok:hover {
       border-color: var(--done);
       color: var(--done);
+      background: var(--done-soft);
     }
 
     .status-btn.ok.active {
@@ -840,6 +857,7 @@
     .status-btn.fail:hover {
       border-color: var(--danger);
       color: var(--danger);
+      background: var(--danger-soft);
     }
 
     .status-btn.fail.active {
@@ -1293,38 +1311,60 @@
       }
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 820px), (hover: none) and (max-width: 1024px) {
       .app-shell {
         padding: calc(12px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(68px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
       }
+      .top-actions { flex-wrap: wrap; }
       .card { padding: 14px 12px; }
       .day-header { padding: 12px 12px; }
       .day-body { padding: 12px 12px 14px; }
       .done-section-head { padding: 11px 12px; }
       .done-section-body { padding: 6px 12px 12px; }
-      .tabs { gap: 4px; }
-      .tab-btn { font-size: 13px; padding: 9px 6px; }
+      .tabs { gap: 4px; padding: 4px; }
+      .tab-btn { font-size: 12.5px; padding: 8px 4px; gap: 4px; }
+      .tab-count { font-size: 11px; padding: 1px 5px; }
+      .a4-strip { padding: 9px 11px; gap: 6px; }
+      .a4-meters { gap: 6px 12px; }
+      .a4-bar { width: 54px; }
       .add-input, .task-edit-input { font-size: 16px; }
-      .task-check { width: 20px; height: 20px; }
-      .status-btn { width: 26px; height: 26px; font-size: 14px; }
+      .task-check { width: 24px; height: 24px; margin-top: 1px; }
+      .task-check:checked::after { width: 6px; height: 11px; }
+      .daily-status-group { gap: 7px; }
+      .status-btn { width: 34px; height: 34px; border-radius: 8px; }
+      .status-btn svg { width: 19px; height: 19px; }
       .task-row {
-        flex-wrap: wrap;
-        gap: 6px 10px;
-        padding: 10px 2px;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: 11px;
+        row-gap: 8px;
+        align-items: start;
+        padding: 11px 2px;
       }
       .task-body {
-        flex: 1 1 0%;
+        grid-column: 2;
+        width: 100%;
         min-width: 0;
+        padding-top: 2px;
+      }
+      .task-text {
+        width: 100%;
+        font-size: 15.5px;
+        line-height: 1.45;
       }
       .task-actions {
+        grid-column: 1 / -1;
+        width: 100%;
         opacity: 1;
-        flex: 0 0 100%;
+        display: flex;
+        flex-wrap: wrap;
         justify-content: flex-end;
         gap: 6px;
         padding-top: 2px;
       }
       .mini-btn {
-        padding: 4px 8px;
+        padding: 5px 9px;
+        font-size: 12.5px;
         background: var(--surface-2);
         border-color: var(--border);
       }
@@ -2386,8 +2426,12 @@
 
       const controlHtml = isDaily ? `
         <div class="daily-status-group" role="group" aria-label="Görev durumu">
-          <button type="button" class="status-btn ok ${dStatus === "done" ? "active" : ""}" data-daily-status="done" ${dateAttr} data-id="${item.id}" title="Yapıldı" aria-label="Yapıldı" aria-pressed="${dStatus === "done" ? "true" : "false"}">✓</button>
-          <button type="button" class="status-btn fail ${dStatus === "failed" ? "active" : ""}" data-daily-status="failed" ${dateAttr} data-id="${item.id}" title="Yapılmadı" aria-label="Yapılmadı" aria-pressed="${dStatus === "failed" ? "true" : "false"}">✕</button>
+          <button type="button" class="status-btn ok ${dStatus === "done" ? "active" : ""}" data-daily-status="done" ${dateAttr} data-id="${item.id}" title="Yapıldı" aria-label="Yapıldı" aria-pressed="${dStatus === "done" ? "true" : "false"}">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.7 3.7L15.5 6.3"/></svg>
+          </button>
+          <button type="button" class="status-btn fail ${dStatus === "failed" ? "active" : ""}" data-daily-status="failed" ${dateAttr} data-id="${item.id}" title="Yapılmadı" aria-label="Yapılmadı" aria-pressed="${dStatus === "failed" ? "true" : "false"}">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>
+          </button>
         </div>
       ` : `
         <input type="checkbox" class="task-check" id="${chkId}" data-check-scope="${opts.scope}" ${dateAttr} data-id="${item.id}" ${item.done ? "checked" : ""} />
