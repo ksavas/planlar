@@ -790,6 +790,64 @@
       color: var(--muted);
     }
 
+    .task-row.failed .task-text {
+      text-decoration: line-through;
+      color: var(--danger);
+      opacity: 0.78;
+    }
+
+    .daily-status-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .status-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+    }
+
+    .status-btn.ok:hover {
+      border-color: var(--done);
+      color: var(--done);
+    }
+
+    .status-btn.ok.active {
+      background: var(--done);
+      border-color: var(--done);
+      color: #0b0e14;
+    }
+
+    :root.light .status-btn.ok.active,
+    body.light .status-btn.ok.active {
+      color: #ffffff;
+    }
+
+    .status-btn.fail:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .status-btn.fail.active {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
     .task-sublist {
       margin: 4px 0 0 18px;
       padding: 0;
@@ -1235,15 +1293,41 @@
       }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 720px) {
       .app-shell {
-        padding: calc(14px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(68px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+        padding: calc(12px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(68px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
       }
-      .card { padding: 14px 14px; }
+      .card { padding: 14px 12px; }
+      .day-header { padding: 12px 12px; }
+      .day-body { padding: 12px 12px 14px; }
+      .done-section-head { padding: 11px 12px; }
+      .done-section-body { padding: 6px 12px 12px; }
       .tabs { gap: 4px; }
       .tab-btn { font-size: 13px; padding: 9px 6px; }
       .add-input, .task-edit-input { font-size: 16px; }
       .task-check { width: 20px; height: 20px; }
+      .status-btn { width: 26px; height: 26px; font-size: 14px; }
+      .task-row {
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        padding: 10px 2px;
+      }
+      .task-body {
+        flex: 1 1 0%;
+        min-width: 0;
+      }
+      .task-actions {
+        opacity: 1;
+        flex: 0 0 100%;
+        justify-content: flex-end;
+        gap: 6px;
+        padding-top: 2px;
+      }
+      .mini-btn {
+        padding: 4px 8px;
+        background: var(--surface-2);
+        border-color: var(--border);
+      }
       .modal-summary { grid-template-columns: 1fr; }
     }
   </style>
@@ -2249,13 +2333,20 @@
       }
     }
 
+    function getDailyStatus(item) {
+      if (item && (item.status === "done" || item.status === "failed" || item.status === "todo")) {
+        return item.status;
+      }
+      return item && item.done ? "done" : "todo";
+    }
+
     /* ── Counts & Tabs ── */
     function updateHeaderAndCounts() {
       const todayKey = getTodayKey();
       const tomorrowKey = getTomorrowKey();
       document.getElementById("todayLabel").textContent = formatDateLong(todayKey);
 
-      const dailyPending = [...getDayList(todayKey), ...getDayList(tomorrowKey)].filter(i => !i.done).length;
+      const dailyPending = [...getDayList(todayKey), ...getDayList(tomorrowKey)].filter(i => getDailyStatus(i) === "todo").length;
       const generalPending = state.general.filter(i => !i.done).length;
       const longPending = state.longTerm.filter(i => !i.done).length;
 
@@ -2278,6 +2369,10 @@
         editingTarget.id === item.id &&
         (opts.dateKey ? editingTarget.dateKey === opts.dateKey : true);
 
+      const isDaily = opts.scope === "daily";
+      const dStatus = isDaily ? getDailyStatus(item) : (item.done ? "done" : "todo");
+      const rowStatusCls = dStatus === "done" ? "done" : dStatus === "failed" ? "failed" : "";
+
       const chkId = `chk-${opts.scope}-${item.id}`;
       const subMarkup = Array.isArray(item.subitems) && item.subitems.length
         ? `<ul class="task-sublist">${item.subitems.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>`
@@ -2289,15 +2384,28 @@
 
       const dateAttr = opts.dateKey ? `data-date="${opts.dateKey}"` : "";
 
+      const controlHtml = isDaily ? `
+        <div class="daily-status-group" role="group" aria-label="Görev durumu">
+          <button type="button" class="status-btn ok ${dStatus === "done" ? "active" : ""}" data-daily-status="done" ${dateAttr} data-id="${item.id}" title="Yapıldı" aria-label="Yapıldı" aria-pressed="${dStatus === "done" ? "true" : "false"}">✓</button>
+          <button type="button" class="status-btn fail ${dStatus === "failed" ? "active" : ""}" data-daily-status="failed" ${dateAttr} data-id="${item.id}" title="Yapılmadı" aria-label="Yapılmadı" aria-pressed="${dStatus === "failed" ? "true" : "false"}">✕</button>
+        </div>
+      ` : `
+        <input type="checkbox" class="task-check" id="${chkId}" data-check-scope="${opts.scope}" ${dateAttr} data-id="${item.id}" ${item.done ? "checked" : ""} />
+      `;
+
+      const textHtml = isEditing ? `
+        <input type="text" class="task-edit-input" data-edit-input="1" value="${escapeHtml(item.text)}" />
+      ` : isDaily ? `
+        <span class="task-text" data-dbl-edit="daily" ${dateAttr} data-id="${item.id}">${escapeHtml(item.text)}${sentMarkup}</span>
+      ` : `
+        <label class="task-text" for="${chkId}" data-dbl-edit="${opts.scope}" ${dateAttr} data-id="${item.id}">${escapeHtml(item.text)}${sentMarkup}</label>
+      `;
+
       return `
-        <li class="task-row ${item.done ? "done" : ""} ${item.important ? "important" : ""}">
-          <input type="checkbox" class="task-check" id="${chkId}" data-check-scope="${opts.scope}" ${dateAttr} data-id="${item.id}" ${item.done ? "checked" : ""} />
+        <li class="task-row ${rowStatusCls} ${item.important ? "important" : ""}">
+          ${controlHtml}
           <div class="task-body">
-            ${isEditing ? `
-              <input type="text" class="task-edit-input" data-edit-input="1" value="${escapeHtml(item.text)}" />
-            ` : `
-              <label class="task-text" for="${chkId}" data-dbl-edit="${opts.scope}" ${dateAttr} data-id="${item.id}">${escapeHtml(item.text)}${sentMarkup}</label>
-            `}
+            ${textHtml}
             ${subMarkup}
           </div>
           <div class="task-actions">
@@ -2311,8 +2419,12 @@
 
     function renderDayRowSection({ dateKey, badgeTitle, subtitle, items, canAdd, isPast, todayKey, tomorrowKey }) {
       const open = isDayOpen(dateKey);
-      const doneCount = items.filter(i => i.done).length;
+      const doneCount = items.filter(i => getDailyStatus(i) === "done").length;
+      const failedCount = items.filter(i => getDailyStatus(i) === "failed").length;
       const allDone = items.length > 0 && doneCount === items.length;
+      const countText = failedCount > 0
+        ? `✓ ${doneCount} · ✕ ${failedCount} / ${items.length}`
+        : `${doneCount} / ${items.length}`;
       const placeholder = dateKey === todayKey
         ? "Bugün için görev yaz ve Enter'a bas..."
         : "Yarın için görev yaz (en fazla 1 gün sonrası)...";
@@ -2331,7 +2443,7 @@
                   <button type="button" class="mini-btn" data-move-daily="${tomorrowKey}" data-target-date="${todayKey}" data-id="${item.id}" title="Bugüne taşı">← Bugün</button>
                   <button type="button" class="mini-btn" data-daily-to-general="${tomorrowKey}" data-id="${item.id}" title="Genel Plana taşı">→ Genel</button>
                 `;
-              } else if (!item.done) {
+              } else if (getDailyStatus(item) !== "done") {
                 actionsHtml = `<button type="button" class="mini-btn" data-move-daily="${dateKey}" data-target-date="${todayKey}" data-id="${item.id}" title="Bugüne taşı">Bugüne taşı</button>`;
               }
               return renderTaskItem(item, { scope: "daily", dateKey, actionsHtml });
@@ -2347,7 +2459,7 @@
               <span class="card-title">${escapeHtml(badgeTitle)}</span>
               ${subtitle ? `<span class="card-sub">${escapeHtml(subtitle)}</span>` : ""}
             </span>
-            <span class="count-pill ${allDone ? "all-done" : ""}">${doneCount} / ${items.length}</span>
+            <span class="count-pill ${allDone ? "all-done" : ""}">${countText}</span>
           </button>
           <div class="day-body">
             ${canAdd ? `
@@ -2376,7 +2488,7 @@
         .filter(k => k > tomorrowKey && getDayList(k).length > 0)
         .sort();
 
-      const uncheckedPastCount = pastKeys.reduce((acc, k) => acc + getDayList(k).filter(i => !i.done).length, 0);
+      const uncheckedPastCount = pastKeys.reduce((acc, k) => acc + getDayList(k).filter(i => getDailyStatus(i) === "todo").length, 0);
 
       let html = renderDayRowSection({
         dateKey: todayKey,
@@ -2533,11 +2645,17 @@
     }
 
     /* ── Print HTML Builders (Paper Look ONLY) ── */
-    function printCheckboxSvg(checked) {
-      if (checked) {
+    function printCheckboxSvg(stateOrChecked) {
+      if (stateOrChecked === "done" || stateOrChecked === true) {
         return `<svg class="print-box" viewBox="0 0 14 14" aria-hidden="true">
           <rect x="1" y="1" width="12" height="12" rx="2" fill="none" stroke="#111111" stroke-width="1.3"/>
           <path d="M3.5 7.2L6 9.7L10.6 4.4" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
+      }
+      if (stateOrChecked === "failed") {
+        return `<svg class="print-box" viewBox="0 0 14 14" aria-hidden="true">
+          <rect x="1" y="1" width="12" height="12" rx="2" fill="none" stroke="#111111" stroke-width="1.3"/>
+          <path d="M4 4L10 10M10 4L4 10" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
         </svg>`;
       }
       return `<svg class="print-box" viewBox="0 0 14 14" aria-hidden="true">
@@ -2574,12 +2692,15 @@
               <div class="print-day-block">
                 <div class="print-day-title">${escapeHtml(formatDateLong(k))}</div>
                 <ul class="print-list">
-                  ${items.map(item => `
-                    <li class="print-item ${item.done ? "done" : ""}">
-                      ${printCheckboxSvg(item.done)}
-                      <span class="print-text">${escapeHtml(item.text)}</span>
-                    </li>
-                  `).join("")}
+                  ${items.map(item => {
+                    const st = getDailyStatus(item);
+                    return `
+                      <li class="print-item ${st !== "todo" ? "done" : ""}">
+                        ${printCheckboxSvg(st)}
+                        <span class="print-text">${escapeHtml(item.text)}</span>
+                      </li>
+                    `;
+                  }).join("")}
                 </ul>
               </div>
             `;
@@ -2891,7 +3012,7 @@
         const text = input.value.trim();
         if (!text) return;
         const now = Date.now();
-        ensureDayList(dailyKey).push({ id: makeId("d"), text, done: false, createdAt: now, updatedAt: now });
+        ensureDayList(dailyKey).push({ id: makeId("d"), text, status: "todo", done: false, createdAt: now, updatedAt: now });
         delete drafts["daily:" + dailyKey];
         saveDrafts();
         saveState();
@@ -3050,6 +3171,27 @@
         }
       }
 
+      // Daily Yapıldı (✓) / Yapılmadı (✕) buttons
+      const statusBtn = e.target.closest("[data-daily-status]");
+      if (statusBtn) {
+        const targetStatus = statusBtn.getAttribute("data-daily-status");
+        const dateKey = statusBtn.getAttribute("data-date");
+        const id = statusBtn.getAttribute("data-id");
+        const item = getDayList(dateKey).find(i => i.id === id);
+        if (item) {
+          const cur = getDailyStatus(item);
+          const next = cur === targetStatus ? "todo" : targetStatus;
+          const now = Date.now();
+          item.status = next;
+          item.done = next === "done";
+          item.doneAt = next === "done" ? now : null;
+          item.updatedAt = now;
+          saveState();
+          renderMain();
+        }
+        return;
+      }
+
       // Edit button
       const editBtn = e.target.closest("[data-edit-start]");
       if (editBtn) {
@@ -3092,6 +3234,11 @@
         const idx = list.findIndex(i => i.id === id);
         if (idx !== -1) {
           const [item] = list.splice(idx, 1);
+          if (fromDate < getTodayKey() && toDate === getTodayKey() && getDailyStatus(item) === "failed") {
+            item.status = "todo";
+            item.done = false;
+            item.updatedAt = Date.now();
+          }
           ensureDayList(toDate).push(item);
           cleanupEmptyDays();
           saveState();
@@ -3129,7 +3276,7 @@
         for (const pk of pastKeys) {
           const keep = [];
           for (const item of getDayList(pk)) {
-            if (!item.done) {
+            if (getDailyStatus(item) === "todo") {
               ensureDayList(todayKey).push(item);
               moved++;
             } else {
@@ -3360,8 +3507,8 @@
         const todayKey = getTodayKey();
         const nextDaily = {};
         for (const k of Object.keys(state.daily)) {
-          getDayList(k).filter(i => i.done).forEach(i => markDeleted(i.id));
-          const unfinished = getDayList(k).filter(i => !i.done);
+          getDayList(k).filter(i => getDailyStatus(i) !== "todo").forEach(i => markDeleted(i.id));
+          const unfinished = getDayList(k).filter(i => getDailyStatus(i) === "todo");
           if (!unfinished.length) continue;
           if (k < todayKey) nextDaily[todayKey] = (nextDaily[todayKey] || []).concat(unfinished);
           else nextDaily[k] = (nextDaily[k] || []).concat(unfinished);
