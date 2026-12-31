@@ -481,20 +481,7 @@
     .panel {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-    }
-
-    .daily-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      align-items: start;
-    }
-
-    @media (max-width: 900px) {
-      .daily-grid {
-        grid-template-columns: 1fr;
-      }
+      gap: 10px;
     }
 
     .card {
@@ -502,6 +489,136 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px 20px;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .day-card.past {
+      background: transparent;
+      border-style: dashed;
+    }
+
+    .day-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 18px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.12s;
+    }
+
+    .day-header:hover {
+      background: var(--hover);
+    }
+
+    .day-header-left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .chev {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--muted);
+      transition: transform 0.15s ease;
+      width: 12px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .day-card.open .chev,
+    .done-section.open .chev {
+      transform: rotate(90deg);
+    }
+
+    .day-body {
+      display: none;
+      padding: 14px 18px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .day-card.open .day-body {
+      display: block;
+    }
+
+    .count-pill {
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .count-pill.all-done {
+      background: var(--done-soft);
+      color: var(--done);
+    }
+
+    .done-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .done-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.12s;
+    }
+
+    .done-section-head:hover {
+      background: var(--hover);
+    }
+
+    .done-section-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .done-section-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+
+    .done-section-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .done-section-body {
+      display: none;
+      padding: 6px 18px 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .done-section.open .done-section-body {
+      display: block;
     }
 
     .card-muted {
@@ -1284,6 +1401,7 @@
   <script>
     const STORAGE_KEY = "personal_plans_v1";
     const THEME_KEY = "personal_plans_theme_v1";
+    const UI_KEY = "personal_plans_ui_v1";
     const SYNC_KEY = "personal_plans_sync_v1";
     const GIST_FILENAME = "planlar-data.json";
     const GIST_DESCRIPTION = "Planlar — Günlük · Genel · Uzun Vade (Otomatik Senkron)";
@@ -1427,9 +1545,38 @@
       }
     }
 
+    function loadUiPrefs() {
+      try {
+        const raw = localStorage.getItem(UI_KEY);
+        if (!raw) return { openDays: {}, doneOpen: { general: true, longTerm: true } };
+        const p = JSON.parse(raw);
+        return {
+          openDays: p.openDays && typeof p.openDays === "object" ? p.openDays : {},
+          doneOpen: {
+            general: p.doneOpen && typeof p.doneOpen.general === "boolean" ? p.doneOpen.general : true,
+            longTerm: p.doneOpen && typeof p.doneOpen.longTerm === "boolean" ? p.doneOpen.longTerm : true
+          }
+        };
+      } catch {
+        return { openDays: {}, doneOpen: { general: true, longTerm: true } };
+      }
+    }
+
     let state = loadState();
     let currentTheme = loadTheme();
+    let uiPrefs = loadUiPrefs();
     let syncCfg = loadSyncConfig();
+
+    function saveUiPrefs() {
+      try { localStorage.setItem(UI_KEY, JSON.stringify(uiPrefs)); } catch {}
+    }
+
+    function isDayOpen(dateKey) {
+      if (Object.prototype.hasOwnProperty.call(uiPrefs.openDays, dateKey)) {
+        return Boolean(uiPrefs.openDays[dateKey]);
+      }
+      return dateKey === getTodayKey();
+    }
     let syncRuntime = { status: syncCfg.token && syncCfg.gistId ? "ok" : "idle", error: "", conflictRemote: null };
     let pushTimer = null;
     let lastPullAttempt = 0;
@@ -1995,6 +2142,59 @@
       `;
     }
 
+    function renderDayRowSection({ dateKey, badgeTitle, subtitle, items, canAdd, isPast, todayKey, tomorrowKey }) {
+      const open = isDayOpen(dateKey);
+      const doneCount = items.filter(i => i.done).length;
+      const allDone = items.length > 0 && doneCount === items.length;
+      const placeholder = dateKey === todayKey
+        ? "Bugün için görev yaz ve Enter'a bas..."
+        : "Yarın için görev yaz (en fazla 1 gün sonrası)...";
+
+      const listHtml = items.length
+        ? `<ul class="task-list">
+            ${items.map(item => {
+              let actionsHtml = "";
+              if (dateKey === todayKey) {
+                actionsHtml = `
+                  <button type="button" class="mini-btn" data-move-daily="${todayKey}" data-target-date="${tomorrowKey}" data-id="${item.id}" title="Yarına taşı">→ Yarın</button>
+                  <button type="button" class="mini-btn" data-daily-to-general="${todayKey}" data-id="${item.id}" title="Genel Plana taşı">→ Genel</button>
+                `;
+              } else if (dateKey === tomorrowKey) {
+                actionsHtml = `
+                  <button type="button" class="mini-btn" data-move-daily="${tomorrowKey}" data-target-date="${todayKey}" data-id="${item.id}" title="Bugüne taşı">← Bugün</button>
+                  <button type="button" class="mini-btn" data-daily-to-general="${tomorrowKey}" data-id="${item.id}" title="Genel Plana taşı">→ Genel</button>
+                `;
+              } else if (!item.done) {
+                actionsHtml = `<button type="button" class="mini-btn" data-move-daily="${dateKey}" data-target-date="${todayKey}" data-id="${item.id}" title="Bugüne taşı">Bugüne taşı</button>`;
+              }
+              return renderTaskItem(item, { scope: "daily", dateKey, actionsHtml });
+            }).join("")}
+          </ul>`
+        : `<div class="empty">${dateKey === todayKey ? "Bugün için henüz görev eklenmedi." : dateKey === tomorrowKey ? "Yarın için henüz görev eklenmedi." : "Görev yok."}</div>`;
+
+      return `
+        <section class="day-card ${open ? "open" : ""} ${isPast ? "past" : ""}">
+          <button type="button" class="day-header" data-toggle-day="${dateKey}" aria-expanded="${open ? "true" : "false"}">
+            <span class="day-header-left">
+              <span class="chev">▸</span>
+              <span class="card-title">${escapeHtml(badgeTitle)}</span>
+              ${subtitle ? `<span class="card-sub">${escapeHtml(subtitle)}</span>` : ""}
+            </span>
+            <span class="count-pill ${allDone ? "all-done" : ""}">${doneCount} / ${items.length}</span>
+          </button>
+          <div class="day-body">
+            ${canAdd ? `
+              <form class="add-form" data-add-daily="${dateKey}">
+                <input type="text" class="add-input" placeholder="${placeholder}" aria-label="${escapeHtml(badgeTitle)} için görev" autocomplete="off" />
+                <button type="submit" class="btn btn-primary">Ekle</button>
+              </form>
+            ` : ""}
+            ${listHtml}
+          </div>
+        </section>
+      `;
+    }
+
     function renderDailyTab() {
       const todayKey = getTodayKey();
       const tomorrowKey = getTomorrowKey();
@@ -2011,87 +2211,39 @@
 
       const uncheckedPastCount = pastKeys.reduce((acc, k) => acc + getDayList(k).filter(i => !i.done).length, 0);
 
-      const todayDone = todayItems.filter(i => i.done).length;
-      const tomorrowDone = tomorrowItems.filter(i => i.done).length;
+      let html = renderDayRowSection({
+        dateKey: todayKey,
+        badgeTitle: "Bugün",
+        subtitle: formatDateLong(todayKey),
+        items: todayItems,
+        canAdd: true,
+        isPast: false,
+        todayKey,
+        tomorrowKey
+      });
 
-      let html = `
-        <div class="daily-grid">
-        <section class="card">
-          <div class="card-head">
-            <div class="card-title-group">
-              <h2 class="card-title">Bugün</h2>
-              <span class="card-sub">${formatDateLong(todayKey)}</span>
-            </div>
-            <div class="card-meta">${todayDone} / ${todayItems.length}</div>
-          </div>
-          <form class="add-form" data-add-daily="${todayKey}">
-            <input type="text" class="add-input" placeholder="Bugün için görev yaz ve Enter'a bas..." aria-label="Bugün için görev" autocomplete="off" />
-            <button type="submit" class="btn btn-primary">Ekle</button>
-          </form>
-          ${todayItems.length ? `
-            <ul class="task-list">
-              ${todayItems.map(item => renderTaskItem(item, {
-                scope: "daily",
-                dateKey: todayKey,
-                actionsHtml: `
-                  <button type="button" class="mini-btn" data-move-daily="${todayKey}" data-target-date="${tomorrowKey}" data-id="${item.id}" title="Yarına taşı">→ Yarın</button>
-                  <button type="button" class="mini-btn" data-daily-to-general="${todayKey}" data-id="${item.id}" title="Genel Plana taşı">→ Genel</button>
-                `
-              })).join("")}
-            </ul>
-          ` : `<div class="empty">Bugün için henüz görev eklenmedi.</div>`}
-        </section>
+      html += renderDayRowSection({
+        dateKey: tomorrowKey,
+        badgeTitle: "Yarın",
+        subtitle: formatDateLong(tomorrowKey),
+        items: tomorrowItems,
+        canAdd: true,
+        isPast: false,
+        todayKey,
+        tomorrowKey
+      });
 
-        <section class="card">
-          <div class="card-head">
-            <div class="card-title-group">
-              <h2 class="card-title">Yarın</h2>
-              <span class="card-sub">${formatDateLong(tomorrowKey)}</span>
-            </div>
-            <div class="card-meta">${tomorrowDone} / ${tomorrowItems.length}</div>
-          </div>
-          <form class="add-form" data-add-daily="${tomorrowKey}">
-            <input type="text" class="add-input" placeholder="Yarın için görev yaz (en fazla 1 gün sonrası)..." aria-label="Yarın için görev" autocomplete="off" />
-            <button type="submit" class="btn btn-primary">Ekle</button>
-          </form>
-          ${tomorrowItems.length ? `
-            <ul class="task-list">
-              ${tomorrowItems.map(item => renderTaskItem(item, {
-                scope: "daily",
-                dateKey: tomorrowKey,
-                actionsHtml: `
-                  <button type="button" class="mini-btn" data-move-daily="${tomorrowKey}" data-target-date="${todayKey}" data-id="${item.id}" title="Bugüne taşı">← Bugün</button>
-                  <button type="button" class="mini-btn" data-daily-to-general="${tomorrowKey}" data-id="${item.id}" title="Genel Plana taşı">→ Genel</button>
-                `
-              })).join("")}
-            </ul>
-          ` : `<div class="empty">Yarın için henüz görev eklenmedi.</div>`}
-        </section>
-        </div>
-      `;
-
-      if (futureOverflowKeys.length) {
-        for (const fk of futureOverflowKeys) {
-          const items = getDayList(fk);
-          html += `
-            <section class="card past-day-block">
-              <div class="card-head">
-                <div class="card-title-group">
-                  <h3 class="card-title">${formatDateLong(fk)}</h3>
-                  <span class="card-sub">Kayıtlı gün</span>
-                </div>
-                <div class="card-meta">${items.filter(i => i.done).length} / ${items.length}</div>
-              </div>
-              <ul class="task-list">
-                ${items.map(item => renderTaskItem(item, {
-                  scope: "daily",
-                  dateKey: fk,
-                  actionsHtml: `<button type="button" class="mini-btn" data-move-daily="${fk}" data-target-date="${todayKey}" data-id="${item.id}">Bugüne</button>`
-                })).join("")}
-              </ul>
-            </section>
-          `;
-        }
+      for (const fk of futureOverflowKeys) {
+        html += renderDayRowSection({
+          dateKey: fk,
+          badgeTitle: formatDateLong(fk),
+          subtitle: "Kayıtlı gün",
+          items: getDayList(fk),
+          canAdd: false,
+          isPast: false,
+          todayKey,
+          tomorrowKey
+        });
       }
 
       if (pastKeys.length) {
@@ -2102,34 +2254,57 @@
           </div>
         `;
         for (const pk of pastKeys) {
-          const items = getDayList(pk);
-          html += `
-            <section class="card card-muted past-day-block">
-              <div class="card-head">
-                <div class="card-title-group">
-                  <h3 class="card-title">${formatDateLong(pk)}</h3>
-                </div>
-                <div class="card-meta">${items.filter(i => i.done).length} / ${items.length}</div>
-              </div>
-              <ul class="task-list">
-                ${items.map(item => renderTaskItem(item, {
-                  scope: "daily",
-                  dateKey: pk,
-                  actionsHtml: !item.done
-                    ? `<button type="button" class="mini-btn" data-move-daily="${pk}" data-target-date="${todayKey}" data-id="${item.id}" title="Bugüne taşı">Bugüne taşı</button>`
-                    : ""
-                })).join("")}
-              </ul>
-            </section>
-          `;
+          html += renderDayRowSection({
+            dateKey: pk,
+            badgeTitle: formatDateLong(pk),
+            subtitle: "",
+            items: getDayList(pk),
+            canAdd: false,
+            isPast: true,
+            todayKey,
+            tomorrowKey
+          });
         }
       }
 
       return html;
     }
 
+    function renderCompletedSection(scope, doneItems, actionsFn) {
+      const hasItems = doneItems.length > 0;
+      const open = hasItems && Boolean(uiPrefs.doneOpen[scope]);
+      return `
+        <section class="done-section ${open ? "open" : ""}">
+          <div class="done-section-head" data-toggle-done="${scope}" role="button" tabindex="0" aria-expanded="${open ? "true" : "false"}">
+            <div class="done-section-left">
+              <span class="chev">▸</span>
+              <span class="done-section-title">Tamamlananlar</span>
+              <span class="count-pill ${hasItems ? "all-done" : ""}">${doneItems.length}</span>
+            </div>
+            <div class="done-section-right">
+              ${hasItems ? `<button type="button" class="mini-btn" data-clear-done="${scope}">Tamamlananları sil</button>` : ""}
+            </div>
+          </div>
+          <div class="done-section-body">
+            ${hasItems ? `
+              <ul class="task-list">
+                ${doneItems.map(item => renderTaskItem(item, { scope, actionsHtml: actionsFn(item) })).join("")}
+              </ul>
+            ` : `<div class="empty">Henüz tamamlanan madde yok.</div>`}
+          </div>
+        </section>
+      `;
+    }
+
     function renderGeneralTab() {
-      const doneCount = state.general.filter(i => i.done).length;
+      const activeItems = state.general.filter(i => !i.done);
+      const doneItems = state.general.filter(i => i.done);
+      const actionsFn = (item) => `
+        <button type="button" class="mini-btn" data-general-to-daily="today" data-id="${item.id}" title="Bugüne aktar">→ Bugün</button>
+        <button type="button" class="mini-btn" data-general-to-daily="tomorrow" data-id="${item.id}" title="Yarına aktar">→ Yarın</button>
+        <button type="button" class="mini-btn" data-general-to-long="${item.id}" title="Uzun Vadeye taşı">→ Uzun</button>
+      `;
+
       return `
         <section class="card">
           <div class="card-head">
@@ -2138,32 +2313,32 @@
               <span class="card-sub">Önümüzdeki birkaç gün · en fazla 1–2 hafta</span>
             </div>
             <div class="card-meta">
-              <span>${doneCount} / ${state.general.length}</span>
-              ${doneCount > 0 ? `<button type="button" class="mini-btn" data-clear-done="general">Tamamlananları sil</button>` : ""}
+              <span>${activeItems.length} yapılacak</span>
             </div>
           </div>
           <form class="add-form" data-add-general="1">
             <input type="text" class="add-input" placeholder="Önümüzdeki 1–2 hafta için görev ekle..." aria-label="Genel plan görevi" autocomplete="off" />
             <button type="submit" class="btn btn-primary">Ekle</button>
           </form>
-          ${state.general.length ? `
+          ${activeItems.length ? `
             <ul class="task-list">
-              ${state.general.map(item => renderTaskItem(item, {
-                scope: "general",
-                actionsHtml: `
-                  <button type="button" class="mini-btn" data-general-to-daily="today" data-id="${item.id}" title="Bugüne aktar">→ Bugün</button>
-                  <button type="button" class="mini-btn" data-general-to-daily="tomorrow" data-id="${item.id}" title="Yarına aktar">→ Yarın</button>
-                  <button type="button" class="mini-btn" data-general-to-long="${item.id}" title="Uzun Vadeye taşı">→ Uzun</button>
-                `
-              })).join("")}
+              ${activeItems.map(item => renderTaskItem(item, { scope: "general", actionsHtml: actionsFn(item) })).join("")}
             </ul>
-          ` : `<div class="empty">Genel planda henüz madde yok.</div>`}
+          ` : `<div class="empty">${doneItems.length ? "Aktif görev kalmadı — hepsi tamamlananlarda." : "Genel planda henüz madde yok."}</div>`}
         </section>
+        ${renderCompletedSection("general", doneItems, actionsFn)}
       `;
     }
 
     function renderLongTermTab() {
-      const doneCount = state.longTerm.filter(i => i.done).length;
+      const activeItems = state.longTerm.filter(i => !i.done);
+      const doneItems = state.longTerm.filter(i => i.done);
+      const actionsFn = (item) => `
+        <button type="button" class="mini-btn" data-long-send="general" data-id="${item.id}" title="Genel Plana ekle">→ Genel</button>
+        <button type="button" class="mini-btn" data-long-send="today" data-id="${item.id}" title="Bugüne ekle">→ Bugün</button>
+        <button type="button" class="mini-btn" data-long-send="tomorrow" data-id="${item.id}" title="Yarına ekle">→ Yarın</button>
+      `;
+
       return `
         <section class="card">
           <div class="card-head">
@@ -2172,8 +2347,7 @@
               <span class="card-sub">Uzun vadeli hedefler &amp; hatırlatmalar</span>
             </div>
             <div class="card-meta">
-              <span>${doneCount} / ${state.longTerm.length}</span>
-              ${doneCount > 0 ? `<button type="button" class="mini-btn" data-clear-done="longTerm">Tamamlananları sil</button>` : ""}
+              <span>${activeItems.length} aktif</span>
             </div>
           </div>
           <div class="reminder-note">${escapeHtml(LONG_TERM_REMINDER)}</div>
@@ -2181,19 +2355,13 @@
             <input type="text" class="add-input" placeholder="Uzun vade planına yeni madde ekle..." aria-label="Uzun vade maddesi" autocomplete="off" />
             <button type="submit" class="btn btn-primary">Ekle</button>
           </form>
-          ${state.longTerm.length ? `
+          ${activeItems.length ? `
             <ul class="task-list">
-              ${state.longTerm.map(item => renderTaskItem(item, {
-                scope: "longTerm",
-                actionsHtml: `
-                  <button type="button" class="mini-btn" data-long-send="general" data-id="${item.id}" title="Genel Plana ekle">→ Genel</button>
-                  <button type="button" class="mini-btn" data-long-send="today" data-id="${item.id}" title="Bugüne ekle">→ Bugün</button>
-                  <button type="button" class="mini-btn" data-long-send="tomorrow" data-id="${item.id}" title="Yarına ekle">→ Yarın</button>
-                `
-              })).join("")}
+              ${activeItems.map(item => renderTaskItem(item, { scope: "longTerm", actionsHtml: actionsFn(item) })).join("")}
             </ul>
-          ` : `<div class="empty">Uzun vade planında madde yok.</div>`}
+          ` : `<div class="empty">${doneItems.length ? "Aktif madde kalmadı — hepsi tamamlananlarda." : "Uzun vade planında madde yok."}</div>`}
         </section>
+        ${renderCompletedSection("longTerm", doneItems, actionsFn)}
       `;
     }
 
@@ -2265,16 +2433,39 @@
 
     function buildGeneralPrintInner(generalArr) {
       const items = Array.isArray(generalArr) ? generalArr : [];
-      const body = items.length
-        ? `<ul class="print-list">
-            ${items.map(item => `
-              <li class="print-item ${item.done ? "done" : ""}">
-                ${printCheckboxSvg(item.done)}
+      const active = items.filter(i => !i.done);
+      const done = items.filter(i => i.done);
+
+      let body = "";
+      if (!items.length) {
+        body = `<div class="print-empty">Genel planda henüz madde yok.</div>`;
+      } else {
+        if (active.length) {
+          body += `<ul class="print-list">
+            ${active.map(item => `
+              <li class="print-item">
+                ${printCheckboxSvg(false)}
                 <span class="print-text">${escapeHtml(item.text)}</span>
               </li>
             `).join("")}
-          </ul>`
-        : `<div class="print-empty">Genel planda henüz madde yok.</div>`;
+          </ul>`;
+        }
+        if (done.length) {
+          body += `
+            <div class="print-day-block" style="margin-top:10px;">
+              <div class="print-day-title">Tamamlananlar (${done.length})</div>
+              <ul class="print-list">
+                ${done.map(item => `
+                  <li class="print-item done">
+                    ${printCheckboxSvg(true)}
+                    <span class="print-text">${escapeHtml(item.text)}</span>
+                  </li>
+                `).join("")}
+              </ul>
+            </div>
+          `;
+        }
+      }
 
       return {
         totalItems: items.length,
@@ -2290,21 +2481,37 @@
 
     function buildLongTermPrintInner(longArr) {
       const items = Array.isArray(longArr) ? longArr : [];
-      const body = items.length
-        ? `<ul class="print-list">
-            ${items.map(item => `
-              <li class="print-item ${item.done ? "done" : ""} ${item.important ? "important" : ""}">
-                ${printCheckboxSvg(item.done)}
-                <span class="print-text">
-                  ${escapeHtml(item.text)}
-                  ${Array.isArray(item.subitems) && item.subitems.length
-                    ? `<ul class="print-sublist">${item.subitems.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>`
-                    : ""}
-                </span>
-              </li>
-            `).join("")}
-          </ul>`
-        : `<div class="print-empty">Uzun vade planında madde yok.</div>`;
+      const active = items.filter(i => !i.done);
+      const done = items.filter(i => i.done);
+
+      const renderPrintList = (arr) => `<ul class="print-list">
+        ${arr.map(item => `
+          <li class="print-item ${item.done ? "done" : ""} ${item.important ? "important" : ""}">
+            ${printCheckboxSvg(item.done)}
+            <span class="print-text">
+              ${escapeHtml(item.text)}
+              ${Array.isArray(item.subitems) && item.subitems.length
+                ? `<ul class="print-sublist">${item.subitems.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>`
+                : ""}
+            </span>
+          </li>
+        `).join("")}
+      </ul>`;
+
+      let body = "";
+      if (!items.length) {
+        body = `<div class="print-empty">Uzun vade planında madde yok.</div>`;
+      } else {
+        if (active.length) body += renderPrintList(active);
+        if (done.length) {
+          body += `
+            <div class="print-day-block" style="margin-top:10px;">
+              <div class="print-day-title">Tamamlananlar (${done.length})</div>
+              ${renderPrintList(done)}
+            </div>
+          `;
+        }
+      }
 
       return {
         totalItems: items.length,
@@ -2625,6 +2832,28 @@
         saveState({ sync: false });
         renderMain();
         return;
+      }
+
+      // Toggle day expand/collapse
+      const toggleDayBtn = e.target.closest("[data-toggle-day]");
+      if (toggleDayBtn) {
+        const key = toggleDayBtn.getAttribute("data-toggle-day");
+        uiPrefs.openDays[key] = !isDayOpen(key);
+        saveUiPrefs();
+        renderMain();
+        return;
+      }
+
+      // Toggle Tamamlananlar expand/collapse (ignore if clicking clear button inside)
+      if (!e.target.closest("[data-clear-done]")) {
+        const toggleDoneEl = e.target.closest("[data-toggle-done]");
+        if (toggleDoneEl) {
+          const scope = toggleDoneEl.getAttribute("data-toggle-done");
+          uiPrefs.doneOpen[scope] = !uiPrefs.doneOpen[scope];
+          saveUiPrefs();
+          renderMain();
+          return;
+        }
       }
 
       // Edit button
