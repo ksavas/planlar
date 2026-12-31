@@ -1552,6 +1552,11 @@
     const GIST_DESCRIPTION = "Planlar — Günlük · Genel · Uzun Vade (Otomatik Senkron)";
     const TOMBSTONE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
+    const DEFAULT_DAILY_TASKS = [
+      { key: "general", text: "Genel Plan'a bakılacak" },
+      { key: "longterm", text: "Uzun Vade Plan'a bakılacak" }
+    ];
+
     const LONG_TERM_REMINDER =
       "Her gün, ertesi gün planlanırken buraya bakılacak. Yapılabilecek olanlar buradan Genel Plan veya Günlük Plan'a yazılacak ve tamamlanınca buradan silinecek.";
 
@@ -2019,8 +2024,11 @@
     }
 
     function hasUserData(st) {
-      const dailyCount = Object.values(st.daily || {}).reduce((a, arr) => a + (Array.isArray(arr) ? arr.length : 0), 0);
-      if (dailyCount > 0 || (st.general && st.general.length > 0) || (st.archives && st.archives.length > 0)) return true;
+      const dailyUserCount = Object.values(st.daily || {}).reduce(
+        (a, arr) => a + (Array.isArray(arr) ? arr.filter(i => !(i.isDefault && getDailyStatus(i) === "todo")).length : 0),
+        0
+      );
+      if (dailyUserCount > 0 || (st.general && st.general.length > 0) || (st.archives && st.archives.length > 0)) return true;
       if (st.longTerm && st.longTerm.length > 0) return true;
       if (st.updatedAt > 0) return true;
       return false;
@@ -2041,6 +2049,7 @@
       const keepTab = state.activeTab;
       state = normalizeState(remoteData);
       state.activeTab = keepTab;
+      ensureDefaultDailyTasks({ persist: false });
       syncCfg.lastRemoteUpdatedAt = state.updatedAt || Date.now();
       syncCfg.lastRemoteRevision = state.revision || "";
       syncCfg.lastSyncAt = Date.now();
@@ -2390,6 +2399,37 @@
     function ensureDayList(dateKey) {
       if (!Array.isArray(state.daily[dateKey])) state.daily[dateKey] = [];
       return state.daily[dateKey];
+    }
+
+    function ensureDefaultDailyTasks({ persist = true } = {}) {
+      let changed = false;
+      const deleted = state.deletedIds && typeof state.deletedIds === "object" ? state.deletedIds : {};
+      for (const dateKey of [getTodayKey(), getTomorrowKey()]) {
+        const list = ensureDayList(dateKey);
+        const toPrepend = [];
+        for (const def of DEFAULT_DAILY_TASKS) {
+          const id = `def-${dateKey}-${def.key}`;
+          if (deleted[id]) continue;
+          if (list.some(i => i.id === id)) continue;
+          toPrepend.push({
+            id,
+            text: def.text,
+            status: "todo",
+            done: false,
+            isDefault: true,
+            createdAt: 0,
+            updatedAt: 0
+          });
+        }
+        if (toPrepend.length) {
+          state.daily[dateKey] = [...toPrepend, ...list];
+          changed = true;
+        }
+      }
+      if (changed && persist) {
+        persistLocalState();
+      }
+      return changed;
     }
 
     function cleanupEmptyDays() {
@@ -3589,6 +3629,7 @@
           else nextDaily[k] = (nextDaily[k] || []).concat(unfinished);
         }
         state.daily = nextDaily;
+        ensureDefaultDailyTasks({ persist: false });
 
         saveState();
         document.getElementById("printModal").classList.remove("open");
@@ -3695,6 +3736,7 @@
       document.getElementById("menuDropdown").classList.remove("open");
       if (!confirm("Tüm günlük, genel, uzun vade ve arşiv kayıtları varsayılana sıfırlansın mı?")) return;
       state = buildDefaultState();
+      ensureDefaultDailyTasks({ persist: false });
       saveState();
       renderMain();
       showToast("Tüm veriler sıfırlandı.");
@@ -3724,6 +3766,7 @@
       const nowKey = getTodayKey();
       if (nowKey !== lastKnownTodayKey) {
         lastKnownTodayKey = nowKey;
+        ensureDefaultDailyTasks();
         renderMain();
       }
     }
@@ -3775,6 +3818,7 @@
       navigator.storage.persist().catch(() => {});
     }
 
+    ensureDefaultDailyTasks();
     renderMain();
     buildPrintMarkup();
     updateSyncIndicator();
