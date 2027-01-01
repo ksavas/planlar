@@ -985,6 +985,12 @@
       border-color: transparent;
     }
 
+    .mini-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+      pointer-events: none;
+    }
+
     .empty {
       padding: 12px 4px 4px;
       font-size: 13.5px;
@@ -2555,6 +2561,15 @@
         <label class="task-text" for="${chkId}" data-dbl-edit="${opts.scope}" ${dateAttr} data-id="${item.id}">${escapeHtml(item.text)}${sentMarkup}</label>
       `;
 
+      const reorderHtml = `
+        <button type="button" class="mini-btn icon-act" data-reorder-scope="${opts.scope}" data-reorder-dir="up" ${dateAttr} data-id="${item.id}" title="Yukarı taşı" aria-label="Yukarı taşı" ${opts.canUp === false ? "disabled" : ""}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        </button>
+        <button type="button" class="mini-btn icon-act" data-reorder-scope="${opts.scope}" data-reorder-dir="down" ${dateAttr} data-id="${item.id}" title="Aşağı taşı" aria-label="Aşağı taşı" ${opts.canDown === false ? "disabled" : ""}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </button>
+      `;
+
       return `
         <li class="task-row ${rowStatusCls} ${item.important ? "important" : ""}">
           ${controlHtml}
@@ -2563,6 +2578,7 @@
             ${subMarkup}
           </div>
           <div class="task-actions">
+            ${reorderHtml}
             ${opts.actionsHtml || ""}
             <button type="button" class="mini-btn icon-act" data-edit-start="${opts.scope}" ${dateAttr} data-id="${item.id}" title="Düzenle" aria-label="Düzenle">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4.5 1.5L4 16 16.5 3.5z"/></svg>
@@ -2589,7 +2605,7 @@
 
       const listHtml = items.length
         ? `<ul class="task-list">
-            ${items.map(item => {
+            ${items.map((item, idx) => {
               let actionsHtml = "";
               if (dateKey === todayKey) {
                 actionsHtml = `
@@ -2604,7 +2620,7 @@
               } else if (getDailyStatus(item) !== "done") {
                 actionsHtml = `<button type="button" class="mini-btn" data-move-daily="${dateKey}" data-target-date="${todayKey}" data-id="${item.id}" title="Bugüne taşı">Bugüne taşı</button>`;
               }
-              return renderTaskItem(item, { scope: "daily", dateKey, actionsHtml });
+              return renderTaskItem(item, { scope: "daily", dateKey, actionsHtml, canUp: idx > 0, canDown: idx < items.length - 1 });
             }).join("")}
           </ul>`
         : `<div class="empty">${dateKey === todayKey ? "Bugün için henüz görev eklenmedi." : dateKey === tomorrowKey ? "Yarın için henüz görev eklenmedi." : "Görev yok."}</div>`;
@@ -2725,7 +2741,7 @@
           <div class="done-section-body">
             ${hasItems ? `
               <ul class="task-list">
-                ${doneItems.map(item => renderTaskItem(item, { scope, actionsHtml: actionsFn(item) })).join("")}
+                ${doneItems.map((item, idx) => renderTaskItem(item, { scope, actionsHtml: actionsFn(item), canUp: idx > 0, canDown: idx < doneItems.length - 1 })).join("")}
               </ul>
             ` : `<div class="empty">Henüz tamamlanan madde yok.</div>`}
           </div>
@@ -2759,7 +2775,7 @@
           </form>
           ${activeItems.length ? `
             <ul class="task-list">
-              ${activeItems.map(item => renderTaskItem(item, { scope: "general", actionsHtml: actionsFn(item) })).join("")}
+              ${activeItems.map((item, idx) => renderTaskItem(item, { scope: "general", actionsHtml: actionsFn(item), canUp: idx > 0, canDown: idx < activeItems.length - 1 })).join("")}
             </ul>
           ` : `<div class="empty">${doneItems.length ? "Aktif görev kalmadı — hepsi tamamlananlarda." : "Genel planda henüz madde yok."}</div>`}
         </section>
@@ -2794,7 +2810,7 @@
           </form>
           ${activeItems.length ? `
             <ul class="task-list">
-              ${activeItems.map(item => renderTaskItem(item, { scope: "longTerm", actionsHtml: actionsFn(item) })).join("")}
+              ${activeItems.map((item, idx) => renderTaskItem(item, { scope: "longTerm", actionsHtml: actionsFn(item), canUp: idx > 0, canDown: idx < activeItems.length - 1 })).join("")}
             </ul>
           ` : `<div class="empty">${doneItems.length ? "Aktif madde kalmadı — hepsi tamamlananlarda." : "Uzun vade planında madde yok."}</div>`}
         </section>
@@ -3129,6 +3145,37 @@
       }).join("");
     }
 
+    function reorderTask(scope, dateKey, id, dir) {
+      const list = scope === "daily" ? getDayList(dateKey) : state[scope];
+      if (!Array.isArray(list) || list.length < 2) return false;
+      const idx = list.findIndex(i => i.id === id);
+      if (idx === -1) return false;
+
+      const step = dir === "up" ? -1 : 1;
+      let targetIdx = -1;
+      if (scope === "daily") {
+        const cand = idx + step;
+        if (cand >= 0 && cand < list.length) targetIdx = cand;
+      } else {
+        // Swap with nearest neighbor in the same visual section (active vs Tamamlananlar)
+        const wantDone = Boolean(list[idx].done);
+        for (let j = idx + step; j >= 0 && j < list.length; j += step) {
+          if (Boolean(list[j].done) === wantDone) {
+            targetIdx = j;
+            break;
+          }
+        }
+      }
+
+      if (targetIdx === -1) return false;
+      const tmp = list[idx];
+      list[idx] = list[targetIdx];
+      list[targetIdx] = tmp;
+      saveState();
+      renderMain();
+      return true;
+    }
+
     /* ── Edit Helpers ── */
     function commitEdit(newText) {
       if (!editingTarget) return;
@@ -3347,6 +3394,17 @@
           saveState();
           renderMain();
         }
+        return;
+      }
+
+      // Reorder up / down
+      const reorderBtn = e.target.closest("[data-reorder-scope]");
+      if (reorderBtn) {
+        const scope = reorderBtn.getAttribute("data-reorder-scope");
+        const dir = reorderBtn.getAttribute("data-reorder-dir");
+        const dateKey = reorderBtn.getAttribute("data-date") || null;
+        const id = reorderBtn.getAttribute("data-id");
+        reorderTask(scope, dateKey, id, dir);
         return;
       }
 
