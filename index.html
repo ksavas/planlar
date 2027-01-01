@@ -188,6 +188,32 @@
       justify-content: center;
     }
 
+    a.btn {
+      text-decoration: none;
+    }
+
+    .inline-plan-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-left: 8px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      vertical-align: middle;
+      white-space: nowrap;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .inline-plan-link:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
     .sync-dot {
       width: 7px;
       height: 7px;
@@ -1406,6 +1432,8 @@
         <span class="brand-date" id="todayLabel"></span>
       </div>
       <div class="top-actions">
+        <a href="sd.html" target="_blank" rel="noopener" class="btn" title="System Design Planını Yeni Sekmede Aç">SD ↗</a>
+        <a href="dsa.html" target="_blank" rel="noopener" class="btn" title="DSA Planını Yeni Sekmede Aç">DSA ↗</a>
         <button type="button" class="btn" id="btnSync" title="GitHub Gist Bulut Senkron">
           <span class="sync-dot" id="syncDot"></span>
           <span id="syncBtnLabel">Senkron</span>
@@ -2498,6 +2526,12 @@
         ? `<span class="task-sent-tag">${escapeHtml(item.sentTo.join(", "))}</span>`
         : "";
 
+      const planRefMarkup = isDaily && typeof item.id === "string" && item.id.endsWith("-sd")
+        ? `<a href="sd.html" target="_blank" rel="noopener" class="inline-plan-link" title="System Design Planını Aç">SD Plan ↗</a>`
+        : isDaily && typeof item.id === "string" && item.id.endsWith("-dsa")
+          ? `<a href="dsa.html" target="_blank" rel="noopener" class="inline-plan-link" title="DSA Planını Aç">DSA Plan ↗</a>`
+          : "";
+
       const dateAttr = opts.dateKey ? `data-date="${opts.dateKey}"` : "";
 
       const controlHtml = isDaily ? `
@@ -2516,7 +2550,7 @@
       const textHtml = isEditing ? `
         <input type="text" class="task-edit-input" data-edit-input="1" value="${escapeHtml(item.text)}" />
       ` : isDaily ? `
-        <span class="task-text" data-dbl-edit="daily" ${dateAttr} data-id="${item.id}">${escapeHtml(item.text)}${sentMarkup}</span>
+        <span class="task-text" data-dbl-edit="daily" ${dateAttr} data-id="${item.id}">${escapeHtml(item.text)}${sentMarkup}${planRefMarkup}</span>
       ` : `
         <label class="task-text" for="${chkId}" data-dbl-edit="${opts.scope}" ${dateAttr} data-id="${item.id}">${escapeHtml(item.text)}${sentMarkup}</label>
       `;
