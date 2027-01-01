@@ -750,6 +750,7 @@
     }
 
     .task-row {
+      position: relative;
       display: flex;
       align-items: flex-start;
       gap: 11px;
@@ -757,6 +758,95 @@
       border-radius: 8px;
       border-bottom: 1px solid var(--border);
       transition: background 0.1s;
+    }
+
+    .task-row.dragging {
+      opacity: 0.35;
+      background: var(--accent-soft);
+    }
+
+    .task-row.drop-before::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -2px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .task-row.drop-after::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .drag-handle {
+      flex-shrink: 0;
+      width: 22px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      border-radius: 5px;
+      margin-top: 1px;
+      opacity: 0.55;
+      transition: opacity 0.12s, color 0.12s, background 0.12s;
+    }
+
+    .task-row:hover .drag-handle,
+    .drag-handle:active {
+      opacity: 1;
+      color: var(--text-2);
+    }
+
+    .drag-handle:active {
+      cursor: grabbing;
+      background: var(--surface-2);
+    }
+
+    .drag-handle svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+      pointer-events: none;
+    }
+
+    .drag-ghost {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--accent);
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+      pointer-events: none;
+      z-index: 250;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0.96;
     }
 
     .task-row:last-child {
@@ -1382,16 +1472,25 @@
       .daily-status-group { gap: 7px; }
       .status-btn { width: 34px; height: 34px; border-radius: 8px; }
       .status-btn svg { width: 19px; height: 19px; }
+      .drag-handle {
+        width: 24px;
+        height: 32px;
+        opacity: 0.85;
+      }
+      .drag-handle svg {
+        width: 17px;
+        height: 17px;
+      }
       .task-row {
         display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
-        column-gap: 11px;
+        grid-template-columns: auto auto minmax(0, 1fr);
+        column-gap: 8px;
         row-gap: 8px;
         align-items: start;
         padding: 11px 2px;
       }
       .task-body {
-        grid-column: 2;
+        grid-column: 3;
         width: 100%;
         min-width: 0;
         padding-top: 2px;
@@ -2561,24 +2660,25 @@
         <label class="task-text" for="${chkId}" data-dbl-edit="${opts.scope}" ${dateAttr} data-id="${item.id}">${escapeHtml(item.text)}${sentMarkup}</label>
       `;
 
-      const reorderHtml = `
-        <button type="button" class="mini-btn icon-act" data-reorder-scope="${opts.scope}" data-reorder-dir="up" ${dateAttr} data-id="${item.id}" title="Yukarı taşı" aria-label="Yukarı taşı" ${opts.canUp === false ? "disabled" : ""}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
-        </button>
-        <button type="button" class="mini-btn icon-act" data-reorder-scope="${opts.scope}" data-reorder-dir="down" ${dateAttr} data-id="${item.id}" title="Aşağı taşı" aria-label="Aşağı taşı" ${opts.canDown === false ? "disabled" : ""}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-        </button>
+      const dragHandleHtml = `
+        <span class="drag-handle" data-drag-handle="${opts.scope}" ${dateAttr} data-id="${item.id}" title="Tutup sürükleyerek sırayı değiştir" aria-label="Sürükleyerek taşı">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <circle cx="5.5" cy="3.5" r="1.35"/><circle cx="10.5" cy="3.5" r="1.35"/>
+            <circle cx="5.5" cy="8" r="1.35"/><circle cx="10.5" cy="8" r="1.35"/>
+            <circle cx="5.5" cy="12.5" r="1.35"/><circle cx="10.5" cy="12.5" r="1.35"/>
+          </svg>
+        </span>
       `;
 
       return `
-        <li class="task-row ${rowStatusCls} ${item.important ? "important" : ""}">
+        <li class="task-row ${rowStatusCls} ${item.important ? "important" : ""}" data-task-id="${item.id}">
+          ${dragHandleHtml}
           ${controlHtml}
           <div class="task-body">
             ${textHtml}
             ${subMarkup}
           </div>
           <div class="task-actions">
-            ${reorderHtml}
             ${opts.actionsHtml || ""}
             <button type="button" class="mini-btn icon-act" data-edit-start="${opts.scope}" ${dateAttr} data-id="${item.id}" title="Düzenle" aria-label="Düzenle">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4.5 1.5L4 16 16.5 3.5z"/></svg>
@@ -3145,36 +3245,161 @@
       }).join("");
     }
 
-    function reorderTask(scope, dateKey, id, dir) {
+    function moveTaskToPosition(scope, dateKey, draggedId, targetId, position) {
+      if (!draggedId || !targetId || draggedId === targetId) return false;
       const list = scope === "daily" ? getDayList(dateKey) : state[scope];
       if (!Array.isArray(list) || list.length < 2) return false;
-      const idx = list.findIndex(i => i.id === id);
-      if (idx === -1) return false;
+      const fromIdx = list.findIndex(i => i.id === draggedId);
+      if (fromIdx === -1) return false;
 
-      const step = dir === "up" ? -1 : 1;
-      let targetIdx = -1;
-      if (scope === "daily") {
-        const cand = idx + step;
-        if (cand >= 0 && cand < list.length) targetIdx = cand;
-      } else {
-        // Swap with nearest neighbor in the same visual section (active vs Tamamlananlar)
-        const wantDone = Boolean(list[idx].done);
-        for (let j = idx + step; j >= 0 && j < list.length; j += step) {
-          if (Boolean(list[j].done) === wantDone) {
-            targetIdx = j;
-            break;
-          }
-        }
+      const [moved] = list.splice(fromIdx, 1);
+      const targetIdx = list.findIndex(i => i.id === targetId);
+      if (targetIdx === -1) {
+        list.splice(fromIdx, 0, moved);
+        return false;
       }
-
-      if (targetIdx === -1) return false;
-      const tmp = list[idx];
-      list[idx] = list[targetIdx];
-      list[targetIdx] = tmp;
+      const insertAt = position === "after" ? targetIdx + 1 : targetIdx;
+      list.splice(insertAt, 0, moved);
       saveState();
       renderMain();
       return true;
     }
+
+    /* ── Pointer Drag & Drop (Mouse + iPhone Touch) ── */
+    let activeDrag = null;
+
+    function clearDragIndicators() {
+      if (!activeDrag) return;
+      for (const row of activeDrag.rows) {
+        row.classList.remove("drop-before", "drop-after");
+      }
+    }
+
+    function stopActiveDrag(commit = false) {
+      if (!activeDrag) return;
+      const d = activeDrag;
+      activeDrag = null;
+      if (d.scrollTimer) clearInterval(d.scrollTimer);
+      for (const row of d.rows) {
+        row.classList.remove("dragging", "drop-before", "drop-after");
+      }
+      if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+      try { d.handle.releasePointerCapture(d.pointerId); } catch {}
+
+      if (commit && d.targetId && d.targetId !== d.draggedId && d.position) {
+        moveTaskToPosition(d.scope, d.dateKey, d.draggedId, d.targetId, d.position);
+      }
+    }
+
+    function updateDragTarget(clientY) {
+      if (!activeDrag) return;
+      if (activeDrag.ghost) {
+        activeDrag.ghost.style.top = `${Math.max(8, Math.min(window.innerHeight - 54, clientY - 22))}px`;
+      }
+      clearDragIndicators();
+
+      const siblings = activeDrag.rows.filter(r => r.getAttribute("data-task-id") !== activeDrag.draggedId);
+      if (!siblings.length) {
+        activeDrag.targetId = null;
+        activeDrag.position = null;
+        return;
+      }
+
+      let chosenRow = null;
+      let chosenPos = "before";
+      for (const row of siblings) {
+        const rect = row.getBoundingClientRect();
+        const mid = rect.top + rect.height / 2;
+        if (clientY < mid) {
+          chosenRow = row;
+          chosenPos = "before";
+          break;
+        }
+      }
+      if (!chosenRow) {
+        chosenRow = siblings[siblings.length - 1];
+        chosenPos = "after";
+      }
+
+      chosenRow.classList.add(chosenPos === "before" ? "drop-before" : "drop-after");
+      activeDrag.targetId = chosenRow.getAttribute("data-task-id");
+      activeDrag.position = chosenPos;
+    }
+
+    document.addEventListener("pointerdown", (e) => {
+      const handle = e.target.closest && e.target.closest("[data-drag-handle]");
+      if (!handle) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+
+      const row = handle.closest(".task-row");
+      const listEl = row && row.closest(".task-list");
+      if (!row || !listEl) return;
+
+      const rows = Array.from(listEl.children).filter(el => el.classList && el.classList.contains("task-row"));
+      if (rows.length < 2) return;
+
+      e.preventDefault();
+      try { handle.setPointerCapture(e.pointerId); } catch {}
+
+      const scope = handle.getAttribute("data-drag-handle");
+      const dateKey = handle.getAttribute("data-date") || null;
+      const draggedId = handle.getAttribute("data-id");
+      const textEl = row.querySelector(".task-text");
+      const labelText = textEl ? textEl.textContent.trim() : "Görev";
+
+      row.classList.add("dragging");
+      const ghost = document.createElement("div");
+      ghost.className = "drag-ghost";
+      ghost.textContent = labelText;
+      document.body.appendChild(ghost);
+
+      activeDrag = {
+        pointerId: e.pointerId,
+        handle,
+        scope,
+        dateKey,
+        draggedId,
+        rows,
+        ghost,
+        targetId: null,
+        position: null,
+        lastClientY: e.clientY,
+        scrollTimer: setInterval(() => {
+          if (!activeDrag) return;
+          const y = activeDrag.lastClientY;
+          if (y < 70) {
+            window.scrollBy(0, -10);
+            updateDragTarget(y);
+          } else if (y > window.innerHeight - 70) {
+            window.scrollBy(0, 10);
+            updateDragTarget(y);
+          }
+        }, 24)
+      };
+
+      updateDragTarget(e.clientY);
+    });
+
+    document.addEventListener("pointermove", (e) => {
+      if (!activeDrag || e.pointerId !== activeDrag.pointerId) return;
+      e.preventDefault();
+      activeDrag.lastClientY = e.clientY;
+      updateDragTarget(e.clientY);
+    });
+
+    document.addEventListener("touchmove", (e) => {
+      if (activeDrag) e.preventDefault();
+    }, { passive: false });
+
+    document.addEventListener("pointerup", (e) => {
+      if (!activeDrag || e.pointerId !== activeDrag.pointerId) return;
+      stopActiveDrag(true);
+    });
+
+    document.addEventListener("pointercancel", (e) => {
+      if (!activeDrag || e.pointerId !== activeDrag.pointerId) return;
+      stopActiveDrag(false);
+    });
 
     /* ── Edit Helpers ── */
     function commitEdit(newText) {
@@ -3308,6 +3533,7 @@
       }
 
       if (e.key === "Escape") {
+        if (activeDrag) { stopActiveDrag(false); return; }
         document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
         document.getElementById("menuDropdown").classList.remove("open");
         return;
@@ -3394,17 +3620,6 @@
           saveState();
           renderMain();
         }
-        return;
-      }
-
-      // Reorder up / down
-      const reorderBtn = e.target.closest("[data-reorder-scope]");
-      if (reorderBtn) {
-        const scope = reorderBtn.getAttribute("data-reorder-scope");
-        const dir = reorderBtn.getAttribute("data-reorder-dir");
-        const dateKey = reorderBtn.getAttribute("data-date") || null;
-        const id = reorderBtn.getAttribute("data-id");
-        reorderTask(scope, dateKey, id, dir);
         return;
       }
 
