@@ -371,6 +371,59 @@
     .day-duration-bar strong { color: var(--accent); font-weight: 700; }
     .day-duration-bar.is-heavy { background: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.32); }
     .day-duration-bar.is-heavy strong { color: var(--amber); }
+    .tp-custom { background: rgba(20, 184, 166, 0.16); color: #2dd4bf; border: 1px solid rgba(20, 184, 166, 0.42); }
+    body.light .tp-custom { background: rgba(13, 148, 136, 0.12); color: #0f766e; border-color: rgba(13, 148, 136, 0.35); }
+    .day-footer-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .day-footer-row .day-duration-bar { flex: 1; margin-top: 0; min-width: 150px; }
+    .add-task-toggle-btn {
+      font-size: 0.74rem; font-weight: 700; padding: 6px 11px; border-radius: 8px;
+      background: rgba(20, 184, 166, 0.1); color: #2dd4bf;
+      border: 1px dashed rgba(20, 184, 166, 0.42); cursor: pointer; white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .add-task-toggle-btn:hover { background: rgba(20, 184, 166, 0.2); border-color: #2dd4bf; }
+    body.light .add-task-toggle-btn { color: #0f766e; background: rgba(13, 148, 136, 0.08); border-color: rgba(13, 148, 136, 0.4); }
+    .custom-task-form {
+      margin-top: 6px; padding: 10px 12px; border-radius: 10px;
+      background: var(--surface-2); border: 1px dashed rgba(20, 184, 166, 0.48);
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .custom-task-form-title { font-size: 0.74rem; font-weight: 700; color: #2dd4bf; }
+    body.light .custom-task-form-title { color: #0f766e; }
+    .custom-task-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .custom-task-row input[type="text"] {
+      flex: 1; min-width: 170px; padding: 7px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 0.82rem; font-family: inherit; outline: none;
+    }
+    .custom-task-row input[type="number"] {
+      width: 96px; padding: 7px 9px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 0.82rem; font-family: inherit; outline: none;
+    }
+    .custom-task-detail {
+      width: 100%; min-height: 54px; resize: vertical; padding: 7px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 0.8rem; font-family: inherit; line-height: 1.45; outline: none;
+    }
+    .custom-task-form input:focus, .custom-task-detail:focus { border-color: rgba(20, 184, 166, 0.75); }
+    body.light .custom-task-form input, body.light .custom-task-detail { background: #fff; }
+    .custom-task-actions { display: flex; justify-content: flex-end; gap: 6px; }
+    .custom-task-save {
+      font-size: 0.76rem; font-weight: 700; padding: 5px 12px; border-radius: 7px;
+      background: #14b8a6; color: #042f2e; border: none; cursor: pointer;
+    }
+    .custom-task-save:hover { filter: brightness(1.08); }
+    .custom-task-cancel {
+      font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 7px;
+      background: transparent; color: var(--muted); border: 1px solid var(--border); cursor: pointer;
+    }
+    .custom-task-act-btn {
+      background: transparent; border: none; color: var(--muted); cursor: pointer;
+      font-size: 0.78rem; padding: 1px 5px; border-radius: 5px; line-height: 1.2; flex-shrink: 0;
+    }
+    .custom-task-act-btn:hover { color: var(--accent); background: rgba(255,255,255,0.06); }
+    .custom-task-act-btn.del:hover { color: #f87171; }
 
     .day-col-side {
       display: flex; flex-direction: column; gap: 8px;
@@ -720,7 +773,8 @@
       red:        { cls: "tp-red",      label: "🔴 KIRMIZI" },
       prep:       { cls: "tp-prep",     label: "🤖 AGENT" },
       decision:   { cls: "tp-decision", label: "📊 DEĞERLENDİRME" },
-      rest:       { cls: "tp-rest",     label: "🛌 DİNLENME" }
+      rest:       { cls: "tp-rest",     label: "🛌 DİNLENME" },
+      custom:     { cls: "tp-custom",   label: "✍️ ÖZEL" }
     };
 
     const WEEKS = [
@@ -6573,9 +6627,38 @@
 
     function defaultState() {
       return {
-        checked: {}, notes: {}, openDetails: {}, ideas: [], activeWeek: "w1", theme: "dark",
+        checked: {}, notes: {}, openDetails: {}, ideas: [], customTasks: {}, activeWeek: "w1", theme: "dark",
         dismissedRedList: [], config: { normalFailureThreshold: 5, scanFailureThreshold: 5 }, updatedAt: null
       };
+    }
+
+    function normalizeCustomTask(raw) {
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+      const text = typeof raw.text === "string" ? raw.text.trim() : "";
+      if (!text) return null;
+      const minsNum = Number(raw.mins);
+      const mins = Number.isFinite(minsNum) && minsNum > 0 ? Math.min(600, Math.round(minsNum)) : 0;
+      const detail = typeof raw.detail === "string" ? raw.detail.trim() : "";
+      const meta = mins > 0 ? `${mins} dk` : (typeof raw.meta === "string" ? raw.meta.trim() : "");
+      return {
+        id: typeof raw.id === "string" && raw.id.trim() ? raw.id.trim() : `ct-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`,
+        text,
+        mins,
+        meta,
+        detail,
+        createdAt: typeof raw.createdAt === "string" && raw.createdAt.trim() ? raw.createdAt.trim() : new Date().toISOString()
+      };
+    }
+
+    function normalizeCustomTasksMap(raw) {
+      const out = {};
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+      for (const [date, arr] of Object.entries(raw)) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Array.isArray(arr)) continue;
+        const clean = arr.map(normalizeCustomTask).filter(Boolean);
+        if (clean.length) out[date] = clean;
+      }
+      return out;
     }
 
     function normalizeIdea(raw) {
@@ -6599,6 +6682,7 @@
         notes: (raw.notes && typeof raw.notes === "object") ? { ...raw.notes } : {},
         openDetails: (raw.openDetails && typeof raw.openDetails === "object") ? { ...raw.openDetails } : {},
         ideas: Array.isArray(raw.ideas) ? raw.ideas.map(normalizeIdea).filter(Boolean) : [],
+        customTasks: normalizeCustomTasksMap(raw.customTasks),
         activeWeek: typeof raw.activeWeek === "string" ? raw.activeWeek : "w1",
         theme: raw.theme === "light" ? "light" : "dark",
         dismissedRedList: Array.isArray(raw.dismissedRedList) ? [...raw.dismissedRedList] : [],
@@ -6636,6 +6720,10 @@
     let currentIdeaFilter = "open";
     let editingIdeaId = null;
     const deletedIdeaIds = new Set();
+    const deletedCustomTaskIds = new Set();
+    let addTaskFormDate = null;
+    let editingCustomTaskId = null;
+    let focusAddTaskDate = null;
     const expandedTextIds = new Set();
     const expandedPromptIds = new Set();
     function isEvalTask(t) {
@@ -6694,8 +6782,27 @@
       return Number.isFinite(v) ? v : 0;
     }
 
+    function mergeCustomTasks(primary, secondary, deletedSet = deletedCustomTaskIds) {
+      const pMap = normalizeCustomTasksMap(primary);
+      const sMap = normalizeCustomTasksMap(secondary);
+      const dates = new Set([...Object.keys(pMap), ...Object.keys(sMap)]);
+      const out = {};
+      for (const date of dates) {
+        const seen = new Map();
+        for (const it of (pMap[date] || [])) {
+          if (!deletedSet.has(it.id)) seen.set(it.id, it);
+        }
+        for (const it of (sMap[date] || [])) {
+          if (!deletedSet.has(it.id) && !seen.has(it.id)) seen.set(it.id, it);
+        }
+        const merged = Array.from(seen.values());
+        if (merged.length) out[date] = merged;
+      }
+      return out;
+    }
+
     function hasLocalProgress(s) {
-      return Object.keys(s.checked || {}).length > 0 || Object.keys(s.notes || {}).length > 0 || (Array.isArray(s.ideas) && s.ideas.length > 0);
+      return Object.keys(s.checked || {}).length > 0 || Object.keys(s.notes || {}).length > 0 || (Array.isArray(s.ideas) && s.ideas.length > 0) || Object.keys(s.customTasks || {}).length > 0;
     }
 
     function escapeHtml(s) {
@@ -6722,10 +6829,16 @@
       return m === 0 ? `${r} sn` : `${m} dk ${r} sn`;
     }
     function allDays() { return WEEKS.flatMap(w => w.days); }
-    function requiredTasks(d) { return d.tasks.filter(t => !t.optional); }
+    function getCustomTasksForDate(date) {
+      const list = (state.customTasks && Array.isArray(state.customTasks[date])) ? state.customTasks[date] : [];
+      return list.map(ct => ({ ...ct, tag: "custom", isCustom: true, customDate: date }));
+    }
+    function getDayTasks(d) { return [...d.tasks, ...getCustomTasksForDate(d.date)]; }
+    function requiredTasks(d) { return getDayTasks(d).filter(t => !t.optional); }
     function isDayComplete(d) {
       const req = requiredTasks(d);
-      return req.length ? req.every(t => !!state.checked[t.id]) : d.tasks.some(t => !!state.checked[t.id]);
+      const all = getDayTasks(d);
+      return req.length ? req.every(t => !!state.checked[t.id]) : all.some(t => !!state.checked[t.id]);
     }
     function weekStats(w) {
       const tasks = w.days.flatMap(requiredTasks);
@@ -6774,6 +6887,10 @@
     };
 
     function getTaskDetails(t) {
+      if (t.isCustom && t.detail) {
+        const lines = t.detail.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+        if (lines.length) return [{ head: "📝 Görev Detayı", bullets: lines }];
+      }
       if (Array.isArray(t.details) && t.details.length) return t.details;
       if (Array.isArray(t.introLinks) && t.introLinks.length) {
         return [{
@@ -7352,8 +7469,9 @@
         try {
           const curGist = await fetchGistJson(`/gists/${encodeURIComponent(cfg.gistId)}`, {}, cfg.token);
           const remote = await readRemotePlanFromGist(curGist);
-          if (remote && Array.isArray(remote.ideas)) {
-            state.ideas = mergeIdeas(state.ideas, remote.ideas, deletedIdeaIds);
+          if (remote) {
+            if (Array.isArray(remote.ideas)) state.ideas = mergeIdeas(state.ideas, remote.ideas, deletedIdeaIds);
+            if (remote.customTasks) state.customTasks = mergeCustomTasks(state.customTasks, remote.customTasks, deletedCustomTaskIds);
             persistLocalPlan();
           }
         } catch { /* proceed with push if pre-read fails */ }
@@ -7440,6 +7558,7 @@
         if (gistDirty || (localTs > remoteTs && hasLocalProgress(state))) {
           if (remote) {
             state.ideas = mergeIdeas(state.ideas, remote.ideas, deletedIdeaIds);
+            state.customTasks = mergeCustomTasks(state.customTasks, remote.customTasks, deletedCustomTaskIds);
             persistLocalPlan();
           }
           gistBusy = false;
@@ -7456,14 +7575,18 @@
 
         if (remote) {
           const prevIdeas = Array.isArray(state.ideas) ? state.ideas : [];
+          const prevCustomTasks = state.customTasks ? { ...state.customTasks } : {};
           const remoteIdeaIds = new Set((remote.ideas || []).map(x => x && x.id).filter(Boolean));
+          const remoteCustomIds = new Set(Object.values(remote.customTasks || {}).flat().map(x => x && x.id).filter(Boolean));
           state = normalizeState(remote);
           state.ideas = mergeIdeas(state.ideas, prevIdeas, deletedIdeaIds);
+          state.customTasks = mergeCustomTasks(state.customTasks, prevCustomTasks, deletedCustomTaskIds);
           const hasLocalOnlyIdea = state.ideas.some(x => !remoteIdeaIds.has(x.id));
+          const hasLocalOnlyCustom = Object.values(state.customTasks || {}).flat().some(x => !remoteCustomIds.has(x.id));
           persistLocalPlan();
           document.body.classList.toggle("light", state.theme === "light");
           if (state.activeWeek && WEEKS.some(w => w.id === state.activeWeek)) activeWeekId = state.activeWeek;
-          if (hasLocalOnlyIdea) {
+          if (hasLocalOnlyIdea || hasLocalOnlyCustom) {
             gistBusy = false;
             await pushStateToServer();
           } else {
@@ -7536,18 +7659,44 @@
     }
     function renderDayDurationBar(day) {
       let tot = 0, rem = 0;
-      for (const t of day.tasks) {
+      for (const t of getDayTasks(day)) {
         if (t.optional) continue;
         const [, b] = parseMetaMinutes(t.meta);
         tot += b;
         if (!state.checked[t.id]) rem += b;
       }
-      if (tot === 0) return "";
-      if (rem === 0) {
-        return `<div class="day-duration-bar" style="color:var(--green);"><span>✓ Toplam süre</span><span><strong>0 dk</strong></span></div>`;
+      let durHtml = "";
+      if (tot > 0) {
+        if (rem === 0) {
+          durHtml = `<div class="day-duration-bar" style="color:var(--green);"><span>✓ Toplam süre</span><span><strong>0 dk</strong></span></div>`;
+        } else {
+          const heavyCls = rem >= 150 ? " is-heavy" : "";
+          durHtml = `<div class="day-duration-bar${heavyCls}"><span>⏱️ Toplam süre</span><span><strong>${fmtMins(rem)}</strong></span></div>`;
+        }
       }
-      const heavyCls = rem >= 150 ? " is-heavy" : "";
-      return `<div class="day-duration-bar${heavyCls}"><span>⏱️ Toplam süre</span><span><strong>${fmtMins(rem)}</strong></span></div>`;
+      const isFormOpen = addTaskFormDate === day.date;
+      const addBtnHtml = `<button type="button" class="add-task-toggle-btn" data-open-add-task="${day.date}" title="Bu güne özel görev ekle">${isFormOpen && !editingCustomTaskId ? "✕ Kapat" : "+ Görev Ekle"}</button>`;
+      let formHtml = "";
+      if (isFormOpen) {
+        const curEdit = editingCustomTaskId
+          ? ((state.customTasks?.[day.date] || []).find(x => x.id === editingCustomTaskId) || null)
+          : null;
+        formHtml = `
+          <div class="custom-task-form" data-custom-form="${day.date}">
+            <div class="custom-task-form-title">${curEdit ? "✏️ Özel Görevi Düzenle" : `➕ ${formatShortDate(day.date)} · Yeni Görev Ekle`}</div>
+            <div class="custom-task-row">
+              <input type="text" data-ct-text="${day.date}" placeholder="Görev açıklaması yaz..." value="${escapeHtml(curEdit ? curEdit.text : "")}" />
+              <input type="number" min="0" max="600" step="5" data-ct-mins="${day.date}" placeholder="Süre (dk)" value="${curEdit && curEdit.mins ? curEdit.mins : ""}" title="Tahmini süre (dakika, opsiyonel)" />
+            </div>
+            <textarea class="custom-task-detail" data-ct-detail="${day.date}" placeholder="Detay / alt maddeler (opsiyonel — her satır Detay kutusunda ayrı madde olur)...">${escapeHtml(curEdit ? curEdit.detail : "")}</textarea>
+            <div class="custom-task-actions">
+              <button type="button" class="custom-task-cancel" data-ct-cancel="${day.date}">İptal</button>
+              <button type="button" class="custom-task-save" data-ct-save="${day.date}">${curEdit ? "Güncelle" : "Ekle"}</button>
+            </div>
+          </div>
+        `;
+      }
+      return `<div class="day-footer-row">${durHtml}${addBtnHtml}</div>${formHtml}`;
     }
 
     function renderTaskRowHtml(t) {
@@ -7663,6 +7812,7 @@
             ${t.agentPrompt ? `<button type="button" class="agent-copy-btn" data-toggle-prompt="${t.id}" title="Agent prompt'unu görüntüle / kopyala">${isPromptOpen ? "Prompt ▴" : "📋 Prompt ▾"}</button>` : ""}
             ${t.mockScenario ? `<button type="button" class="${mockBtnCls}" data-open-mock="${t.id}">${mockBtnLabel}</button>` : ""}
             ${hasDrawer ? `<button type="button" class="detail-btn" data-detail="${t.id}">${btnLabel}</button>` : ""}
+            ${t.isCustom ? `<button type="button" class="custom-task-act-btn" data-edit-custom="${t.id}" data-custom-date="${t.customDate}" title="Görevi düzenle">✏️</button><button type="button" class="custom-task-act-btn del" data-del-custom="${t.id}" data-custom-date="${t.customDate}" title="Görevi sil">×</button>` : ""}
           </div>
           ${drawerHtml}
           ${promptDrawerHtml}
@@ -7713,8 +7863,9 @@
       let shown = 0;
 
       for (const day of week.days) {
-        const visible = filterTasks(day.tasks);
-        if (!visible.length) continue;
+        const allDayTasks = getDayTasks(day);
+        const visible = filterTasks(allDayTasks);
+        if (!visible.length && addTaskFormDate !== day.date) continue;
         shown++;
         const done = isDayComplete(day);
         const req = requiredTasks(day);
@@ -7730,7 +7881,7 @@
         const row = document.createElement("div");
         row.className = `day-row ${kindCls} ${done ? "all-done" : ""} ${isToday ? "today" : ""}`;
         row.id = `day-${day.date}`;
-        const taskLookup = new Map(day.tasks.map(t => [t.id, t]));
+        const taskLookup = new Map(allDayTasks.map(t => [t.id, t]));
 
         row.innerHTML = `
           <div class="day-col-date">
@@ -7745,7 +7896,7 @@
           <div class="day-col-tasks">${visible.map(renderTaskRowHtml).join("")}${renderDayDurationBar(day)}</div>
           <div class="day-col-side">
             <div class="side-top-row">
-              <span class="day-progress-txt">${done ? "✓ Tamamlandı" : `${doneCnt} / ${req.length || day.tasks.length} görev`}</span>
+              <span class="day-progress-txt">${done ? "✓ Tamamlandı" : `${doneCnt} / ${req.length || allDayTasks.length} görev`}</span>
               <button type="button" data-toggle-day="${day.date}">${done ? "Geri Al" : "Günü Bitir"}</button>
             </div>
             <input class="note-input" data-note="${day.date}" placeholder="Günlük not / Mock skoru..." value="${escapeHtml(state.notes[day.date] || "")}" />
@@ -7874,8 +8025,96 @@
         });
         row.querySelector(`[data-toggle-day="${day.date}"]`).addEventListener("click", () => {
           const val = !isDayComplete(day);
-          (req.length ? req : day.tasks).forEach(t => { state.checked[t.id] = val; });
+          (req.length ? req : allDayTasks).forEach(t => { state.checked[t.id] = val; });
           saveState(); renderActiveWeek(); updateTopProgress();
+        });
+        const openAddBtn = row.querySelector(`[data-open-add-task="${day.date}"]`);
+        if (openAddBtn) {
+          openAddBtn.addEventListener("click", () => {
+            if (addTaskFormDate === day.date && !editingCustomTaskId) {
+              addTaskFormDate = null;
+            } else {
+              addTaskFormDate = day.date;
+              editingCustomTaskId = null;
+              focusAddTaskDate = day.date;
+            }
+            renderActiveWeek();
+          });
+        }
+        const submitCustomTask = () => {
+          const txtEl = row.querySelector(`[data-ct-text="${day.date}"]`);
+          const minEl = row.querySelector(`[data-ct-mins="${day.date}"]`);
+          const detEl = row.querySelector(`[data-ct-detail="${day.date}"]`);
+          const text = (txtEl?.value || "").trim();
+          if (!text) { txtEl?.focus(); return; }
+          const minsNum = Number(minEl?.value);
+          const mins = Number.isFinite(minsNum) && minsNum > 0 ? Math.min(600, Math.round(minsNum)) : 0;
+          const detail = (detEl?.value || "").trim();
+          if (!state.customTasks || typeof state.customTasks !== "object") state.customTasks = {};
+          const list = Array.isArray(state.customTasks[day.date]) ? [...state.customTasks[day.date]] : [];
+          if (editingCustomTaskId) {
+            const idx = list.findIndex(x => x.id === editingCustomTaskId);
+            if (idx >= 0) {
+              list[idx] = normalizeCustomTask({ ...list[idx], text, mins, meta: mins > 0 ? `${mins} dk` : "", detail });
+            }
+          } else {
+            const created = normalizeCustomTask({ text, mins, detail });
+            if (created) list.push(created);
+          }
+          state.customTasks[day.date] = list;
+          addTaskFormDate = null;
+          editingCustomTaskId = null;
+          saveState(true);
+          renderActiveWeek();
+          updateTopProgress();
+        };
+        const saveCtBtn = row.querySelector(`[data-ct-save="${day.date}"]`);
+        if (saveCtBtn) saveCtBtn.addEventListener("click", submitCustomTask);
+        const cancelCtBtn = row.querySelector(`[data-ct-cancel="${day.date}"]`);
+        if (cancelCtBtn) cancelCtBtn.addEventListener("click", () => { addTaskFormDate = null; editingCustomTaskId = null; renderActiveWeek(); });
+        const ctTextInp = row.querySelector(`[data-ct-text="${day.date}"]`);
+        const ctMinsInp = row.querySelector(`[data-ct-mins="${day.date}"]`);
+        const ctDetInp = row.querySelector(`[data-ct-detail="${day.date}"]`);
+        [ctTextInp, ctMinsInp].forEach(inp => {
+          if (!inp) return;
+          inp.addEventListener("keydown", e => {
+            if (e.key === "Enter") { e.preventDefault(); submitCustomTask(); }
+            else if (e.key === "Escape") { addTaskFormDate = null; editingCustomTaskId = null; renderActiveWeek(); }
+          });
+        });
+        if (ctDetInp) {
+          ctDetInp.addEventListener("keydown", e => {
+            if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); submitCustomTask(); }
+            else if (e.key === "Escape") { addTaskFormDate = null; editingCustomTaskId = null; renderActiveWeek(); }
+          });
+        }
+        if (focusAddTaskDate === day.date && ctTextInp) {
+          setTimeout(() => ctTextInp.focus(), 0);
+          focusAddTaskDate = null;
+        }
+        row.querySelectorAll("[data-edit-custom]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            addTaskFormDate = btn.dataset.customDate;
+            editingCustomTaskId = btn.dataset.editCustom;
+            focusAddTaskDate = btn.dataset.customDate;
+            renderActiveWeek();
+          });
+        });
+        row.querySelectorAll("[data-del-custom]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.delCustom;
+            const dt = btn.dataset.customDate;
+            if (!state.customTasks || !Array.isArray(state.customTasks[dt])) return;
+            state.customTasks[dt] = state.customTasks[dt].filter(x => x.id !== id);
+            if (!state.customTasks[dt].length) delete state.customTasks[dt];
+            delete state.checked[id];
+            delete state.openDetails[id];
+            deletedCustomTaskIds.add(id);
+            if (editingCustomTaskId === id) { addTaskFormDate = null; editingCustomTaskId = null; }
+            saveState(true);
+            renderActiveWeek();
+            updateTopProgress();
+          });
         });
         container.appendChild(row);
       }
