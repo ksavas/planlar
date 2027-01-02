@@ -1300,8 +1300,35 @@
         "dow": "Paz",
         "kind": "mock",
         "label": "🎙️ Canlı Mock #1 + Röntgen #2 + BoE 5–6",
-        "title": "Canlı Mock #1: URL Shortener + Röntgen #2 (API Design) + BoE 5–6 (15 item) + Drills (Status Codes)",
+        "title": "14 Güncel Kaanki Kartı + Canlı Mock #1 (URL Shortener) + Röntgen #2 (API Design) + BoE 5–6 + Drills",
         "tasks": [
+          {
+            "id": "sd08-krev14",
+            "tag": "kaanki",
+            "text": "30 Ara'da güncellenen 14 Kaanki kartını tek seferde gözden geçir (BoE dönüşümler, Transmission/RTT, Sanity Check, Headroom/Availability formülü, Kafka 15 broker, URL Shortener Fleet & Base-36, NoSQL, Web Crawler CSR & Checksum, Top-Sellers 'vend', HTTP 301/302 analitik/yük farkı, OIDC state/nonce)",
+            "meta": "15 dk",
+            "details": [
+              {
+                "head": "30 Ara'da Güncellenen 14 Kaanki Kartı (Item ID + Konu + Ön Yüz)",
+                "bullets": [
+                  "Item #11818 · System Design > Frank Kane Notes > Mock Design Interviews > Design a Top-Sellers System — Top-Sellers Sistemi: Requirements, Freshness ve Ölçek (Q&amp;A)",
+                  "Item #9180 · System Design > Back-of-Envelope Estimation > 1 - Dönüşümler ve Veri Boyutları — Veri boyutları (10'un kuvvetleri) ve Bit ↔ Byte (Bandwidth) dönüşümü nasıl yapılır?",
+                  "Item #10017 · System Design > Back-of-Envelope Estimation > 2 - Temel Kavramlar — Toplam yanıt süresi (Response Time) hangi parçalardan oluşur ve sunucu doldukça kuyruk beklemesi neden patlar?",
+                  "Item #9536 · System Design > Back-of-Envelope Estimation — Back-of-Envelope Estimation (BoE) nedir? 4 temel ilkesi nedir? Sanity Check nedir? BoE hesabını bitirirken hangi 3 şeyi kontrol etmelisin?",
+                  "Item #11799 · System Design > Frank Kane Notes > Mock Design Interviews > Design a URL Shortening Service — URL Shortener: Yüksek Seviye Mimari, Database ve Caching Seçimi",
+                  "Item #11797 · System Design > Frank Kane Notes > Mock Design Interviews > Design a URL Shortening Service — URL Shortener: Aynı Long URL'in Birden Fazla Kez Kısaltılması &amp; Base-36 vs Hashing",
+                  "Item #11807 · System Design > Frank Kane Notes > Mock Design Interviews > Design a Restaurant Reservation System — Restaurant Reservation: İlişkisel Veride Neden Geleneksel RDBMS Yerine NoSQL?",
+                  "Item #11810 · System Design > Frank Kane Notes > Mock Design Interviews > Design a Web Crawler — Web Crawler: Gereksinimler, Ölçek ve İlk Sorulması Gereken Soru",
+                  "Item #7546 · System Design > Back-of-Envelope Estimation > 3 - QPS, Storage ve Hesap Kalıpları — Headroom (Boş Kapasite Payı) nedir ve node sayısı hesabında nasıl uygulanır?",
+                  "Item #10041 · System Design > Back-of-Envelope Estimation > 4 - Bileşen Kapasiteleri ve Tasarım Kararları — Arama (Elasticsearch) ve Mesajlaşma / Streaming (Kafka, RabbitMQ, SQS) kapasiteleri nelerdir?",
+                  "Item #11814 · System Design > Frank Kane Notes > Mock Design Interviews > Design a Web Crawler — Web Crawler: Duplicate Content ve Duplicate URL Nasıl Önlenir?",
+                  "Item #11540 · System Design Drills > HTTP Status Codes — 302 Found",
+                  "Item #9896 · Projects > Social Media > Authentication & Identity > Google Sign-In (OIDC) — OIDC'de state ve nonce nedir, farkları nedir?",
+                  "Item #11538 · System Design Drills > HTTP Status Codes — 301 Moved Permanently"
+                ]
+              }
+            ]
+          },
           {
             "id": "sd04-gt1",
             "tag": "kaanki",
@@ -1340,6 +1367,13 @@
             "tag": "drills",
             "text": "Kaanki 'System Design Drills (Reverse)' domain'i — HTTP Status Codes (23 item) testini çöz",
             "meta": "10–15 dk"
+          },
+          {
+            "id": "sd03-sdl",
+            "tag": "decision",
+            "text": "system-design-lab için Kaanki-Cloud ve Freeway Rat'taki gibi deployment-plan.html çıkar ve projenin tamamlanıp deploy edileceği çalışma modeline karar ver",
+            "meta": "Proje kararı",
+            "agentPrompt": "C:\\Users\\ksvs\\Desktop\\masaüstü\\Projects\\system-design-lab projesini kod ve test seviyesinde incele (açık bug veya deploy eksiği varsa tespit et). Ardından Kaanki-Cloud ve Freeway Rat'taki deployment-plan.html formatıyla birebir aynı koyu temalı deployment-plan.html dosyasını oluştur; projenin hızlıca tamamlanıp deploy edilmesi için kalan adımları ve çalışma modeli seçeneklerini çıkar."
           }
         ]
       }
@@ -1474,6 +1508,12 @@
             "tag": "drills",
             "text": "Kaanki 'System Design Drills (Reverse)' domain'i — HTTP Status Codes (23 item) testini çöz",
             "meta": "10–15 dk"
+          },
+          {
+            "tag": "kaanki",
+            "id": "sd-ek-net",
+            "text": "Hafif Ek Okuma (1/11 · 23 item): Kaanki 'Networking' domain'indeki 4 topic'i (23 item) sadece oku (test yok)",
+            "meta": "12 dk"
           },
           {
             "id": "sd-eval-w1",
@@ -1844,33 +1884,6 @@
             "meta": "15 dk"
           },
           {
-            "id": "sd08-krev14",
-            "tag": "kaanki",
-            "text": "30 Ara'da güncellenen 14 Kaanki kartını tek seferde gözden geçir (BoE dönüşümler, Transmission/RTT, Sanity Check, Headroom/Availability formülü, Kafka 15 broker, URL Shortener Fleet & Base-36, NoSQL, Web Crawler CSR & Checksum, Top-Sellers 'vend', HTTP 301/302 analitik/yük farkı, OIDC state/nonce)",
-            "meta": "15 dk",
-            "details": [
-              {
-                "head": "30 Ara'da Güncellenen 14 Kaanki Kartı (Item ID + Konu + Ön Yüz)",
-                "bullets": [
-                  "Item #11818 · System Design > Frank Kane Notes > Mock Design Interviews > Design a Top-Sellers System — Top-Sellers Sistemi: Requirements, Freshness ve Ölçek (Q&amp;A)",
-                  "Item #9180 · System Design > Back-of-Envelope Estimation > 1 - Dönüşümler ve Veri Boyutları — Veri boyutları (10'un kuvvetleri) ve Bit ↔ Byte (Bandwidth) dönüşümü nasıl yapılır?",
-                  "Item #10017 · System Design > Back-of-Envelope Estimation > 2 - Temel Kavramlar — Toplam yanıt süresi (Response Time) hangi parçalardan oluşur ve sunucu doldukça kuyruk beklemesi neden patlar?",
-                  "Item #9536 · System Design > Back-of-Envelope Estimation — Back-of-Envelope Estimation (BoE) nedir? 4 temel ilkesi nedir? Sanity Check nedir? BoE hesabını bitirirken hangi 3 şeyi kontrol etmelisin?",
-                  "Item #11799 · System Design > Frank Kane Notes > Mock Design Interviews > Design a URL Shortening Service — URL Shortener: Yüksek Seviye Mimari, Database ve Caching Seçimi",
-                  "Item #11797 · System Design > Frank Kane Notes > Mock Design Interviews > Design a URL Shortening Service — URL Shortener: Aynı Long URL'in Birden Fazla Kez Kısaltılması &amp; Base-36 vs Hashing",
-                  "Item #11807 · System Design > Frank Kane Notes > Mock Design Interviews > Design a Restaurant Reservation System — Restaurant Reservation: İlişkisel Veride Neden Geleneksel RDBMS Yerine NoSQL?",
-                  "Item #11810 · System Design > Frank Kane Notes > Mock Design Interviews > Design a Web Crawler — Web Crawler: Gereksinimler, Ölçek ve İlk Sorulması Gereken Soru",
-                  "Item #7546 · System Design > Back-of-Envelope Estimation > 3 - QPS, Storage ve Hesap Kalıpları — Headroom (Boş Kapasite Payı) nedir ve node sayısı hesabında nasıl uygulanır?",
-                  "Item #10041 · System Design > Back-of-Envelope Estimation > 4 - Bileşen Kapasiteleri ve Tasarım Kararları — Arama (Elasticsearch) ve Mesajlaşma / Streaming (Kafka, RabbitMQ, SQS) kapasiteleri nelerdir?",
-                  "Item #11814 · System Design > Frank Kane Notes > Mock Design Interviews > Design a Web Crawler — Web Crawler: Duplicate Content ve Duplicate URL Nasıl Önlenir?",
-                  "Item #11540 · System Design Drills > HTTP Status Codes — 302 Found",
-                  "Item #9896 · Projects > Social Media > Authentication & Identity > Google Sign-In (OIDC) — OIDC'de state ve nonce nedir, farkları nedir?",
-                  "Item #11538 · System Design Drills > HTTP Status Codes — 301 Moved Permanently"
-                ]
-              }
-            ]
-          },
-          {
             "id": "sd14-dr13",
             "tag": "drills",
             "text": "Kaanki 'System Design Drills (Reverse)' domain'i — HTTP Status Codes (23 item) testini çöz",
@@ -2086,23 +2099,10 @@
             "meta": "15 dk"
           },
           {
-            "tag": "kaanki",
-            "id": "sd-ek-net",
-            "text": "Hafif Ek Okuma (1/11 · 23 item): Kaanki 'Networking' domain'indeki 4 topic'i (23 item) sadece oku (test yok)",
-            "meta": "12 dk"
-          },
-          {
             "id": "sd19-dr17",
             "tag": "drills",
             "text": "Kaanki 'System Design Drills (Reverse)' domain'i — HTTP Status Codes (23 item) testini çöz",
             "meta": "10–15 dk"
-          },
-          {
-            "id": "sd03-sdl",
-            "tag": "decision",
-            "text": "system-design-lab için Kaanki-Cloud ve Freeway Rat'taki gibi deployment-plan.html çıkar ve projenin tamamlanıp deploy edileceği çalışma modeline karar ver",
-            "meta": "Proje kararı",
-            "agentPrompt": "C:\\Users\\ksvs\\Desktop\\masaüstü\\Projects\\system-design-lab projesini kod ve test seviyesinde incele (açık bug veya deploy eksiği varsa tespit et). Ardından Kaanki-Cloud ve Freeway Rat'taki deployment-plan.html formatıyla birebir aynı koyu temalı deployment-plan.html dosyasını oluştur; projenin hızlıca tamamlanıp deploy edilmesi için kalan adımları ve çalışma modeli seçeneklerini çıkar."
           }
         ]
       },
