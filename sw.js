@@ -1,4 +1,4 @@
-const CACHE_NAME = "planlar-offline-v17";
+const CACHE_NAME = "planlar-offline-v18";
 const PRECACHE_URLS = ["./", "./index.html", "./sd.html", "./dsa.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {

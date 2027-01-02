@@ -488,6 +488,10 @@
     .idea-actions button { padding: 3px 9px; font-size: 0.73rem; }
     .idea-empty { text-align: center; color: var(--muted); padding: 22px 12px; font-size: 0.86rem; }
     .sync-pill.local { background: var(--accent-bg); border-color: rgba(56,189,248,0.35); color: var(--accent); }
+    .sync-pill.warn { background: var(--amber-bg); border-color: rgba(245,158,11,0.45); color: var(--amber); cursor: pointer; }
+    .sync-pill.warn:hover { filter: brightness(1.1); }
+    .create-test-btn.is-launch { border-color: rgba(245,158,11,0.5); color: var(--amber); background: var(--amber-bg); }
+    .create-test-btn.is-launch:hover:not(:disabled) { filter: brightness(1.12); }
 
     @media (max-width: 1120px) {
       .day-row { grid-template-columns: 190px 1fr; }
@@ -520,6 +524,7 @@
 
       <div class="actions">
         <span id="syncStatus" class="sync-pill">Bağlanıyor…</span>
+        <button id="localDsaBtn" type="button" class="sync-pill hidden" title="Yerel DSALab (127.0.0.1:8790) bağlantı durumu"></button>
         <a id="linkRouter" class="btn-link" href="./" title="Günlük · Genel · Uzun Vade Planlara Dön">← Planlar</a>
         <a id="linkOtherPlan" class="btn-link" href="sd.html" target="_blank" rel="noopener" title="System Design Plan Panelini Yeni Sekmede Aç">🏛️ SD Plan ↗</a>
         <button id="btnToday" class="primary">Bugün</button>
@@ -696,8 +701,10 @@
   <script>
     const STORAGE_KEY = "dsalab_amazon_plan_51d_v1";
     const IS_FILE = location.protocol === "file:";
-    const API_BASE = IS_FILE ? "http://127.0.0.1:8790" : "";
-    const APP_URL = IS_FILE ? "http://127.0.0.1:8790/" : "/";
+    const IS_LOCAL_HOST = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+    const IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
+    const API_BASE = IS_LOCAL_HOST ? "" : "http://127.0.0.1:8790";
+    const APP_URL = IS_LOCAL_HOST ? "/" : "http://127.0.0.1:8790/";
 
     const TAG_META = {
       intro:      { cls: "tp-intro",    label: "📖 INTRO" },
@@ -6666,7 +6673,7 @@
 
     function configureStandaloneLinks() {}
 
-    async function fetchWithTimeout(url, opts = {}, ms = 1600) {
+    async function fetchWithTimeout(url, opts = {}, ms = 6000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), ms);
       try { return await fetch(url, { ...opts, signal: controller.signal }); }
@@ -6935,7 +6942,7 @@
     }
 
     function resolveRedListReadySlots() {
-      if (!serverOnline || !homeData || !redList || !Array.isArray(redList.active) || !redList.active.length) return [];
+      if (!localDsaOnline || !homeData || !redList || !Array.isArray(redList.active) || !redList.active.length) return [];
       const cat = buildAmazonCatalog();
       const seen = new Set();
       const slots = [];
@@ -7014,7 +7021,7 @@
     }
 
     function resolveCreateAction(t) {
-      if (!serverOnline || !homeData || !t.practiceSpec || !Array.isArray(t.items) || !t.items.length) return null;
+      if (!localDsaOnline || !homeData || !t.practiceSpec || !Array.isArray(t.items) || !t.items.length) return null;
       const cat = buildAmazonCatalog();
       const level = t.practiceSpec.level || "easy";
       const slots = [];
@@ -7067,6 +7074,115 @@
         btn.disabled = false;
         btn.textContent = "⚡ Test Kur";
       }
+    }
+
+    let localDsaOnline = false;
+    let localDsaChecked = false;
+    let localDsaChecking = false;
+    let localDsaLaunching = false;
+    let lastLocalDsaProbeAt = 0;
+    let localDsaPollTimer = null;
+
+    function updateLocalDsaUi() {
+      const btn = document.getElementById("localDsaBtn");
+      if (!btn) return;
+      if (IS_MOBILE) {
+        btn.classList.add("hidden");
+        return;
+      }
+      btn.classList.remove("hidden");
+      if (localDsaOnline && homeData) {
+        btn.className = "sync-pill ok";
+        btn.textContent = "⚡ DSALab Bağlı";
+        btn.title = "Yerel DSALab (127.0.0.1:8790) bağlı — tıklayarak DSALab'ı aç";
+        btn.style.cursor = "pointer";
+      } else if (localDsaLaunching) {
+        btn.className = "sync-pill warn";
+        btn.textContent = "⏳ DSALab Başlatılıyor…";
+        btn.title = "dsalab://start tetiklendi, sunucunun açılması bekleniyor…";
+      } else if (localDsaChecking && !localDsaChecked) {
+        btn.className = "sync-pill local";
+        btn.textContent = "DSALab kontrol…";
+        btn.title = "Yerel DSALab sunucusu (127.0.0.1:8790) kontrol ediliyor…";
+      } else {
+        btn.className = "sync-pill warn";
+        btn.textContent = "▶ DSALab'ı Başlat";
+        btn.title = "Test kurmak için yerel DSALab kapalı — tıklayarak dsalab://start ile başlatıp bağlan";
+      }
+    }
+
+    async function syncLocalDsaLab(force = false) {
+      if (IS_MOBILE || localDsaChecking) return localDsaOnline && !!homeData;
+      const now = Date.now();
+      if (!force && localDsaOnline && homeData && now - lastLocalDsaProbeAt < 5000) return true;
+      lastLocalDsaProbeAt = now;
+      localDsaChecking = true;
+      updateLocalDsaUi();
+      let connected = false;
+      try {
+        const planRes = await fetchWithTimeout(`${API_BASE}/api/plan-state`, { cache: "no-store" }, 4500);
+        if (planRes.ok) {
+          const d = await planRes.json();
+          if (d?.ok) {
+            localDsaOnline = true;
+            if (d.redList) redList = d.redList;
+            if (d.analytics) analytics = d.analytics;
+            const homeRes = await fetchWithTimeout(`${API_BASE}/api/home`, { cache: "no-store" }, 10000);
+            if (homeRes.ok) {
+              const h = await homeRes.json();
+              if (h?.ok) {
+                homeData = h;
+                connected = true;
+              }
+            }
+          }
+        }
+      } catch {
+        localDsaOnline = false;
+      } finally {
+        localDsaChecked = true;
+        localDsaChecking = false;
+        if (connected) {
+          localDsaLaunching = false;
+          if (localDsaPollTimer) { clearInterval(localDsaPollTimer); localDsaPollTimer = null; }
+        }
+        updateLocalDsaUi();
+        updateNavBadges();
+        renderActiveWeek();
+        renderAnalytics();
+        renderPacks();
+      }
+      return connected;
+    }
+
+    function launchLocalDsaLab() {
+      if (IS_MOBILE) return;
+      if (localDsaOnline && homeData) {
+        window.open(APP_URL, "_blank", "noopener");
+        return;
+      }
+      localDsaLaunching = true;
+      updateLocalDsaUi();
+      renderActiveWeek();
+      try {
+        window.location.href = "dsalab://start";
+      } catch {
+        /* ignore protocol handler errors */
+      }
+      if (localDsaPollTimer) clearInterval(localDsaPollTimer);
+      let attempts = 0;
+      localDsaPollTimer = setInterval(async () => {
+        attempts++;
+        const ok = await syncLocalDsaLab(true);
+        if (ok || attempts >= 18) {
+          if (localDsaPollTimer) { clearInterval(localDsaPollTimer); localDsaPollTimer = null; }
+          if (!ok) {
+            localDsaLaunching = false;
+            updateLocalDsaUi();
+            renderActiveWeek();
+          }
+        }
+      }, 2000);
     }
 
     const PLAN_SYNC_KEY = "personal_plans_sync_v1";
@@ -7300,9 +7416,9 @@
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) syncFromServer(false);
+      if (!document.hidden) { syncFromServer(false); syncLocalDsaLab(false); }
     });
-    window.addEventListener("focus", () => syncFromServer(false));
+    window.addEventListener("focus", () => { syncFromServer(false); syncLocalDsaLab(false); });
     window.addEventListener("online", () => {
       if (gistDirty) pushStateToServer();
       else syncFromServer(true);
@@ -7415,7 +7531,7 @@
         createBtnHtml = act.canCreate
           ? `<button type="button" class="create-test-btn" data-create-test="${t.id}" title="Amazon tarafında ${act.reps}x${act.total} test oluştur">${btnText}</button>`
           : `<button type="button" class="create-test-btn" disabled title="Havuz hazır: ${act.readyCount}/${act.total} soru türü — önce 🤖 AGENT ile havuz üret">Havuz ${act.readyCount}/${act.total}</button>`;
-      } else if (t.tag === "red" && serverOnline && homeData) {
+      } else if (t.tag === "red" && localDsaOnline && homeData) {
         const redSlots = resolveRedListReadySlots();
         const chunks = chunkRedListSlots(redSlots);
         if (!chunks.length) {
@@ -7425,6 +7541,14 @@
         } else {
           const splitTxt = chunks.map(c => c.length).join("+");
           createBtnHtml = `<button type="button" class="create-test-btn" data-create-red="${t.id}" title="Aktif ${redSlots.length} tür → 3 turlu ${chunks.length} test (${splitTxt}) oluştur">⚡ ${chunks.length} Test Kur (${splitTxt} · 3×)</button>`;
+        }
+      } else if (!IS_MOBILE && (t.practiceSpec || t.tag === "red")) {
+        if (localDsaLaunching) {
+          createBtnHtml = `<button type="button" class="create-test-btn is-launch" disabled title="Yerel DSALab başlatılıyor…">⏳ DSALab başlatılıyor…</button>`;
+        } else if (localDsaChecking && !localDsaChecked) {
+          createBtnHtml = `<button type="button" class="create-test-btn" disabled title="Yerel DSALab (127.0.0.1:8790) kontrol ediliyor…">⏳ DSALab…</button>`;
+        } else {
+          createBtnHtml = `<button type="button" class="create-test-btn is-launch" data-launch-dsalab="1" title="Test kurmak için yerel DSALab sunucusu gerekli — tıkla, dsalab://start ile başlatıp bağlan">▶ DSALab'ı Başlat</button>`;
         }
       }
 
@@ -7655,6 +7779,11 @@
         row.querySelectorAll("[data-create-red]").forEach(btn => {
           btn.addEventListener("click", () => {
             createRedListPractices(btn, "Kırmızı Liste");
+          });
+        });
+        row.querySelectorAll("[data-launch-dsalab]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            launchLocalDsaLab();
           });
         });
         row.querySelector(`[data-note="${day.date}"]`).addEventListener("input", e => {
@@ -8114,7 +8243,16 @@
         else syncFromServer(true);
       });
     }
+    const _localBtn = document.getElementById("localDsaBtn");
+    if (_localBtn) {
+      _localBtn.addEventListener("click", () => {
+        if (localDsaOnline && homeData) window.open(APP_URL, "_blank", "noopener");
+        else launchLocalDsaLab();
+      });
+    }
+    updateLocalDsaUi();
     syncFromServer(true);
+    syncLocalDsaLab(true);
   </script>
 </body>
 </html>
