@@ -712,6 +712,38 @@
     }
     .custom-task-act-btn:hover { color: var(--accent); background: rgba(255,255,255,0.06); }
     .custom-task-act-btn.del:hover { color: #f87171; }
+    .task-row { position: relative; }
+    .task-row.dragging { opacity: 0.35; background: rgba(56, 189, 248, 0.1); }
+    .task-row.drop-before::before {
+      content: ""; position: absolute; left: 0; right: 0; top: -3px; height: 3px;
+      background: var(--accent); border-radius: 999px; pointer-events: none; z-index: 5;
+    }
+    .task-row.drop-after::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px;
+      background: var(--accent); border-radius: 999px; pointer-events: none; z-index: 5;
+    }
+    .drag-handle {
+      flex-shrink: 0; width: 20px; height: 24px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--muted); cursor: grab; touch-action: none;
+      user-select: none; -webkit-user-select: none; border-radius: 5px;
+      opacity: 0.5; transition: opacity 0.12s, color 0.12s, background 0.12s;
+    }
+    .task-row:hover .drag-handle, .drag-handle:active { opacity: 1; color: var(--text); }
+    .drag-handle:active { cursor: grabbing; background: var(--surface-2); }
+    .drag-handle svg { width: 14px; height: 14px; display: block; pointer-events: none; }
+    .drag-ghost {
+      position: fixed; left: 16px; right: 16px; max-width: 720px; margin: 0 auto;
+      padding: 9px 14px; border-radius: 10px; background: var(--surface);
+      border: 1.5px solid var(--accent); color: var(--text); font-size: 0.84rem;
+      font-weight: 600; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      pointer-events: none; z-index: 250; white-space: nowrap; overflow: hidden;
+      text-overflow: ellipsis; opacity: 0.96;
+    }
+    @media (max-width: 680px) {
+      .drag-handle { width: 24px; height: 28px; opacity: 0.82; }
+      .drag-handle svg { width: 16px; height: 16px; }
+    }
 
     .day-col-side {
       display: flex;
@@ -3778,7 +3810,7 @@
     const INITIAL_SEED_STATE = defaultState();
 
     function defaultState() {
-      return { checked: {}, notes: {}, openDetails: {}, ideas: [], customTasks: {}, activeWeek: null, theme: "dark", updatedAt: null };
+      return { checked: {}, notes: {}, openDetails: {}, ideas: [], customTasks: {}, taskOrder: {}, activeWeek: null, theme: "dark", updatedAt: null };
     }
     function normalizeCustomTask(raw) {
       if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
@@ -3796,6 +3828,17 @@
         detail,
         createdAt: typeof raw.createdAt === "string" && raw.createdAt.trim() ? raw.createdAt.trim() : new Date().toISOString()
       };
+    }
+
+    function normalizeTaskOrderMap(raw) {
+      const out = {};
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+      for (const [date, arr] of Object.entries(raw)) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Array.isArray(arr)) continue;
+        const clean = [...new Set(arr.filter(x => typeof x === "string" && x.trim()).map(x => x.trim()))];
+        if (clean.length) out[date] = clean;
+      }
+      return out;
     }
 
     function normalizeCustomTasksMap(raw) {
@@ -3829,6 +3872,7 @@
         openDetails: raw.openDetails && typeof raw.openDetails === "object" && !Array.isArray(raw.openDetails) ? raw.openDetails : {},
         ideas: Array.isArray(raw.ideas) ? raw.ideas.map(normalizeIdea).filter(Boolean) : [],
         customTasks: normalizeCustomTasksMap(raw.customTasks),
+        taskOrder: normalizeTaskOrderMap(raw.taskOrder),
         activeWeek: typeof raw.activeWeek === "string" && WEEKS.some(w => w.id === raw.activeWeek) ? raw.activeWeek : null,
         theme: raw.theme === "light" ? "light" : "dark",
         updatedAt: typeof raw.updatedAt === "string" ? raw.updatedAt : null
@@ -3862,7 +3906,7 @@
     }
 
     function hasLocalProgress(s) {
-      return Object.keys(s.checked || {}).length > 0 || Object.keys(s.notes || {}).length > 0 || (Array.isArray(s.ideas) && s.ideas.length > 0) || Object.keys(s.customTasks || {}).length > 0;
+      return Object.keys(s.checked || {}).length > 0 || Object.keys(s.notes || {}).length > 0 || (Array.isArray(s.ideas) && s.ideas.length > 0) || Object.keys(s.customTasks || {}).length > 0 || Object.keys(s.taskOrder || {}).length > 0;
     }
     function parseTs(ts) {
       const v = ts ? Date.parse(ts) : 0;
@@ -4186,7 +4230,16 @@
       const list = (state.customTasks && Array.isArray(state.customTasks[date])) ? state.customTasks[date] : [];
       return list.map(ct => ({ ...ct, tag: "custom", isCustom: true, customDate: date }));
     }
-    function getDayTasks(day) { return [...day.tasks, ...getCustomTasksForDate(day.date)]; }
+    function getDayTasks(d) {
+      const base = [...d.tasks, ...getCustomTasksForDate(d.date)];
+      const order = state.taskOrder && Array.isArray(state.taskOrder[d.date]) ? state.taskOrder[d.date] : null;
+      if (!order || !order.length) return base;
+      const rank = new Map(order.map((id, idx) => [id, idx]));
+      return base
+        .map((t, origIdx) => ({ t, r: rank.has(t.id) ? rank.get(t.id) : (order.length + origIdx) }))
+        .sort((a, b) => a.r - b.r)
+        .map(x => x.t);
+    }
     function requiredTasks(day) { return getDayTasks(day).filter(t => !t.optional); }
     function isDayComplete(day) {
       const req = requiredTasks(day);
@@ -5384,7 +5437,7 @@
       return null;
     }
 
-    function renderTaskRowHtml(t) {
+    function renderTaskRowHtml(t, dayDate = "") {
       const isChecked = !!state.checked[t.id];
       const hasItems = Array.isArray(t.items) && t.items.length > 0;
       const sections = getTaskDetails(t);
@@ -5446,6 +5499,7 @@
       return `
         <div class="task-row tag-${t.tag} ${t.optional ? "is-optional" : ""} ${isChecked ? "done" : ""} ${isTextExp ? "text-expanded" : ""}" data-task-id="${t.id}">
           <div class="task-line">
+            <span class="drag-handle" data-drag-handle="${dayDate}" data-id="${t.id}" title="Tutup sürükleyerek sırayı değiştir" aria-label="Sürükleyerek taşı"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="3.5" r="1.35"/><circle cx="10.5" cy="3.5" r="1.35"/><circle cx="5.5" cy="8" r="1.35"/><circle cx="10.5" cy="8" r="1.35"/><circle cx="5.5" cy="12.5" r="1.35"/><circle cx="10.5" cy="12.5" r="1.35"/></svg></span>
             <input type="checkbox" id="cb-${t.id}" data-task="${t.id}" ${isChecked ? "checked" : ""} />
             <span class="t-pill ${tm.cls}">${tm.label}</span>
             <label class="task-label" for="cb-${t.id}">${escapeHtml(t.text)}</label>
@@ -5857,6 +5911,160 @@
       return `<div class="day-footer-row">${durHtml}${addBtnHtml}</div>${formHtml}`;
     }
 
+    /* ── Pointer Drag & Drop (Mouse + iPhone Touch) ── */
+    function moveTaskToPosition(dateKey, draggedId, targetId, position) {
+      if (!dateKey || !draggedId || !targetId || draggedId === targetId) return false;
+      const day = allDays().find(d => d.date === dateKey);
+      if (!day) return false;
+      const ids = getDayTasks(day).map(t => t.id);
+      if (ids.length < 2) return false;
+      const fromIdx = ids.indexOf(draggedId);
+      if (fromIdx === -1) return false;
+      const [moved] = ids.splice(fromIdx, 1);
+      const targetIdx = ids.indexOf(targetId);
+      if (targetIdx === -1) return false;
+      const insertAt = position === "after" ? targetIdx + 1 : targetIdx;
+      ids.splice(insertAt, 0, moved);
+      if (!state.taskOrder || typeof state.taskOrder !== "object") state.taskOrder = {};
+      state.taskOrder[dateKey] = ids;
+      saveState(true);
+      renderActiveWeek();
+      return true;
+    }
+
+    let activeDrag = null;
+
+    function clearDragIndicators() {
+      if (!activeDrag) return;
+      for (const row of activeDrag.rows) {
+        row.classList.remove("drop-before", "drop-after");
+      }
+    }
+
+    function stopActiveDrag(commit = false) {
+      if (!activeDrag) return;
+      const d = activeDrag;
+      activeDrag = null;
+      if (d.scrollTimer) clearInterval(d.scrollTimer);
+      for (const row of d.rows) {
+        row.classList.remove("dragging", "drop-before", "drop-after");
+      }
+      if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+      try { d.handle.releasePointerCapture(d.pointerId); } catch {}
+      if (commit && d.targetId && d.targetId !== d.draggedId && d.position) {
+        moveTaskToPosition(d.dateKey, d.draggedId, d.targetId, d.position);
+      }
+    }
+
+    function updateDragTarget(clientY) {
+      if (!activeDrag) return;
+      if (activeDrag.ghost) {
+        activeDrag.ghost.style.top = `${Math.max(8, Math.min(window.innerHeight - 54, clientY - 22))}px`;
+      }
+      clearDragIndicators();
+      const siblings = activeDrag.rows.filter(r => r.getAttribute("data-task-id") !== activeDrag.draggedId);
+      if (!siblings.length) {
+        activeDrag.targetId = null;
+        activeDrag.position = null;
+        return;
+      }
+      let chosenRow = null;
+      let chosenPos = "before";
+      for (const row of siblings) {
+        const rect = row.getBoundingClientRect();
+        const mid = rect.top + rect.height / 2;
+        if (clientY < mid) {
+          chosenRow = row;
+          chosenPos = "before";
+          break;
+        }
+      }
+      if (!chosenRow) {
+        chosenRow = siblings[siblings.length - 1];
+        chosenPos = "after";
+      }
+      chosenRow.classList.add(chosenPos === "before" ? "drop-before" : "drop-after");
+      activeDrag.targetId = chosenRow.getAttribute("data-task-id");
+      activeDrag.position = chosenPos;
+    }
+
+    document.addEventListener("pointerdown", (e) => {
+      const handle = e.target.closest && e.target.closest("[data-drag-handle]");
+      if (!handle) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+
+      const row = handle.closest(".task-row");
+      const listEl = row && row.closest(".day-col-tasks");
+      if (!row || !listEl) return;
+
+      const rows = Array.from(listEl.children).filter(el => el.classList && el.classList.contains("task-row"));
+      if (rows.length < 2) return;
+
+      e.preventDefault();
+      try { handle.setPointerCapture(e.pointerId); } catch {}
+
+      const dateKey = handle.getAttribute("data-drag-handle");
+      const draggedId = handle.getAttribute("data-id");
+      const textEl = row.querySelector(".task-label");
+      const labelText = textEl ? textEl.textContent.trim() : "Görev";
+
+      row.classList.add("dragging");
+      const ghost = document.createElement("div");
+      ghost.className = "drag-ghost";
+      ghost.textContent = labelText;
+      document.body.appendChild(ghost);
+
+      activeDrag = {
+        pointerId: e.pointerId,
+        handle,
+        dateKey,
+        draggedId,
+        rows,
+        ghost,
+        targetId: null,
+        position: null,
+        lastClientY: e.clientY,
+        scrollTimer: setInterval(() => {
+          if (!activeDrag) return;
+          const y = activeDrag.lastClientY;
+          if (y < 70) {
+            window.scrollBy(0, -10);
+            updateDragTarget(y);
+          } else if (y > window.innerHeight - 70) {
+            window.scrollBy(0, 10);
+            updateDragTarget(y);
+          }
+        }, 24)
+      };
+
+      updateDragTarget(e.clientY);
+    });
+
+    document.addEventListener("pointermove", (e) => {
+      if (!activeDrag || e.pointerId !== activeDrag.pointerId) return;
+      e.preventDefault();
+      activeDrag.lastClientY = e.clientY;
+      updateDragTarget(e.clientY);
+    });
+
+    document.addEventListener("touchmove", (e) => {
+      if (activeDrag) e.preventDefault();
+    }, { passive: false });
+
+    document.addEventListener("pointerup", (e) => {
+      if (!activeDrag || e.pointerId !== activeDrag.pointerId) return;
+      stopActiveDrag(true);
+    });
+
+    document.addEventListener("pointercancel", (e) => {
+      if (!activeDrag || e.pointerId !== activeDrag.pointerId) return;
+      stopActiveDrag(false);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && activeDrag) stopActiveDrag(false);
+    });
+
     function renderActiveWeek() {
       const wIdx = WEEKS.findIndex(w => w.id === activeWeekId);
       const week = WEEKS[wIdx >= 0 ? wIdx : 0];
@@ -5892,7 +6100,7 @@
         row.className = `day-row ${kindRowCls} ${done ? "all-done" : ""} ${isToday ? "today" : ""}`;
         row.id = `day-${day.date}`;
 
-        const tasksHtml = visibleTasks.map(renderTaskRowHtml).join("");
+        const tasksHtml = visibleTasks.map(t => renderTaskRowHtml(t, day.date)).join("");
         const taskLookup = new Map(allDayTasks.map(t => [t.id, t]));
 
         row.innerHTML = `
@@ -6014,6 +6222,10 @@
             if (!state.customTasks || !Array.isArray(state.customTasks[dt])) return;
             state.customTasks[dt] = state.customTasks[dt].filter(x => x.id !== id);
             if (!state.customTasks[dt].length) delete state.customTasks[dt];
+            if (state.taskOrder && Array.isArray(state.taskOrder[dt])) {
+              state.taskOrder[dt] = state.taskOrder[dt].filter(x => x !== id);
+              if (!state.taskOrder[dt].length) delete state.taskOrder[dt];
+            }
             delete state.checked[id];
             delete state.openDetails[id];
             deletedCustomTaskIds.add(id);
