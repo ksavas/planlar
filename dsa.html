@@ -728,7 +728,7 @@
     "id": "w1",
     "shortName": "Hafta 1",
     "dates": "27 Ara – 3 Oca",
-    "title": "Hafta 1 (27 Aralık – 3 Ocak · 7 Paket)",
+    "title": "Hafta 1 (27 Aralık – 3 Ocak · 5 Paket)",
     "sub": "27–29 Ara Tamamlandı · 30–31 Ara Mola · 1 Oca Yeniden Başlangıç · Binary Search (16/16) · LLD #1 · 📊 Pazar Değerlendirme #1",
     "days": [
       {
@@ -968,9 +968,25 @@
         "dayNum": 6,
         "date": "2027-01-01",
         "dow": "Cum",
+        "kind": "rest",
+        "label": "⏸️ Ara Günü (3/3)",
+        "title": "Fiili Ara Günü (3/3) — Görevler 2 Oca Cmt'ye Taşındı (5 Oca Light Tamponla Dengelendi)",
+        "tasks": [
+          {
+            "id": "d06-break",
+            "tag": "rest",
+            "text": "1 Ocak Cuma çalışılamadı — görevler 2 Ocak Cumartesi'ye taşındı ve 5 Ocak Salı light tampon günüyle sıfır görev silinerek dengelendi",
+            "meta": "Ara"
+          }
+        ]
+      },
+      {
+        "dayNum": 7,
+        "date": "2027-01-02",
+        "dow": "Cmt",
         "kind": "dsa",
-        "label": "🚀 Yeniden Başlangıç · BS #1",
-        "title": "Yeniden Başlangıç: Binary Search Intro 1 & Paket #1 + LLD #1 (Parking Lot) Ön Okuma",
+        "label": "🚀 Yeniden Başlangıç · BS #1 (1/2)",
+        "title": "Yeniden Başlangıç: Binary Search Intro 1 & Paket #1 (Bölüm 1/2 — Soğuk Tur Yarın Sabah)",
         "tasks": [
           {
             "id": "d03-in-bs1",
@@ -1002,11 +1018,21 @@
               "reps": 5
             },
             "splitPart": 1
-          },
+          }
+        ]
+      },
+      {
+        "dayNum": 8,
+        "date": "2027-01-03",
+        "dow": "Paz",
+        "kind": "dsa",
+        "label": "🧭 BS #1 (2/2) + BS #2 + Tekrarlar",
+        "title": "BS #1 Soğuk Tur + Binary Search Patterns Intro & BS #2 + 2'şerli Tekrarlar + LLD #1 Ön Okuma",
+        "tasks": [
           {
             "id": "d03-bs1-p2",
             "tag": "dsa",
-            "text": "Birkaç saat sonra · Binary Search Paket #1 — Bölüm 2/2 (5×2 = 10 soru · Tur 4–5): Duraklattığın 5'li teste dönüp kalan 2 soğuk turu bitir",
+            "text": "Sabah soğuk tur · Binary Search Paket #1 — Bölüm 2/2 (5×2 = 10 soru · Tur 4–5): Dün (2 Oca) duraklattığın 5'li teste dönüp kalan 2 soğuk turu bitir",
             "meta": "~35 dk",
             "items": [
               "Random Pick with Weight",
@@ -1021,22 +1047,6 @@
               "count": 5
             }
           },
-          {
-            "id": "d02-lld1r",
-            "tag": "lld-read",
-            "text": "Yarınki (2 Oca Cmt) LLD #1 (Parking Lot) ön okuma: SOLID prensipleri, Factory Pattern, Strategy Pattern ve Singleton başlıklarını oku",
-            "meta": "Ön okuma"
-          }
-        ]
-      },
-      {
-        "dayNum": 7,
-        "date": "2027-01-02",
-        "dow": "Cmt",
-        "kind": "dsa",
-        "label": "Binary Search #2 + Intro 2 (SD #1)",
-        "title": "Binary Search Patterns Intro + BS #2 + Canlı LLD Mock #1 (Parking Lot) + 2'şerli Tekrarlar",
-        "tasks": [
           {
             "id": "d04-in-bs2",
             "tag": "intro",
@@ -1068,19 +1078,9 @@
             "splitPart": 1
           },
           {
-            "id": "d03-lld1",
-            "tag": "lld",
-            "text": "Canlı LLD Mock #1: Design a Parking Lot (45–50 dk · IntelliJ canlı kodlama)",
-            "meta": "50 dk LLD",
-            "mockType": "lld",
-            "mockMode": "lld_l5",
-            "mockScenario": "Design a Parking Lot (Multi-Level, Dynamic Pricing & Concurrent Gates)",
-            "mockFocus": "ParkingLot/Level/ParkingSpot/Vehicle/Ticket/Payment, Strategy (SpotAllocation + Pricing), Factory, thread-safe spot allocation (ReentrantLock/ConcurrentHashMap), curveball (EV charging / VIP reservation)"
-          },
-          {
             "id": "d01-ps1-r1",
             "tag": "review",
-            "text": "2'şerli Tekrar #1 (+3 gün): Prefix Sum Paket #1 (3×2 = 6 soru)",
+            "text": "2'şerli Tekrar #1 (+7 gün): Prefix Sum Paket #1 (3×2 = 6 soru)",
             "meta": "~19 dk",
             "items": [
               "Running Sum of 1d Array",
@@ -1095,14 +1095,14 @@
             "repeatOf": {
               "initId": "d01-ps1",
               "round": 1,
-              "deltaDays": 3,
+              "deltaDays": 7,
               "packLabel": "Prefix Sum Paket #1"
             }
           },
           {
             "id": "d02-ps2-r1",
             "tag": "review",
-            "text": "2'şerli Tekrar #1 (+2 gün): Prefix Sum Paket #2 (3×2 = 6 soru)",
+            "text": "2'şerli Tekrar #1 (+6 gün): Prefix Sum Paket #2 (3×2 = 6 soru)",
             "meta": "~19 dk",
             "items": [
               "Subarray Sums Divisible by K",
@@ -1117,14 +1117,14 @@
             "repeatOf": {
               "initId": "d02-ps2",
               "round": 1,
-              "deltaDays": 2,
+              "deltaDays": 6,
               "packLabel": "Prefix Sum Paket #2"
             }
           },
           {
             "id": "d02-kad-r1",
             "tag": "review",
-            "text": "2'şerli Tekrar #1 (+2 gün): Kadane Tam Paket (3×2 = 6 soru)",
+            "text": "2'şerli Tekrar #1 (+6 gün): Kadane Tam Paket (3×2 = 6 soru)",
             "meta": "~19 dk",
             "items": [
               "Maximum Subarray",
@@ -1139,7 +1139,7 @@
             "repeatOf": {
               "initId": "d02-kad",
               "round": 1,
-              "deltaDays": 2,
+              "deltaDays": 6,
               "packLabel": "Kadane Tam Paket"
             }
           },
@@ -1159,35 +1159,39 @@
               "packLabel": "Binary Search Paket #2",
               "count": 4
             }
+          },
+          {
+            "id": "d02-lld1r",
+            "tag": "lld-read",
+            "text": "Yarınki (4 Oca Pzt) LLD #1 (Parking Lot) ön okuma: SOLID prensipleri, Factory Pattern, Strategy Pattern ve Singleton başlıklarını oku",
+            "meta": "Ön okuma"
+          },
+          {
+            "id": "d05-prep-ig",
+            "tag": "prep",
+            "text": "Agent'a tetikle: Amazon 'Intervals & Greedy' (14 F5+F4+Klasik tür) için rehber + DSALab soru havuzu üret",
+            "meta": "Agent",
+            "agentPrompt": "DSALab Amazon kataloğundaki 'Intervals & Greedy' (Data/topics/amazon/intervals-and-greedy.json) konusu için:\n1) Önce specs/guide-standards.md kurallarına birebir uyarak canlı AlgoMaster'dan (chrome-devtools MCP) Data/topics/intervals-and-greedy-rehber.md çalışma rehberini oluştur ve Data/topics/amazon/index.json içine guidePath olarak bağla.\n2) Ardından skills/dsa-generate-questions/SKILL.md ve specs/question-standards.md §3 kurallarına (jargonsuz 2 paragraf metin, 3 akıllı somut örnek, çıktı basitleştirme yasağı, 4 boşluklu çok satırlı temiz Reference.java) birebir uyarak şu F5+F4+Klasik soru türleri için easy sorular üretip 'dsa.cmd pool-build' ile Data/pool/ havuzuna ekle: Merge Intervals, Meeting Rooms II, Non-overlapping Intervals, Meeting Scheduler, Insert Interval, Jump Game, Best Time to Buy and Sell Stock II, Jump Game II, Candy, Partition Labels, Gas Station, Valid Parenthesis String, Minimum Cost to Make All Array Elements Equal, Minimum Operations to Make Array Non Decreasing."
           }
         ]
-      },
+      }
+    ]
+  },
+  {
+    "id": "w2",
+    "shortName": "Hafta 2",
+    "dates": "4 Oca – 10 Oca",
+    "title": "Hafta 2 (4 – 10 Ocak · 10 Paket)",
+    "sub": "Intervals & Greedy (14/14) · Binary Trees (20/20 · +LC 314!) · Graphs #1 · LLD #2–#3 · 📊 Pazar Değerlendirme #2",
+    "days": [
       {
-        "dayNum": 8,
-        "date": "2027-01-03",
-        "dow": "Paz",
-        "kind": "dsa",
-        "label": "Binary Search #3 & #4 (Tam!)",
-        "title": "Sabah Sliding Window #1 (2×) + Binary Search #3 & #4 (16/16 Tam!) + Haftalık Değerlendirme #1",
+        "dayNum": 9,
+        "date": "2027-01-04",
+        "dow": "Pzt",
+        "kind": "lld",
+        "label": "🏛️ BS #3–#4 (16/16) + LLD Mock #1",
+        "title": "Binary Search #3 & #4 (16/16 Tam!) + Canlı LLD Mock #1 (Parking Lot)",
         "tasks": [
-          {
-            "id": "d05-morn",
-            "tag": "review",
-            "text": "Sabah (DSA): Sliding Window Sıcak Tutma #1 (5×2 = 10 soru — sıcak tutma tekrarı)",
-            "meta": "~32 dk",
-            "items": [
-              "Maximum Coins From K Consecutive Bags",
-              "Longest Substring Without Repeating Characters",
-              "Max Consecutive Ones III",
-              "Fruit Into Baskets",
-              "Minimum Window Substring"
-            ],
-            "practiceSpec": {
-              "name": "Sliding Window Sıcak Tutma #1",
-              "level": "easy",
-              "reps": 2
-            }
-          },
           {
             "id": "d05-bs3",
             "tag": "dsa",
@@ -1224,28 +1228,14 @@
             "splitPart": 1
           },
           {
-            "id": "d03-bs1-r1",
-            "tag": "review",
-            "text": "2'şerli Tekrar #1 (+2 gün): Binary Search Paket #1 (5×2 = 10 soru)",
-            "meta": "~32 dk",
-            "items": [
-              "Random Pick with Weight",
-              "Find First and Last Position of Element in Sorted Array",
-              "Search Insert Position",
-              "Find K Closest Elements",
-              "Binary Search"
-            ],
-            "practiceSpec": {
-              "name": "Binary Search Paket #1 Tekrar 1 (2x)",
-              "level": "easy",
-              "reps": 2
-            },
-            "repeatOf": {
-              "initId": "d03-bs1",
-              "round": 1,
-              "deltaDays": 2,
-              "packLabel": "Binary Search Paket #1"
-            }
+            "id": "d03-lld1",
+            "tag": "lld",
+            "text": "Canlı LLD Mock #1: Design a Parking Lot (45–50 dk · IntelliJ canlı kodlama)",
+            "meta": "50 dk LLD",
+            "mockType": "lld",
+            "mockMode": "lld_l5",
+            "mockScenario": "Design a Parking Lot (Multi-Level, Dynamic Pricing & Concurrent Gates)",
+            "mockFocus": "ParkingLot/Level/ParkingSpot/Vehicle/Ticket/Payment, Strategy (SpotAllocation + Pricing), Factory, thread-safe spot allocation (ReentrantLock/ConcurrentHashMap), curveball (EV charging / VIP reservation)"
           },
           {
             "id": "d05-bs3-p2",
@@ -1279,60 +1269,16 @@
               "packLabel": "Binary Search Paket #4",
               "count": 3
             }
-          },
-          {
-            "id": "d05-prep-ig",
-            "tag": "prep",
-            "text": "Agent'a tetikle: Amazon 'Intervals & Greedy' (14 F5+F4+Klasik tür) için rehber + DSALab soru havuzu üret",
-            "meta": "Agent",
-            "agentPrompt": "DSALab Amazon kataloğundaki 'Intervals & Greedy' (Data/topics/amazon/intervals-and-greedy.json) konusu için:\n1) Önce specs/guide-standards.md kurallarına birebir uyarak canlı AlgoMaster'dan (chrome-devtools MCP) Data/topics/intervals-and-greedy-rehber.md çalışma rehberini oluştur ve Data/topics/amazon/index.json içine guidePath olarak bağla.\n2) Ardından skills/dsa-generate-questions/SKILL.md ve specs/question-standards.md §3 kurallarına (jargonsuz 2 paragraf metin, 3 akıllı somut örnek, çıktı basitleştirme yasağı, 4 boşluklu çok satırlı temiz Reference.java) birebir uyarak şu F5+F4+Klasik soru türleri için easy sorular üretip 'dsa.cmd pool-build' ile Data/pool/ havuzuna ekle: Merge Intervals, Meeting Rooms II, Non-overlapping Intervals, Meeting Scheduler, Insert Interval, Jump Game, Best Time to Buy and Sell Stock II, Jump Game II, Candy, Partition Labels, Gas Station, Valid Parenthesis String, Minimum Cost to Make All Array Elements Equal, Minimum Operations to Make Array Non Decreasing."
-          },
-          {
-            "id": "d-eval-w1",
-            "tag": "decision",
-            "text": "Haftalık DSA + LLD Değerlendirmesi #1 (3 Oca Pazar): Gerçek süreler, Kırmızı Liste, 2-paketli ağır günler ve Duplicate DSA konularına karar verilecek (Ref: 30 Ara 2026 Plan Revizyon & Duplicate Audit oturumu · 3c2efdff-eabb-40a8-8c21-470d85f43d06)",
-            "meta": "20 dk",
-            "agentPrompt": "Haftalık DSA + LLD Değerlendirmesi #1 (3 Ocak Pazar) yapalım: C:\\Users\\ksvs\\Desktop\\Interview Labs\\DSALab\\Personal\\plan-progress.json (checked + ideas), Data\\progress.jsonl, Data\\completions.jsonl ve önceki plan revizyon / duplicate audit oturumunu (conversation://3c2efdff-eabb-40a8-8c21-470d85f43d06 · transcript: C:\\Users\\ksvs\\.gemini\\antigravity\\brain\\3c2efdff-eabb-40a8-8c21-470d85f43d06\\.system_generated\\logs\\transcript.jsonl) oku. 1) 1–3 Ocak gerçek soru başı sürelerini, rehber/referans açma oranlarını ve Kırmızı Liste durumunu özetle; 2-paketli ağır günleri bölüp bölmeyeceğimize karar verelim. 2) Duplicate DSA konularına karar verilecek: 3 Oca'daki Capacity To Ship Packages vs Split Array Largest Sum deneyimini değerlendir ve 30 Ara oturumunda çıkarılan algoritmik kopya çiftlerini (Sum of Subarray Minimums/Ranges, Implement Trie/Add & Search Words, Hit Counter/Recent Calls, LL Cycle II/Find Duplicate, Diameter/Max Path Sum, Same/Symmetric Tree, Rotting Oranges/Walls & Gates, Level Order/Zigzag, Course Schedule I/II, House Robber I/II, Next Greater I/II, Top K Elements/Words, Contains Duplicate I/II, Valid/Group Anagrams) + eksik Top-150 F4'leri (LC 378, 778, 2034, 1472) gözden geçirip hangilerinin temizlenip/değiştirileceğine karar verelim. 3) Plan'daki '💡 Sorun / Fikir' bölümündeki açık maddeleri değerlendir.",
-            "details": [
-              {
-                "head": "📌 Her Değerlendirmede Kesin Bakılacaklar",
-                "bullets": [
-                  "Gerçek süre raporu: '⏱️ Süre & Rehber' sekmesi + progress.jsonl / completions.jsonl üzerinden soru başı ortalama süre ve toplam efor",
-                  "Rehber / Referans açma oranları ve aktif Kırmızı Liste temizlik durumu",
-                  "Plan'daki '💡 Sorun / Fikir' sekmesindeki tüm açık maddeler",
-                  "Bir sonraki haftanın paket yükü, 2-paketli günler ve LLD / Coding Mock dengesi"
-                ]
-              },
-              {
-                "head": "🎯 Bu Hafta Özel Konuşulacaklar",
-                "bullets": [
-                  "1–3 Ocak Binary Search temposu: 2-paketli ağır günleri (IG #1+#2, Trees #2+#3, BT/Trie #1+#2, Heap #1+#2 vb.) bölüp planı uzatalım mı?",
-                  "Konu bloğu & tekrar zamanlaması: Aralıklı 2× tekrarlar konu içine mi dağılsın, yoksa her konu saf blokta bitip genel toparlama hafta sonuna/sona mı toplansın?",
-                  "Duplicate DSA konularına karar verilecek: 3 Oca'daki Capacity To Ship Packages vs Split Array Largest Sum deneyimi + 30 Ara oturumunda (3c2efdff-eabb-40a8-8c21-470d85f43d06) tespit edilen 16 algoritmik kopya çifti",
-                  "Amazon F5 (kalan 10) & eksik Top-150 F4 (LC 378, 778, 2034, 1472) ve 'en zordan kolaya' soru seçimi kararı",
-                  "DSALab soru üretim mekanizması kontrolü: Earliest Peak Segment Start örneği üzerinden easy havuzu zorluk kalibrasyonu (dsa-generate-questions & question-standards.md)"
-                ]
-              }
-            ]
           }
         ]
-      }
-    ]
-  },
-  {
-    "id": "w2",
-    "shortName": "Hafta 2",
-    "dates": "4 Oca – 10 Oca",
-    "title": "Hafta 2 (4 – 10 Ocak · 8 Paket)",
-    "sub": "Intervals & Greedy (14/14) · Binary Trees (20/20 · +LC 314!) · Graphs #1 · LLD #2–#3 · 📊 Pazar Değerlendirme #2",
-    "days": [
+      },
       {
-        "dayNum": 9,
-        "date": "2027-01-04",
-        "dow": "Pzt",
+        "dayNum": 10,
+        "date": "2027-01-05",
+        "dow": "Sal",
         "kind": "dsa",
-        "label": "Intervals #1 & #2 + Intro'lar",
-        "title": "Intervals & Greedy Intro'ları + Intervals #1 & #2 (Haftasonu Bloğu)",
+        "label": "⚡ Light Tampon · Intervals #1 & #2 + Eval #1",
+        "title": "Intervals & Greedy Intro'ları + Intervals #1 & #2 + LLD #2 Ön Okuma + Haftalık Değerlendirme #1",
         "tasks": [
           {
             "id": "d07-in-ig1",
@@ -1431,119 +1377,40 @@
               "packLabel": "Intervals & Greedy Paket #2",
               "count": 5
             }
-          }
-        ]
-      },
-      {
-        "dayNum": 10,
-        "date": "2027-01-05",
-        "dow": "Sal",
-        "kind": "light",
-        "label": "📊 Hafta 1 Değ. + Haftalık Tekrar",
-        "title": "Hafta 1 Karışık Tekrar + LLD #2 Okuma",
-        "tasks": [
-          {
-            "id": "d08-in-int",
-            "tag": "intro",
-            "text": "AlgoMaster Coding Mock Hazırlık — İletişim, Zaman & Kenar Durumları (3 yazı) (22 dk — hızlı kavramsal okuma)",
-            "meta": "22 dk",
-            "introLinks": [
-              {
-                "label": "How to Communicate During Interviews (8 dk)",
-                "url": "https://algomaster.io/learn/dsa/how-to-communicate-during-interviews"
-              },
-              {
-                "label": "Time Management in Coding Interviews (6 dk)",
-                "url": "https://algomaster.io/learn/dsa/time-management-in-coding-interviews"
-              },
-              {
-                "label": "Edge Case Checklist (8 dk)",
-                "url": "https://algomaster.io/learn/dsa/edge-case-checklist"
-              }
-            ]
-          },
-          {
-            "id": "d08-wk1",
-            "tag": "review",
-            "text": "Hafta 1 Karışık Tekrar Testi (20–25 soru): Prefix Sum, Kadane, Binary Search ve Intervals'tan haftalık tarama",
-            "meta": "45 dk"
-          },
-          {
-            "id": "d02-ps2-r2",
-            "tag": "review",
-            "text": "2'şerli Tekrar #2 (+6 gün): Prefix Sum Paket #2 (3×2 = 6 soru)",
-            "meta": "~19 dk",
-            "items": [
-              "Subarray Sums Divisible by K",
-              "Contiguous Array",
-              "Car Pooling"
-            ],
-            "practiceSpec": {
-              "name": "Prefix Sum Paket #2 Tekrar 2 (2x)",
-              "level": "easy",
-              "reps": 2
-            },
-            "repeatOf": {
-              "initId": "d02-ps2",
-              "r1Id": "d02-ps2-r1",
-              "round": 2,
-              "deltaDays": 6,
-              "packLabel": "Prefix Sum Paket #2"
-            }
-          },
-          {
-            "id": "d03-bs1-r2",
-            "tag": "review",
-            "text": "2'şerli Tekrar #2 (+5 gün): Binary Search Paket #1 (5×2 = 10 soru)",
-            "meta": "~32 dk",
-            "items": [
-              "Random Pick with Weight",
-              "Find First and Last Position of Element in Sorted Array",
-              "Search Insert Position",
-              "Find K Closest Elements",
-              "Binary Search"
-            ],
-            "practiceSpec": {
-              "name": "Binary Search Paket #1 Tekrar 2 (2x)",
-              "level": "easy",
-              "reps": 2
-            },
-            "repeatOf": {
-              "initId": "d03-bs1",
-              "r1Id": "d03-bs1-r1",
-              "round": 2,
-              "deltaDays": 5,
-              "packLabel": "Binary Search Paket #1"
-            }
-          },
-          {
-            "id": "d04-bs2-r1",
-            "tag": "review",
-            "text": "2'şerli Tekrar #1 (+4 gün): Binary Search Paket #2 (4×2 = 8 soru)",
-            "meta": "~26 dk",
-            "items": [
-              "Find Peak Element",
-              "Search in Rotated Sorted Array",
-              "Find Minimum in Rotated Sorted Array",
-              "Single Element in a Sorted Array"
-            ],
-            "practiceSpec": {
-              "name": "Binary Search Paket #2 Tekrar 1 (2x)",
-              "level": "easy",
-              "reps": 2
-            },
-            "repeatOf": {
-              "initId": "d04-bs2",
-              "round": 1,
-              "deltaDays": 4,
-              "packLabel": "Binary Search Paket #2"
-            }
           },
           {
             "id": "d08-lld2r",
             "tag": "lld-read",
             "text": "Yarınki LLD #2 (Amazon Locker) ön okuma: State Pattern, Strategy Pattern (boyut eşleştirme), TTL/Expiration ve temel HLD ölçekleme başlıklarını oku",
             "meta": "Ön okuma"
+          },
+          {
+            "id": "d-eval-w1",
+            "tag": "decision",
+            "text": "Haftalık DSA + LLD Değerlendirmesi #1 (5 Oca Salı): Gerçek süreler, Kırmızı Liste, 2-paketli ağır günler ve Duplicate DSA konularına karar verilecek (Ref: 30 Ara 2026 Plan Revizyon & Duplicate Audit oturumu · 3c2efdff-eabb-40a8-8c21-470d85f43d06)",
+            "meta": "20 dk",
+            "agentPrompt": "Haftalık DSA + LLD Değerlendirmesi #1 (3 Ocak Pazar) yapalım: C:\\Users\\ksvs\\Desktop\\Interview Labs\\DSALab\\Personal\\plan-progress.json (checked + ideas), Data\\progress.jsonl, Data\\completions.jsonl ve önceki plan revizyon / duplicate audit oturumunu (conversation://3c2efdff-eabb-40a8-8c21-470d85f43d06 · transcript: C:\\Users\\ksvs\\.gemini\\antigravity\\brain\\3c2efdff-eabb-40a8-8c21-470d85f43d06\\.system_generated\\logs\\transcript.jsonl) oku. 1) 1–3 Ocak gerçek soru başı sürelerini, rehber/referans açma oranlarını ve Kırmızı Liste durumunu özetle; 2-paketli ağır günleri bölüp bölmeyeceğimize karar verelim. 2) Duplicate DSA konularına karar verilecek: 3 Oca'daki Capacity To Ship Packages vs Split Array Largest Sum deneyimini değerlendir ve 30 Ara oturumunda çıkarılan algoritmik kopya çiftlerini (Sum of Subarray Minimums/Ranges, Implement Trie/Add & Search Words, Hit Counter/Recent Calls, LL Cycle II/Find Duplicate, Diameter/Max Path Sum, Same/Symmetric Tree, Rotting Oranges/Walls & Gates, Level Order/Zigzag, Course Schedule I/II, House Robber I/II, Next Greater I/II, Top K Elements/Words, Contains Duplicate I/II, Valid/Group Anagrams) + eksik Top-150 F4'leri (LC 378, 778, 2034, 1472) gözden geçirip hangilerinin temizlenip/değiştirileceğine karar verelim. 3) Plan'daki '💡 Sorun / Fikir' bölümündeki açık maddeleri değerlendir.",
+            "details": [
+              {
+                "head": "📌 Her Değerlendirmede Kesin Bakılacaklar",
+                "bullets": [
+                  "Gerçek süre raporu: '⏱️ Süre & Rehber' sekmesi + progress.jsonl / completions.jsonl üzerinden soru başı ortalama süre ve toplam efor",
+                  "Rehber / Referans açma oranları ve aktif Kırmızı Liste temizlik durumu",
+                  "Plan'daki '💡 Sorun / Fikir' sekmesindeki tüm açık maddeler",
+                  "Bir sonraki haftanın paket yükü, 2-paketli günler ve LLD / Coding Mock dengesi"
+                ]
+              },
+              {
+                "head": "🎯 Bu Hafta Özel Konuşulacaklar",
+                "bullets": [
+                  "1–3 Ocak Binary Search temposu: 2-paketli ağır günleri (IG #1+#2, Trees #2+#3, BT/Trie #1+#2, Heap #1+#2 vb.) bölüp planı uzatalım mı?",
+                  "Konu bloğu & tekrar zamanlaması: Aralıklı 2× tekrarlar konu içine mi dağılsın, yoksa her konu saf blokta bitip genel toparlama hafta sonuna/sona mı toplansın?",
+                  "Duplicate DSA konularına karar verilecek: 3 Oca'daki Capacity To Ship Packages vs Split Array Largest Sum deneyimi + 30 Ara oturumunda (3c2efdff-eabb-40a8-8c21-470d85f43d06) tespit edilen 16 algoritmik kopya çifti",
+                  "Amazon F5 (kalan 10) & eksik Top-150 F4 (LC 378, 778, 2034, 1472) ve 'en zordan kolaya' soru seçimi kararı",
+                  "DSALab soru üretim mekanizması kontrolü: Earliest Peak Segment Start örneği üzerinden easy havuzu zorluk kalibrasyonu (dsa-generate-questions & question-standards.md)"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -1576,7 +1443,7 @@
           {
             "id": "d01-ps1-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+8 gün): Prefix Sum Paket #1 (3×2 = 6 soru)",
+            "text": "2'şerli Tekrar #2 (+10 gün): Prefix Sum Paket #1 (3×2 = 6 soru)",
             "meta": "~19 dk",
             "items": [
               "Running Sum of 1d Array",
@@ -1592,14 +1459,38 @@
               "initId": "d01-ps1",
               "r1Id": "d01-ps1-r1",
               "round": 2,
-              "deltaDays": 8,
+              "deltaDays": 10,
               "packLabel": "Prefix Sum Paket #1"
+            }
+          },
+          {
+            "id": "d03-bs1-r1",
+            "tag": "review",
+            "text": "2'şerli Tekrar #1 (+4 gün): Binary Search Paket #1 (5×2 = 10 soru)",
+            "meta": "~32 dk",
+            "items": [
+              "Random Pick with Weight",
+              "Find First and Last Position of Element in Sorted Array",
+              "Search Insert Position",
+              "Find K Closest Elements",
+              "Binary Search"
+            ],
+            "practiceSpec": {
+              "name": "Binary Search Paket #1 Tekrar 1 (2x)",
+              "level": "easy",
+              "reps": 2
+            },
+            "repeatOf": {
+              "initId": "d03-bs1",
+              "round": 1,
+              "deltaDays": 4,
+              "packLabel": "Binary Search Paket #1"
             }
           },
           {
             "id": "d05-bs3-r1",
             "tag": "review",
-            "text": "2'şerli Tekrar #1 (+4 gün): Binary Search Paket #3 (4×2 = 8 soru)",
+            "text": "2'şerli Tekrar #1 (+2 gün): Binary Search Paket #3 (4×2 = 8 soru)",
             "meta": "~26 dk",
             "items": [
               "Search a 2D Matrix II",
@@ -1615,14 +1506,14 @@
             "repeatOf": {
               "initId": "d05-bs3",
               "round": 1,
-              "deltaDays": 4,
+              "deltaDays": 2,
               "packLabel": "Binary Search Paket #3"
             }
           },
           {
             "id": "d05-bs4-r1",
             "tag": "review",
-            "text": "2'şerli Tekrar #1 (+4 gün): Binary Search Paket #4 (3×2 = 6 soru)",
+            "text": "2'şerli Tekrar #1 (+2 gün): Binary Search Paket #4 (3×2 = 6 soru)",
             "meta": "~19 dk",
             "items": [
               "Split Array Largest Sum",
@@ -1637,32 +1528,8 @@
             "repeatOf": {
               "initId": "d05-bs4",
               "round": 1,
-              "deltaDays": 4,
-              "packLabel": "Binary Search Paket #4"
-            }
-          },
-          {
-            "id": "d07-ig2-r1",
-            "tag": "review",
-            "text": "2'şerli Tekrar #1 (+2 gün): Intervals & Greedy Paket #2 (5×2 = 10 soru)",
-            "meta": "~32 dk",
-            "items": [
-              "Jump Game",
-              "Best Time to Buy and Sell Stock II",
-              "Jump Game II",
-              "Candy",
-              "Partition Labels"
-            ],
-            "practiceSpec": {
-              "name": "Intervals & Greedy Paket #2 Tekrar 1 (2x)",
-              "level": "easy",
-              "reps": 2
-            },
-            "repeatOf": {
-              "initId": "d07-ig2",
-              "round": 1,
               "deltaDays": 2,
-              "packLabel": "Intervals & Greedy Paket #2"
+              "packLabel": "Binary Search Paket #4"
             }
           },
           {
@@ -1762,9 +1629,32 @@
             "splitPart": 1
           },
           {
+            "id": "d02-ps2-r2",
+            "tag": "review",
+            "text": "2'şerli Tekrar #2 (+10 gün): Prefix Sum Paket #2 (3×2 = 6 soru)",
+            "meta": "~19 dk",
+            "items": [
+              "Subarray Sums Divisible by K",
+              "Contiguous Array",
+              "Car Pooling"
+            ],
+            "practiceSpec": {
+              "name": "Prefix Sum Paket #2 Tekrar 2 (2x)",
+              "level": "easy",
+              "reps": 2
+            },
+            "repeatOf": {
+              "initId": "d02-ps2",
+              "r1Id": "d02-ps2-r1",
+              "round": 2,
+              "deltaDays": 10,
+              "packLabel": "Prefix Sum Paket #2"
+            }
+          },
+          {
             "id": "d02-kad-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+8 gün): Kadane Tam Paket (3×2 = 6 soru)",
+            "text": "2'şerli Tekrar #2 (+10 gün): Kadane Tam Paket (3×2 = 6 soru)",
             "meta": "~19 dk",
             "items": [
               "Maximum Subarray",
@@ -1780,14 +1670,14 @@
               "initId": "d02-kad",
               "r1Id": "d02-kad-r1",
               "round": 2,
-              "deltaDays": 8,
+              "deltaDays": 10,
               "packLabel": "Kadane Tam Paket"
             }
           },
           {
-            "id": "d04-bs2-r2",
+            "id": "d04-bs2-r1",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+6 gün): Binary Search Paket #2 (4×2 = 8 soru)",
+            "text": "2'şerli Tekrar #1 (+4 gün): Binary Search Paket #2 (4×2 = 8 soru)",
             "meta": "~26 dk",
             "items": [
               "Find Peak Element",
@@ -1796,22 +1686,21 @@
               "Single Element in a Sorted Array"
             ],
             "practiceSpec": {
-              "name": "Binary Search Paket #2 Tekrar 2 (2x)",
+              "name": "Binary Search Paket #2 Tekrar 1 (2x)",
               "level": "easy",
               "reps": 2
             },
             "repeatOf": {
               "initId": "d04-bs2",
-              "r1Id": "d04-bs2-r1",
-              "round": 2,
-              "deltaDays": 6,
+              "round": 1,
+              "deltaDays": 4,
               "packLabel": "Binary Search Paket #2"
             }
           },
           {
             "id": "d07-ig1-r1",
             "tag": "review",
-            "text": "2'şerli Tekrar #1 (+3 gün): Intervals & Greedy Paket #1 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #1 (+2 gün): Intervals & Greedy Paket #1 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Merge Intervals",
@@ -1828,7 +1717,7 @@
             "repeatOf": {
               "initId": "d07-ig1",
               "round": 1,
-              "deltaDays": 3,
+              "deltaDays": 2,
               "packLabel": "Intervals & Greedy Paket #1"
             }
           },
@@ -1901,7 +1790,7 @@
           {
             "id": "d05-bs3-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+6 gün): Binary Search Paket #3 (4×2 = 8 soru)",
+            "text": "2'şerli Tekrar #2 (+4 gün): Binary Search Paket #3 (4×2 = 8 soru)",
             "meta": "~26 dk",
             "items": [
               "Search a 2D Matrix II",
@@ -1918,14 +1807,14 @@
               "initId": "d05-bs3",
               "r1Id": "d05-bs3-r1",
               "round": 2,
-              "deltaDays": 6,
+              "deltaDays": 4,
               "packLabel": "Binary Search Paket #3"
             }
           },
           {
             "id": "d05-bs4-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+6 gün): Binary Search Paket #4 (3×2 = 6 soru)",
+            "text": "2'şerli Tekrar #2 (+4 gün): Binary Search Paket #4 (3×2 = 6 soru)",
             "meta": "~19 dk",
             "items": [
               "Split Array Largest Sum",
@@ -1941,7 +1830,7 @@
               "initId": "d05-bs4",
               "r1Id": "d05-bs4-r1",
               "round": 2,
-              "deltaDays": 6,
+              "deltaDays": 4,
               "packLabel": "Binary Search Paket #4"
             }
           },
@@ -2056,6 +1945,30 @@
               "reps": 5
             },
             "splitPart": 1
+          },
+          {
+            "id": "d07-ig2-r1",
+            "tag": "review",
+            "text": "2'şerli Tekrar #1 (+4 gün): Intervals & Greedy Paket #2 (5×2 = 10 soru)",
+            "meta": "~32 dk",
+            "items": [
+              "Jump Game",
+              "Best Time to Buy and Sell Stock II",
+              "Jump Game II",
+              "Candy",
+              "Partition Labels"
+            ],
+            "practiceSpec": {
+              "name": "Intervals & Greedy Paket #2 Tekrar 1 (2x)",
+              "level": "easy",
+              "reps": 2
+            },
+            "repeatOf": {
+              "initId": "d07-ig2",
+              "round": 1,
+              "deltaDays": 4,
+              "packLabel": "Intervals & Greedy Paket #2"
+            }
           },
           {
             "id": "d10-bt1-r1",
@@ -2259,15 +2172,60 @@
         "title": "Hafta 2 Karışık Tekrar + Canlı Coding Mock #1 (Strong L5) + LLD #4 Okuma",
         "tasks": [
           {
+            "id": "d08-in-int",
+            "tag": "intro",
+            "text": "AlgoMaster Coding Mock Hazırlık — İletişim, Zaman & Kenar Durumları (3 yazı) (22 dk — hızlı kavramsal okuma)",
+            "meta": "22 dk",
+            "introLinks": [
+              {
+                "label": "How to Communicate During Interviews (8 dk)",
+                "url": "https://algomaster.io/learn/dsa/how-to-communicate-during-interviews"
+              },
+              {
+                "label": "Time Management in Coding Interviews (6 dk)",
+                "url": "https://algomaster.io/learn/dsa/time-management-in-coding-interviews"
+              },
+              {
+                "label": "Edge Case Checklist (8 dk)",
+                "url": "https://algomaster.io/learn/dsa/edge-case-checklist"
+              }
+            ]
+          },
+          {
             "id": "d14-wk2",
             "tag": "review",
             "text": "Hafta 2 Karışık Tekrar Testi (25 soru): Intervals & Greedy + Binary Trees & BST haftalık tarama",
             "meta": "45 dk"
           },
           {
+            "id": "d03-bs1-r2",
+            "tag": "review",
+            "text": "2'şerli Tekrar #2 (+9 gün): Binary Search Paket #1 (5×2 = 10 soru)",
+            "meta": "~32 dk",
+            "items": [
+              "Random Pick with Weight",
+              "Find First and Last Position of Element in Sorted Array",
+              "Search Insert Position",
+              "Find K Closest Elements",
+              "Binary Search"
+            ],
+            "practiceSpec": {
+              "name": "Binary Search Paket #1 Tekrar 2 (2x)",
+              "level": "easy",
+              "reps": 2
+            },
+            "repeatOf": {
+              "initId": "d03-bs1",
+              "r1Id": "d03-bs1-r1",
+              "round": 2,
+              "deltaDays": 9,
+              "packLabel": "Binary Search Paket #1"
+            }
+          },
+          {
             "id": "d07-ig1-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+7 gün): Intervals & Greedy Paket #1 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+6 gün): Intervals & Greedy Paket #1 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Merge Intervals",
@@ -2285,33 +2243,8 @@
               "initId": "d07-ig1",
               "r1Id": "d07-ig1-r1",
               "round": 2,
-              "deltaDays": 7,
+              "deltaDays": 6,
               "packLabel": "Intervals & Greedy Paket #1"
-            }
-          },
-          {
-            "id": "d07-ig2-r2",
-            "tag": "review",
-            "text": "2'şerli Tekrar #2 (+7 gün): Intervals & Greedy Paket #2 (5×2 = 10 soru)",
-            "meta": "~32 dk",
-            "items": [
-              "Jump Game",
-              "Best Time to Buy and Sell Stock II",
-              "Jump Game II",
-              "Candy",
-              "Partition Labels"
-            ],
-            "practiceSpec": {
-              "name": "Intervals & Greedy Paket #2 Tekrar 2 (2x)",
-              "level": "easy",
-              "reps": 2
-            },
-            "repeatOf": {
-              "initId": "d07-ig2",
-              "r1Id": "d07-ig2-r1",
-              "round": 2,
-              "deltaDays": 7,
-              "packLabel": "Intervals & Greedy Paket #2"
             }
           },
           {
@@ -2389,6 +2322,24 @@
         "title": "Graphs #2 + Canlı LLD Mock #4 (Shopping Cart)",
         "tasks": [
           {
+            "id": "d05-morn",
+            "tag": "review",
+            "text": "Sabah (DSA): Sliding Window Sıcak Tutma #1 (5×2 = 10 soru — sıcak tutma tekrarı)",
+            "meta": "~32 dk",
+            "items": [
+              "Maximum Coins From K Consecutive Bags",
+              "Longest Substring Without Repeating Characters",
+              "Max Consecutive Ones III",
+              "Fruit Into Baskets",
+              "Minimum Window Substring"
+            ],
+            "practiceSpec": {
+              "name": "Sliding Window Sıcak Tutma #1",
+              "level": "easy",
+              "reps": 2
+            }
+          },
+          {
             "id": "d16-eval1",
             "tag": "decision",
             "text": "2 Haftalık Genel Değerlendirme #1: '⏱️ Süre & Rehber' gerçek sürelerini, Rehber açma oranını, Pass/Atlanan (SKIP) soruları, Kırmızı Liste trendini, varsa plan'daki Sorun/Fikir bölümünde yazılanları, LLD #1–#3 ve Coding Mock #1 sonuçlarını benimle kalibre et; kalan haftalardaki planı gözden geçir",
@@ -2416,7 +2367,7 @@
           {
             "id": "d13-gr1-r1",
             "tag": "review",
-            "text": "2'şerli Tekrar #1 (+3 gün): Graphs & Matrix Paket #1 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #1 (+2 gün): Graphs & Matrix Paket #1 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Rotate Image",
@@ -2433,7 +2384,7 @@
             "repeatOf": {
               "initId": "d13-gr1",
               "round": 1,
-              "deltaDays": 3,
+              "deltaDays": 2,
               "packLabel": "Graphs & Matrix Paket #1"
             }
           },
@@ -2542,7 +2493,7 @@
           {
             "id": "d09-ig3-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+8 gün): Intervals & Greedy Paket #3 (4×2 = 8 soru)",
+            "text": "2'şerli Tekrar #2 (+7 gün): Intervals & Greedy Paket #3 (4×2 = 8 soru)",
             "meta": "~26 dk",
             "items": [
               "Gas Station",
@@ -2559,14 +2510,14 @@
               "initId": "d09-ig3",
               "r1Id": "d09-ig3-r1",
               "round": 2,
-              "deltaDays": 8,
+              "deltaDays": 7,
               "packLabel": "Intervals & Greedy Paket #3"
             }
           },
           {
             "id": "d12-bt4-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+5 gün): Binary Trees & BST Paket #4 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+4 gün): Binary Trees & BST Paket #4 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Validate Binary Search Tree",
@@ -2584,7 +2535,7 @@
               "initId": "d12-bt4",
               "r1Id": "d12-bt4-r1",
               "round": 2,
-              "deltaDays": 5,
+              "deltaDays": 4,
               "packLabel": "Binary Trees & BST Paket #4"
             }
           },
@@ -2664,9 +2615,33 @@
             "splitPart": 1
           },
           {
+            "id": "d04-bs2-r2",
+            "tag": "review",
+            "text": "2'şerli Tekrar #2 (+11 gün): Binary Search Paket #2 (4×2 = 8 soru)",
+            "meta": "~26 dk",
+            "items": [
+              "Find Peak Element",
+              "Search in Rotated Sorted Array",
+              "Find Minimum in Rotated Sorted Array",
+              "Single Element in a Sorted Array"
+            ],
+            "practiceSpec": {
+              "name": "Binary Search Paket #2 Tekrar 2 (2x)",
+              "level": "easy",
+              "reps": 2
+            },
+            "repeatOf": {
+              "initId": "d04-bs2",
+              "r1Id": "d04-bs2-r1",
+              "round": 2,
+              "deltaDays": 11,
+              "packLabel": "Binary Search Paket #2"
+            }
+          },
+          {
             "id": "d11-bt3-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+7 gün): Binary Trees & BST Paket #3 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+6 gün): Binary Trees & BST Paket #3 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Boundary of Binary Tree",
@@ -2684,7 +2659,7 @@
               "initId": "d11-bt3",
               "r1Id": "d11-bt3-r1",
               "round": 2,
-              "deltaDays": 7,
+              "deltaDays": 6,
               "packLabel": "Binary Trees & BST Paket #3"
             }
           },
@@ -2754,6 +2729,12 @@
         "title": "Graphs #5 (23/23 Tam!) + Canlı LLD Mock #5 (Vending)",
         "tasks": [
           {
+            "id": "d08-wk1",
+            "tag": "review",
+            "text": "Hafta 1 Karışık Tekrar Testi (20–25 soru): Prefix Sum, Kadane, Binary Search ve Intervals'tan haftalık tarama",
+            "meta": "45 dk"
+          },
+          {
             "id": "d19-gr5",
             "tag": "dsa",
             "text": "Graphs & Matrix Paket #5 — Bölüm 1/2 (3×3 = 9 soru · Tur 1–3): Ayrık Kümeler (Union-Find / DSU) ile dinamik bağlantılılık + Dijkstra, K-duraklı en kısa yol ve Tarjan köprü bulma",
@@ -2773,7 +2754,7 @@
           {
             "id": "d10-bt1-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+9 gün): Binary Trees & BST Paket #1 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+8 gün): Binary Trees & BST Paket #1 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "All Nodes Distance K in Binary Tree",
@@ -2791,14 +2772,14 @@
               "initId": "d10-bt1",
               "r1Id": "d10-bt1-r1",
               "round": 2,
-              "deltaDays": 9,
+              "deltaDays": 8,
               "packLabel": "Binary Trees & BST Paket #1"
             }
           },
           {
             "id": "d11-bt2-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+8 gün): Binary Trees & BST Paket #2 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+7 gün): Binary Trees & BST Paket #2 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Populating Next Right Pointers in Each Node",
@@ -2816,7 +2797,7 @@
               "initId": "d11-bt2",
               "r1Id": "d11-bt2-r1",
               "round": 2,
-              "deltaDays": 8,
+              "deltaDays": 7,
               "packLabel": "Binary Trees & BST Paket #2"
             }
           },
@@ -3062,9 +3043,34 @@
             "meta": "45 dk"
           },
           {
+            "id": "d07-ig2-r2",
+            "tag": "review",
+            "text": "2'şerli Tekrar #2 (+13 gün): Intervals & Greedy Paket #2 (5×2 = 10 soru)",
+            "meta": "~32 dk",
+            "items": [
+              "Jump Game",
+              "Best Time to Buy and Sell Stock II",
+              "Jump Game II",
+              "Candy",
+              "Partition Labels"
+            ],
+            "practiceSpec": {
+              "name": "Intervals & Greedy Paket #2 Tekrar 2 (2x)",
+              "level": "easy",
+              "reps": 2
+            },
+            "repeatOf": {
+              "initId": "d07-ig2",
+              "r1Id": "d07-ig2-r1",
+              "round": 2,
+              "deltaDays": 13,
+              "packLabel": "Intervals & Greedy Paket #2"
+            }
+          },
+          {
             "id": "d19-gr5-r1",
             "tag": "review",
-            "text": "2'şerli Tekrar #1 (+2 gün): Graphs & Matrix Paket #5 (3×2 = 6 soru)",
+            "text": "2'şerli Tekrar #1 (+3 gün): Graphs & Matrix Paket #5 (3×2 = 6 soru)",
             "meta": "~19 dk",
             "items": [
               "Number of Provinces",
@@ -3079,7 +3085,7 @@
             "repeatOf": {
               "initId": "d19-gr5",
               "round": 1,
-              "deltaDays": 2,
+              "deltaDays": 3,
               "packLabel": "Graphs & Matrix Paket #5"
             }
           },
@@ -3199,7 +3205,7 @@
           {
             "id": "d18-gr4-r1",
             "tag": "review",
-            "text": "2'şerli Tekrar #1 (+4 gün): Graphs & Matrix Paket #4 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #1 (+5 gün): Graphs & Matrix Paket #4 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Walls and Gates",
@@ -3216,14 +3222,14 @@
             "repeatOf": {
               "initId": "d18-gr4",
               "round": 1,
-              "deltaDays": 4,
+              "deltaDays": 5,
               "packLabel": "Graphs & Matrix Paket #4"
             }
           },
           {
             "id": "d20-btr2-r1",
             "tag": "review",
-            "text": "2'şerli Tekrar #1 (+2 gün): Backtracking & Trie Paket #2 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #1 (+3 gün): Backtracking & Trie Paket #2 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Permutations",
@@ -3240,7 +3246,7 @@
             "repeatOf": {
               "initId": "d20-btr2",
               "round": 1,
-              "deltaDays": 2,
+              "deltaDays": 3,
               "packLabel": "Backtracking & Trie Paket #2"
             }
           },
@@ -3300,7 +3306,7 @@
           {
             "id": "d17-gr3-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+6 gün): Graphs & Matrix Paket #3 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+7 gün): Graphs & Matrix Paket #3 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Rotting Oranges",
@@ -3318,7 +3324,7 @@
               "initId": "d17-gr3",
               "r1Id": "d17-gr3-r1",
               "round": 2,
-              "deltaDays": 6,
+              "deltaDays": 7,
               "packLabel": "Graphs & Matrix Paket #3"
             }
           },
@@ -3444,7 +3450,7 @@
           {
             "id": "d20-btr1-r1",
             "tag": "review",
-            "text": "2'şerli Tekrar #1 (+4 gün): Backtracking & Trie Paket #1 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #1 (+5 gün): Backtracking & Trie Paket #1 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Letter Combinations of a Phone Number",
@@ -3461,7 +3467,7 @@
             "repeatOf": {
               "initId": "d20-btr1",
               "round": 1,
-              "deltaDays": 4,
+              "deltaDays": 5,
               "packLabel": "Backtracking & Trie Paket #1"
             }
           },
@@ -3539,7 +3545,7 @@
           {
             "id": "d16-gr2-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+9 gün): Graphs & Matrix Paket #2 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+10 gün): Graphs & Matrix Paket #2 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Making A Large Island",
@@ -3557,7 +3563,7 @@
               "initId": "d16-gr2",
               "r1Id": "d16-gr2-r1",
               "round": 2,
-              "deltaDays": 9,
+              "deltaDays": 10,
               "packLabel": "Graphs & Matrix Paket #2"
             }
           },
@@ -3693,7 +3699,7 @@
           {
             "id": "d19-gr5-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+7 gün): Graphs & Matrix Paket #5 (3×2 = 6 soru)",
+            "text": "2'şerli Tekrar #2 (+8 gün): Graphs & Matrix Paket #5 (3×2 = 6 soru)",
             "meta": "~19 dk",
             "items": [
               "Number of Provinces",
@@ -3709,14 +3715,14 @@
               "initId": "d19-gr5",
               "r1Id": "d19-gr5-r1",
               "round": 2,
-              "deltaDays": 7,
+              "deltaDays": 8,
               "packLabel": "Graphs & Matrix Paket #5"
             }
           },
           {
             "id": "d20-btr1-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+6 gün): Backtracking & Trie Paket #1 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+7 gün): Backtracking & Trie Paket #1 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Letter Combinations of a Phone Number",
@@ -3734,7 +3740,7 @@
               "initId": "d20-btr1",
               "r1Id": "d20-btr1-r1",
               "round": 2,
-              "deltaDays": 6,
+              "deltaDays": 7,
               "packLabel": "Backtracking & Trie Paket #1"
             }
           },
@@ -3818,7 +3824,7 @@
           {
             "id": "d18-gr4-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+9 gün): Graphs & Matrix Paket #4 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+10 gün): Graphs & Matrix Paket #4 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Walls and Gates",
@@ -3836,14 +3842,14 @@
               "initId": "d18-gr4",
               "r1Id": "d18-gr4-r1",
               "round": 2,
-              "deltaDays": 9,
+              "deltaDays": 10,
               "packLabel": "Graphs & Matrix Paket #4"
             }
           },
           {
             "id": "d20-btr2-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+7 gün): Backtracking & Trie Paket #2 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+8 gün): Backtracking & Trie Paket #2 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Permutations",
@@ -3861,7 +3867,7 @@
               "initId": "d20-btr2",
               "r1Id": "d20-btr2-r1",
               "round": 2,
-              "deltaDays": 7,
+              "deltaDays": 8,
               "packLabel": "Backtracking & Trie Paket #2"
             }
           },
@@ -4097,7 +4103,7 @@
           {
             "id": "d21-btr3-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+9 gün): Backtracking & Trie Paket #3 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+8 gün): Backtracking & Trie Paket #3 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Word Search",
@@ -4115,14 +4121,14 @@
               "initId": "d21-btr3",
               "r1Id": "d21-btr3-r1",
               "round": 2,
-              "deltaDays": 9,
+              "deltaDays": 8,
               "packLabel": "Backtracking & Trie Paket #3"
             }
           },
           {
             "id": "d27-st2-r1",
             "tag": "review",
-            "text": "2'şerli Tekrar #1 (+3 gün): Stack & Monotonic Paket #2 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #1 (+2 gün): Stack & Monotonic Paket #2 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Basic Calculator II",
@@ -4139,14 +4145,14 @@
             "repeatOf": {
               "initId": "d27-st2",
               "round": 1,
-              "deltaDays": 3,
+              "deltaDays": 2,
               "packLabel": "Stack & Monotonic Paket #2"
             }
           },
           {
             "id": "d28-st3-r1",
             "tag": "review",
-            "text": "2'şerli Tekrar #1 (+2 gün): Stack & Monotonic Paket #3 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #1 (+1 gün): Stack & Monotonic Paket #3 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Next Greater Element I",
@@ -4163,7 +4169,7 @@
             "repeatOf": {
               "initId": "d28-st3",
               "round": 1,
-              "deltaDays": 2,
+              "deltaDays": 1,
               "packLabel": "Stack & Monotonic Paket #3"
             }
           },
@@ -4269,7 +4275,7 @@
           {
             "id": "d22-dp1-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+9 gün): Dynamic Programming Paket #1 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+8 gün): Dynamic Programming Paket #1 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Climbing Stairs",
@@ -4287,7 +4293,7 @@
               "initId": "d22-dp1",
               "r1Id": "d22-dp1-r1",
               "round": 2,
-              "deltaDays": 9,
+              "deltaDays": 8,
               "packLabel": "Dynamic Programming Paket #1"
             }
           },
@@ -4448,7 +4454,7 @@
           {
             "id": "d24-dp3-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+9 gün): Dynamic Programming Paket #3 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+8 gün): Dynamic Programming Paket #3 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Partition Equal Subset Sum",
@@ -4466,7 +4472,7 @@
               "initId": "d24-dp3",
               "r1Id": "d24-dp3-r1",
               "round": 2,
-              "deltaDays": 9,
+              "deltaDays": 8,
               "packLabel": "Dynamic Programming Paket #3"
             }
           },
@@ -4567,7 +4573,7 @@
           {
             "id": "d25-dp4-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+9 gün): Dynamic Programming Paket #4 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+8 gün): Dynamic Programming Paket #4 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Longest Palindromic Subsequence",
@@ -4585,7 +4591,7 @@
               "initId": "d25-dp4",
               "r1Id": "d25-dp4-r1",
               "round": 2,
-              "deltaDays": 9,
+              "deltaDays": 8,
               "packLabel": "Dynamic Programming Paket #4"
             }
           },
@@ -4793,7 +4799,7 @@
           {
             "id": "d33-ll2-r1",
             "tag": "review",
-            "text": "2'şerli Tekrar #1 (+2 gün): Linked List Paket #2 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #1 (+3 gün): Linked List Paket #2 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Reverse Nodes in k-Group",
@@ -4810,7 +4816,7 @@
             "repeatOf": {
               "initId": "d33-ll2",
               "round": 1,
-              "deltaDays": 2,
+              "deltaDays": 3,
               "packLabel": "Linked List Paket #2"
             }
           },
@@ -4894,7 +4900,7 @@
           {
             "id": "d34-ll3-r1",
             "tag": "review",
-            "text": "2'şerli Tekrar #1 (+2 gün): Linked List Paket #3 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #1 (+3 gün): Linked List Paket #3 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Palindrome Linked List",
@@ -4911,7 +4917,7 @@
             "repeatOf": {
               "initId": "d34-ll3",
               "round": 1,
-              "deltaDays": 2,
+              "deltaDays": 3,
               "packLabel": "Linked List Paket #3"
             }
           },
@@ -4994,7 +5000,7 @@
           {
             "id": "d31-hp2-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+6 gün): Heap & Priority Queue Paket #2 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+7 gün): Heap & Priority Queue Paket #2 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Reorganize String",
@@ -5012,7 +5018,7 @@
               "initId": "d31-hp2",
               "r1Id": "d31-hp2-r1",
               "round": 2,
-              "deltaDays": 6,
+              "deltaDays": 7,
               "packLabel": "Heap & Priority Queue Paket #2"
             }
           },
@@ -5124,7 +5130,7 @@
           {
             "id": "d33-ll2-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+5 gün): Linked List Paket #2 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+6 gün): Linked List Paket #2 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Reverse Nodes in k-Group",
@@ -5142,7 +5148,7 @@
               "initId": "d33-ll2",
               "r1Id": "d33-ll2-r1",
               "round": 2,
-              "deltaDays": 5,
+              "deltaDays": 6,
               "packLabel": "Linked List Paket #2"
             }
           },
@@ -5240,7 +5246,7 @@
           {
             "id": "d30-st4-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+9 gün): Stack & Monotonic Paket #4 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+10 gün): Stack & Monotonic Paket #4 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Sum of Subarray Ranges",
@@ -5258,14 +5264,14 @@
               "initId": "d30-st4",
               "r1Id": "d30-st4-r1",
               "round": 2,
-              "deltaDays": 9,
+              "deltaDays": 10,
               "packLabel": "Stack & Monotonic Paket #4"
             }
           },
           {
             "id": "d31-hp1-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+8 gün): Heap & Priority Queue Paket #1 (4×2 = 8 soru)",
+            "text": "2'şerli Tekrar #2 (+9 gün): Heap & Priority Queue Paket #1 (4×2 = 8 soru)",
             "meta": "~26 dk",
             "items": [
               "Top K Frequent Elements",
@@ -5282,7 +5288,7 @@
               "initId": "d31-hp1",
               "r1Id": "d31-hp1-r1",
               "round": 2,
-              "deltaDays": 8,
+              "deltaDays": 9,
               "packLabel": "Heap & Priority Queue Paket #1"
             }
           },
@@ -5494,7 +5500,7 @@
           {
             "id": "d32-ll1-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+9 gün): Linked List Paket #1 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+10 gün): Linked List Paket #1 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Merge k Sorted Lists",
@@ -5512,14 +5518,14 @@
               "initId": "d32-ll1",
               "r1Id": "d32-ll1-r1",
               "round": 2,
-              "deltaDays": 9,
+              "deltaDays": 10,
               "packLabel": "Linked List Paket #1"
             }
           },
           {
             "id": "d34-ll3-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+7 gün): Linked List Paket #3 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+8 gün): Linked List Paket #3 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Palindrome Linked List",
@@ -5537,7 +5543,7 @@
               "initId": "d34-ll3",
               "r1Id": "d34-ll3-r1",
               "round": 2,
-              "deltaDays": 7,
+              "deltaDays": 8,
               "packLabel": "Linked List Paket #3"
             }
           },
@@ -6252,7 +6258,7 @@
           {
             "id": "d39-ht5-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+9 gün): Hash Table & String Paket #5 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+10 gün): Hash Table & String Paket #5 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Find the Index of the First Occurrence in a String",
@@ -6270,14 +6276,14 @@
               "initId": "d39-ht5",
               "r1Id": "d39-ht5-r1",
               "round": 2,
-              "deltaDays": 9,
+              "deltaDays": 10,
               "packLabel": "Hash Table & String Paket #5"
             }
           },
           {
             "id": "d40-cd1-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+8 gün): Custom DS & Design Paket #1 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+9 gün): Custom DS & Design Paket #1 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "LRU Cache",
@@ -6295,14 +6301,14 @@
               "initId": "d40-cd1",
               "r1Id": "d40-cd1-r1",
               "round": 2,
-              "deltaDays": 8,
+              "deltaDays": 9,
               "packLabel": "Custom DS & Design Paket #1"
             }
           },
           {
             "id": "d41-cd2-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+7 gün): Custom DS & Design Paket #2 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+8 gün): Custom DS & Design Paket #2 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Time Based Key-Value Store",
@@ -6320,7 +6326,7 @@
               "initId": "d41-cd2",
               "r1Id": "d41-cd2-r1",
               "round": 2,
-              "deltaDays": 7,
+              "deltaDays": 8,
               "packLabel": "Custom DS & Design Paket #2"
             }
           },
@@ -6359,7 +6365,7 @@
           {
             "id": "d42-cd3-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+7 gün): Custom DS & Design Paket #3 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+8 gün): Custom DS & Design Paket #3 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Number of Recent Calls",
@@ -6377,14 +6383,14 @@
               "initId": "d42-cd3",
               "r1Id": "d42-cd3-r1",
               "round": 2,
-              "deltaDays": 7,
+              "deltaDays": 8,
               "packLabel": "Custom DS & Design Paket #3"
             }
           },
           {
             "id": "d44-mb1-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+5 gün): Math & Bit Manipulation Paket #1 (4×2 = 8 soru)",
+            "text": "2'şerli Tekrar #2 (+6 gün): Math & Bit Manipulation Paket #1 (4×2 = 8 soru)",
             "meta": "~26 dk",
             "items": [
               "Single Number",
@@ -6401,14 +6407,14 @@
               "initId": "d44-mb1",
               "r1Id": "d44-mb1-r1",
               "round": 2,
-              "deltaDays": 5,
+              "deltaDays": 6,
               "packLabel": "Math & Bit Manipulation Paket #1"
             }
           },
           {
             "id": "d44-mb2-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+5 gün): Math & Bit Manipulation Paket #2 (3×2 = 6 soru)",
+            "text": "2'şerli Tekrar #2 (+6 gün): Math & Bit Manipulation Paket #2 (3×2 = 6 soru)",
             "meta": "~19 dk",
             "items": [
               "Single Number II",
@@ -6424,14 +6430,14 @@
               "initId": "d44-mb2",
               "r1Id": "d44-mb2-r1",
               "round": 2,
-              "deltaDays": 5,
+              "deltaDays": 6,
               "packLabel": "Math & Bit Manipulation Paket #2"
             }
           },
           {
             "id": "d45-mb3-r2",
             "tag": "review",
-            "text": "2'şerli Tekrar #2 (+4 gün): Math & Bit Manipulation Paket #3 (5×2 = 10 soru)",
+            "text": "2'şerli Tekrar #2 (+5 gün): Math & Bit Manipulation Paket #3 (5×2 = 10 soru)",
             "meta": "~32 dk",
             "items": [
               "Palindrome Number",
@@ -6449,7 +6455,7 @@
               "initId": "d45-mb3",
               "r1Id": "d45-mb3-r1",
               "round": 2,
-              "deltaDays": 4,
+              "deltaDays": 5,
               "packLabel": "Math & Bit Manipulation Paket #3"
             }
           },

@@ -1200,9 +1200,25 @@
         "dayNum": 6,
         "date": "2027-01-01",
         "dow": "Cum",
+        "kind": "rest",
+        "label": "⏸️ Ara Günü (3/3)",
+        "title": "Fiili Ara Günü (3/3) — Görevler 2 Oca Cmt'ye Taşındı (5 Oca Light Tamponla Dengelendi)",
+        "tasks": [
+          {
+            "id": "sd06-break",
+            "tag": "rest",
+            "text": "1 Ocak Cuma çalışılamadı — görevler 2 Ocak Cumartesi'ye taşındı ve 5 Ocak Salı light tampon günüyle sıfır görev silinerek dengelendi",
+            "meta": "Ara"
+          }
+        ]
+      },
+      {
+        "dayNum": 7,
+        "date": "2027-01-02",
+        "dow": "Cmt",
         "kind": "sd",
-        "label": "🚀 Yeniden Başlangıç · Matkap #1",
-        "title": "Yeniden Başlangıç: Matkap #1 (URL Shortener) + Frank Kane B7–B8 Test + Drills + Bileşen Kapasiteleri",
+        "label": "🚀 Cuma SD (Tamam!) + Hafif Tekrar & Drills",
+        "title": "Yeniden Başlangıç: Matkap #1 + Frank Kane B7–B8 + BoE 1–4 Tekrar + Yıldızlı #1 + Drills",
         "tasks": [
           {
             "id": "sd03-sc1",
@@ -1245,37 +1261,12 @@
                 ]
               }
             ]
-          }
-        ]
-      },
-      {
-        "dayNum": 7,
-        "date": "2027-01-02",
-        "dow": "Cmt",
-        "kind": "mock",
-        "label": "🎙️ Canlı Mock #1",
-        "title": "Canlı Mock #1: URL Shortener + BoE 1–4 Tekrar + Yıldızlı #1 + Drills (Headers)",
-        "tasks": [
+          },
           {
             "id": "sd04-morn",
             "tag": "kaanki",
-            "text": "Sabah: Dün Kaanki'de yanlış yaptığın Frank Kane item'larını arka yüzü açmadan cevaplamaya çalış, sonra okuyarak doğrula",
+            "text": "Bugün Kaanki'de yanlış yaptığın Frank Kane item'larını arka yüzü açmadan cevaplamaya çalış, sonra okuyarak doğrula",
             "meta": "15 dk"
-          },
-          {
-            "id": "sd04-gt1",
-            "tag": "kaanki",
-            "text": "Mock #1 öncesi okuma: Kaanki 'System Design' domain'indeki 'General Tips' (23 item) topic'ini sadece oku (test yok)",
-            "meta": "10 dk"
-          },
-          {
-            "id": "sd04-mock1",
-            "tag": "mock",
-            "text": "Canlı System Design Mock #1: Design URL Shortener (Bitly/TinyURL) — Guided veya Demo (AI↔AI) ısınma oturumunu yap",
-            "meta": "45–50 dk mock",
-            "mockScenario": "Design URL Shortener (Bitly / TinyURL)",
-            "mockMode": "guided",
-            "mockFocus": "Frank Kane Bar Raiser tuzakları: 301 (Permanent — tarayıcı cache'ler, analitik kaybolur) vs 302 (Temporary — analitik korunur), Base-36 vs Base-62 kod alanı ve 7 karakter hesabı, çakışma yönetimi (Counter/KGS vs Hash), hot redirect Redis cache ve L6 Global Tables / TTL maliyeti"
           },
           {
             "id": "sd04-bo14r",
@@ -1300,13 +1291,6 @@
             "tag": "drills",
             "text": "Kaanki 'System Design Drills' — yeni 'HTTP Header Directives' (12 item, 2-way) testini çöz",
             "meta": "8 dk"
-          },
-          {
-            "id": "sd03-sdl",
-            "tag": "decision",
-            "text": "system-design-lab için Kaanki-Cloud ve Freeway Rat'taki gibi deployment-plan.html çıkar ve projenin tamamlanıp deploy edileceği çalışma modeline karar ver",
-            "meta": "Proje kararı",
-            "agentPrompt": "C:\\Users\\ksvs\\Desktop\\masaüstü\\Projects\\system-design-lab projesini kod ve test seviyesinde incele (açık bug veya deploy eksiği varsa tespit et). Ardından Kaanki-Cloud ve Freeway Rat'taki deployment-plan.html formatıyla birebir aynı koyu temalı deployment-plan.html dosyasını oluştur; projenin hızlıca tamamlanıp deploy edilmesi için kalan adımları ve çalışma modeli seçeneklerini çıkar."
           }
         ]
       },
@@ -1314,10 +1298,25 @@
         "dayNum": 8,
         "date": "2027-01-03",
         "dow": "Paz",
-        "kind": "sd",
-        "label": "Röntgen #2 + BoE 5–6",
-        "title": "Röntgen #2 (API Design) + BoE 5–6 (15 item) + BoE Sayısal #7–#12 + Drills (Status Codes) + 14 Güncel Kaanki Kartı + Haftalık Değerlendirme #1",
+        "kind": "mock",
+        "label": "🎙️ Canlı Mock #1 + Röntgen #2 + BoE 5–6",
+        "title": "Canlı Mock #1: URL Shortener + Röntgen #2 (API Design) + BoE 5–6 (15 item) + Drills (Status Codes)",
         "tasks": [
+          {
+            "id": "sd04-gt1",
+            "tag": "kaanki",
+            "text": "Mock #1 öncesi okuma: Kaanki 'System Design' domain'indeki 'General Tips' (23 item) topic'ini sadece oku (test yok)",
+            "meta": "10 dk"
+          },
+          {
+            "id": "sd04-mock1",
+            "tag": "mock",
+            "text": "Canlı System Design Mock #1: Design URL Shortener (Bitly/TinyURL) — Guided veya Demo (AI↔AI) ısınma oturumunu yap",
+            "meta": "45–50 dk mock",
+            "mockScenario": "Design URL Shortener (Bitly / TinyURL)",
+            "mockMode": "guided",
+            "mockFocus": "Frank Kane Bar Raiser tuzakları: 301 (Permanent — tarayıcı cache'ler, analitik kaybolur) vs 302 (Temporary — analitik korunur), Base-36 vs Base-62 kod alanı ve 7 karakter hesabı, çakışma yönetimi (Counter/KGS vs Hash), hot redirect Redis cache ve L6 Global Tables / TTL maliyeti"
+          },
           {
             "id": "sd05-xr2",
             "tag": "xray",
@@ -1331,20 +1330,6 @@
             "meta": "15 dk"
           },
           {
-            "id": "sd05-boe2",
-            "tag": "boe",
-            "text": "SDLab'da BoE Sayısal #7–#12 sorularını çöz",
-            "meta": "15 dk",
-            "items": [
-              "WhatsApp WS Sunucu",
-              "Instagram Feed RAM",
-              "Uber Konum Write QPS",
-              "Prime Video 50 Tbps",
-              "Kafka 12 GB/s I/O",
-              "KV Store Node Sizing"
-            ]
-          },
-          {
             "id": "sd05-bo56t",
             "tag": "kaanki",
             "text": "Bugün okuduğun 'Back-of-Envelope > 5–6' (15 item) topic'lerini Kaanki Test modunda çöz",
@@ -1355,67 +1340,6 @@
             "tag": "drills",
             "text": "Kaanki 'System Design Drills (Reverse)' domain'i — HTTP Status Codes (23 item) testini çöz",
             "meta": "10–15 dk"
-          },
-          {
-            "id": "sd08-krev14",
-            "tag": "kaanki",
-            "text": "30 Ara'da güncellenen 14 Kaanki kartını tek seferde gözden geçir (BoE dönüşümler, Transmission/RTT, Sanity Check, Headroom/Availability formülü, Kafka 15 broker, URL Shortener Fleet & Base-36, NoSQL, Web Crawler CSR & Checksum, Top-Sellers 'vend', HTTP 301/302 analitik/yük farkı, OIDC state/nonce)",
-            "meta": "15 dk",
-            "details": [
-              {
-                "head": "30 Ara'da Güncellenen 14 Kaanki Kartı (Item ID + Konu + Ön Yüz)",
-                "bullets": [
-                  "Item #11818 · System Design > Frank Kane Notes > Mock Design Interviews > Design a Top-Sellers System — Top-Sellers Sistemi: Requirements, Freshness ve Ölçek (Q&amp;A)",
-                  "Item #9180 · System Design > Back-of-Envelope Estimation > 1 - Dönüşümler ve Veri Boyutları — Veri boyutları (10'un kuvvetleri) ve Bit ↔ Byte (Bandwidth) dönüşümü nasıl yapılır?",
-                  "Item #10017 · System Design > Back-of-Envelope Estimation > 2 - Temel Kavramlar — Toplam yanıt süresi (Response Time) hangi parçalardan oluşur ve sunucu doldukça kuyruk beklemesi neden patlar?",
-                  "Item #9536 · System Design > Back-of-Envelope Estimation — Back-of-Envelope Estimation (BoE) nedir? 4 temel ilkesi nedir? Sanity Check nedir? BoE hesabını bitirirken hangi 3 şeyi kontrol etmelisin?",
-                  "Item #11799 · System Design > Frank Kane Notes > Mock Design Interviews > Design a URL Shortening Service — URL Shortener: Yüksek Seviye Mimari, Database ve Caching Seçimi",
-                  "Item #11797 · System Design > Frank Kane Notes > Mock Design Interviews > Design a URL Shortening Service — URL Shortener: Aynı Long URL'in Birden Fazla Kez Kısaltılması &amp; Base-36 vs Hashing",
-                  "Item #11807 · System Design > Frank Kane Notes > Mock Design Interviews > Design a Restaurant Reservation System — Restaurant Reservation: İlişkisel Veride Neden Geleneksel RDBMS Yerine NoSQL?",
-                  "Item #11810 · System Design > Frank Kane Notes > Mock Design Interviews > Design a Web Crawler — Web Crawler: Gereksinimler, Ölçek ve İlk Sorulması Gereken Soru",
-                  "Item #7546 · System Design > Back-of-Envelope Estimation > 3 - QPS, Storage ve Hesap Kalıpları — Headroom (Boş Kapasite Payı) nedir ve node sayısı hesabında nasıl uygulanır?",
-                  "Item #10041 · System Design > Back-of-Envelope Estimation > 4 - Bileşen Kapasiteleri ve Tasarım Kararları — Arama (Elasticsearch) ve Mesajlaşma / Streaming (Kafka, RabbitMQ, SQS) kapasiteleri nelerdir?",
-                  "Item #11814 · System Design > Frank Kane Notes > Mock Design Interviews > Design a Web Crawler — Web Crawler: Duplicate Content ve Duplicate URL Nasıl Önlenir?",
-                  "Item #11540 · System Design Drills > HTTP Status Codes — 302 Found",
-                  "Item #9896 · Projects > Social Media > Authentication & Identity > Google Sign-In (OIDC) — OIDC'de state ve nonce nedir, farkları nedir?",
-                  "Item #11538 · System Design Drills > HTTP Status Codes — 301 Moved Permanently"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "sd-dr-boe1",
-            "tag": "drills",
-            "text": "Kaanki 'System Design Drills' — yeni 'BoE Quick Facts' (22 item, 2-way) testini çöz",
-            "meta": "10 dk"
-          },
-          {
-            "id": "sd-eval-w1",
-            "tag": "decision",
-            "text": "Haftalık System Design Değerlendirmesi #1 (3 Oca Pazar): SDLab test geçmişini, gerçek süreleri, '💡 Sorun / Fikir' notlarını ve Kaanki bekleyen editNote'ları benimle (Agent) değerlendir",
-            "meta": "15 dk",
-            "agentPrompt": "Haftalık System Design Değerlendirmesi #1 (3 Ocak Pazar) yapalım: C:\\Users\\ksvs\\Desktop\\Interview Labs\\SDLab\\data\\sdlab-test-history.json, sdlab-plan-state.json (checked + ideas), sdlab-state.json ve Kaanki (http://localhost:8080) reading-sessions & edit-notes verilerini oku. 1) Bu haftanın Röntgen, Matkap, BoE (Sayısal/Refleks/Kapasite), Mock ve Kaanki süre & skor özetini çıkar, 2) Plan'daki '💡 Sorun / Fikir' bölümündeki açık maddeleri değerlendir, 3) Kaanki'de bekleyen tüm editNote'ları listele ve çözüm öner, 4) Frank Kane Web Crawler & Search Engine için Mock #12 ve #13 öncesinde ikisine ayrı ayrı 10–20 dk'lık birlikte çalışma görevi ekleyelim mi karar verelim, 5) Yeni 2-way Drills (HTTP Header Directives & BoE Quick Facts) ile SDLab Bileşen Kapasite (14 soru) sıklığını ve önümüzdeki haftanın yükünü gözden geçir.",
-            "details": [
-              {
-                "head": "📌 Her Değerlendirmede Kesin Bakılacaklar",
-                "bullets": [
-                  "SDLab test geçmişi (sdlab-test-history.json): Röntgen, Matkap, BoE (Sayısal/Refleks/Kapasite), Baseline ve Kırmızı Liste skorları",
-                  "Gerçek süre raporu: SDLab sayaçları + canlı Kaanki okuma oturumları (/api/reading-sessions)",
-                  "Plan'daki '💡 Sorun / Fikir' sekmesindeki tüm açık maddeler",
-                  "Canlı Kaanki (http://localhost:8080) tüm domain'lerde bekleyen editNote'lar",
-                  "Bir sonraki haftanın Mock, Röntgen, Drills ve hafif ek okuma dengesi"
-                ]
-              },
-              {
-                "head": "🎯 Bu Hafta Özel Konuşulacaklar",
-                "bullets": [
-                  "Frank Kane Web Crawler & Search Engine mock'ları: Planda Mock #12 & #13 var, ancak öncesinde ikisi için ayrı ayrı 10–20 dk'lık birlikte çalışma görevi ekleyelim mi karar verilecek",
-                  "Yeni 2-way Kaanki Drills (HTTP Header yönleri, HTTP Header Directives, BoE Quick Facts) ve SDLab Bileşen Kapasite (14 soru) testlerinin sıklığı & faydası",
-                  "1–3 Oca Mock #1 (URL Shortener), Röntgen #2 (API Design) ve BoE Sayısal #7–#12 sonuç analizi",
-                  "Röntgen testlerinin soru–şık senkronizasyonu optimizasyonu durumu"
-                ]
-              }
-            ]
           }
         ]
       }
@@ -1433,8 +1357,8 @@
         "date": "2027-01-04",
         "dow": "Pzt",
         "kind": "sd",
-        "label": "Röntgen #3 + BoE 7 + 3 Pattern",
-        "title": "Yarım Kalan 3 Pattern + BoE 7 (11 item) + Röntgen #3 (Caching) + Drills (Headers)",
+        "label": "🧭 3 Pattern + BoE 7 + BoE #7–#12 + Röntgen #3",
+        "title": "Yarım Kalan 3 Pattern + BoE 7 (60/60!) + BoE Sayısal #7–#12 + Röntgen #3 (Caching) + Drills",
         "tasks": [
           {
             "id": "sd07-patr",
@@ -1452,6 +1376,20 @@
             "tag": "kaanki",
             "text": "Kaanki 'System Design' domain'indeki 'Back-of-Envelope > 7 - Amazon Mülakatı ve Top 10 BoE' (11 item) topic'ini oku (BoE 7/7 = 60/60 item okuma tamamlanır)",
             "meta": "12 dk"
+          },
+          {
+            "id": "sd05-boe2",
+            "tag": "boe",
+            "text": "SDLab'da BoE Sayısal #7–#12 sorularını çöz",
+            "meta": "15 dk",
+            "items": [
+              "WhatsApp WS Sunucu",
+              "Instagram Feed RAM",
+              "Uber Konum Write QPS",
+              "Prime Video 50 Tbps",
+              "Kafka 12 GB/s I/O",
+              "KV Store Node Sizing"
+            ]
           },
           {
             "id": "sd07-xr3",
@@ -1478,17 +1416,17 @@
             "meta": "10–15 dk"
           },
           {
+            "id": "sd-dr-boe1",
+            "tag": "drills",
+            "text": "Kaanki 'System Design Drills' — yeni 'BoE Quick Facts' (22 item, 2-way) testini çöz",
+            "meta": "10 dk"
+          },
+          {
             "id": "sd07-prep",
             "tag": "prep",
             "text": "Agent'a tetikle: Hafta 2'deki 3 Interview Pattern'ı (Preventing Double Booking, Keeping Data in Sync, Surviving Component Failures) canlı AlgoMaster'dan Kaanki'ye aktar",
             "meta": "Agent işi",
             "agentPrompt": "Önce yerel Kaanki 'System Design' domain'indeki 'Interview Patterns' topic'i (http://localhost:8080, Domain 134, Topic 1269) altındaki mevcut 5 pattern'ın (Absorbing Traffic Spikes, Handling Hot Keys, Pushing Real-time Updates, Scaling Read Traffic, Scaling Write Traffic) topic/alt-topic yapısını, item formatını ve HTML düzenini incele. Ardından şu 3 konuyu DOĞRUDAN CANLI ALGOMASTER kaynağından çekip mevcut pattern'larla birebir aynı yapıda olacak şekilde, onlardan referans alarak ve canlı kaynaktaki hiçbir bilgiyi atlamadan yerel Kaanki 'System Design' domain'indeki 'Interview Patterns' altına ekle (öncesinde H2 yedeği al ve API'den doğrula): 1) Preventing Double Booking, 2) Keeping Data in Sync, 3) Surviving Component Failures."
-          },
-          {
-            "id": "sd06-st2",
-            "tag": "kaanki",
-            "text": "Kaanki 'System Design' domain'inde Yıldızlı (Starred) item'lardan 25 tanesini sadece oku (test yok · Tur 1: 50/340)",
-            "meta": "15 dk"
           }
         ]
       },
@@ -1497,8 +1435,8 @@
         "date": "2027-01-05",
         "dow": "Sal",
         "kind": "light",
-        "label": "🌤️ Hafif Pazar #1",
-        "title": "Röntgen #1–#3 Birlikte Eleme → Okuma → Kırmızı Liste (3/3) + BoE 5–7 Tekrar",
+        "label": "🔬 Röntgen #1–#3 Eleme + Kırmızı Liste + Eval #1",
+        "title": "Röntgen #1–#3 Birlikte Eleme → Okuma → Kırmızı Liste (3/3) + BoE 5–7 Tekrar + Haftalık Değerlendirme #1",
         "tasks": [
           {
             "id": "sd08-morn",
@@ -1538,10 +1476,32 @@
             "meta": "10–15 dk"
           },
           {
-            "tag": "kaanki",
-            "id": "sd-ek-net",
-            "text": "Hafif Ek Okuma (1/11 · 23 item): Kaanki 'Networking' domain'indeki 4 topic'i (23 item) sadece oku (test yok)",
-            "meta": "12 dk"
+            "id": "sd-eval-w1",
+            "tag": "decision",
+            "text": "Haftalık System Design Değerlendirmesi #1 (5 Oca Salı): SDLab test geçmişini, gerçek süreleri, '💡 Sorun / Fikir' notlarını ve Kaanki bekleyen editNote'ları benimle (Agent) değerlendir",
+            "meta": "15 dk",
+            "agentPrompt": "Haftalık System Design Değerlendirmesi #1 (3 Ocak Pazar) yapalım: C:\\Users\\ksvs\\Desktop\\Interview Labs\\SDLab\\data\\sdlab-test-history.json, sdlab-plan-state.json (checked + ideas), sdlab-state.json ve Kaanki (http://localhost:8080) reading-sessions & edit-notes verilerini oku. 1) Bu haftanın Röntgen, Matkap, BoE (Sayısal/Refleks/Kapasite), Mock ve Kaanki süre & skor özetini çıkar, 2) Plan'daki '💡 Sorun / Fikir' bölümündeki açık maddeleri değerlendir, 3) Kaanki'de bekleyen tüm editNote'ları listele ve çözüm öner, 4) Frank Kane Web Crawler & Search Engine için Mock #12 ve #13 öncesinde ikisine ayrı ayrı 10–20 dk'lık birlikte çalışma görevi ekleyelim mi karar verelim, 5) Yeni 2-way Drills (HTTP Header Directives & BoE Quick Facts) ile SDLab Bileşen Kapasite (14 soru) sıklığını ve önümüzdeki haftanın yükünü gözden geçir.",
+            "details": [
+              {
+                "head": "📌 Her Değerlendirmede Kesin Bakılacaklar",
+                "bullets": [
+                  "SDLab test geçmişi (sdlab-test-history.json): Röntgen, Matkap, BoE (Sayısal/Refleks/Kapasite), Baseline ve Kırmızı Liste skorları",
+                  "Gerçek süre raporu: SDLab sayaçları + canlı Kaanki okuma oturumları (/api/reading-sessions)",
+                  "Plan'daki '💡 Sorun / Fikir' sekmesindeki tüm açık maddeler",
+                  "Canlı Kaanki (http://localhost:8080) tüm domain'lerde bekleyen editNote'lar",
+                  "Bir sonraki haftanın Mock, Röntgen, Drills ve hafif ek okuma dengesi"
+                ]
+              },
+              {
+                "head": "🎯 Bu Hafta Özel Konuşulacaklar",
+                "bullets": [
+                  "Frank Kane Web Crawler & Search Engine mock'ları: Planda Mock #12 & #13 var, ancak öncesinde ikisi için ayrı ayrı 10–20 dk'lık birlikte çalışma görevi ekleyelim mi karar verilecek",
+                  "Yeni 2-way Kaanki Drills (HTTP Header yönleri, HTTP Header Directives, BoE Quick Facts) ve SDLab Bileşen Kapasite (14 soru) testlerinin sıklığı & faydası",
+                  "1–3 Oca Mock #1 (URL Shortener), Röntgen #2 (API Design) ve BoE Sayısal #7–#12 sonuç analizi",
+                  "Röntgen testlerinin soru–şık senkronizasyonu optimizasyonu durumu"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -1884,6 +1844,33 @@
             "meta": "15 dk"
           },
           {
+            "id": "sd08-krev14",
+            "tag": "kaanki",
+            "text": "30 Ara'da güncellenen 14 Kaanki kartını tek seferde gözden geçir (BoE dönüşümler, Transmission/RTT, Sanity Check, Headroom/Availability formülü, Kafka 15 broker, URL Shortener Fleet & Base-36, NoSQL, Web Crawler CSR & Checksum, Top-Sellers 'vend', HTTP 301/302 analitik/yük farkı, OIDC state/nonce)",
+            "meta": "15 dk",
+            "details": [
+              {
+                "head": "30 Ara'da Güncellenen 14 Kaanki Kartı (Item ID + Konu + Ön Yüz)",
+                "bullets": [
+                  "Item #11818 · System Design > Frank Kane Notes > Mock Design Interviews > Design a Top-Sellers System — Top-Sellers Sistemi: Requirements, Freshness ve Ölçek (Q&amp;A)",
+                  "Item #9180 · System Design > Back-of-Envelope Estimation > 1 - Dönüşümler ve Veri Boyutları — Veri boyutları (10'un kuvvetleri) ve Bit ↔ Byte (Bandwidth) dönüşümü nasıl yapılır?",
+                  "Item #10017 · System Design > Back-of-Envelope Estimation > 2 - Temel Kavramlar — Toplam yanıt süresi (Response Time) hangi parçalardan oluşur ve sunucu doldukça kuyruk beklemesi neden patlar?",
+                  "Item #9536 · System Design > Back-of-Envelope Estimation — Back-of-Envelope Estimation (BoE) nedir? 4 temel ilkesi nedir? Sanity Check nedir? BoE hesabını bitirirken hangi 3 şeyi kontrol etmelisin?",
+                  "Item #11799 · System Design > Frank Kane Notes > Mock Design Interviews > Design a URL Shortening Service — URL Shortener: Yüksek Seviye Mimari, Database ve Caching Seçimi",
+                  "Item #11797 · System Design > Frank Kane Notes > Mock Design Interviews > Design a URL Shortening Service — URL Shortener: Aynı Long URL'in Birden Fazla Kez Kısaltılması &amp; Base-36 vs Hashing",
+                  "Item #11807 · System Design > Frank Kane Notes > Mock Design Interviews > Design a Restaurant Reservation System — Restaurant Reservation: İlişkisel Veride Neden Geleneksel RDBMS Yerine NoSQL?",
+                  "Item #11810 · System Design > Frank Kane Notes > Mock Design Interviews > Design a Web Crawler — Web Crawler: Gereksinimler, Ölçek ve İlk Sorulması Gereken Soru",
+                  "Item #7546 · System Design > Back-of-Envelope Estimation > 3 - QPS, Storage ve Hesap Kalıpları — Headroom (Boş Kapasite Payı) nedir ve node sayısı hesabında nasıl uygulanır?",
+                  "Item #10041 · System Design > Back-of-Envelope Estimation > 4 - Bileşen Kapasiteleri ve Tasarım Kararları — Arama (Elasticsearch) ve Mesajlaşma / Streaming (Kafka, RabbitMQ, SQS) kapasiteleri nelerdir?",
+                  "Item #11814 · System Design > Frank Kane Notes > Mock Design Interviews > Design a Web Crawler — Web Crawler: Duplicate Content ve Duplicate URL Nasıl Önlenir?",
+                  "Item #11540 · System Design Drills > HTTP Status Codes — 302 Found",
+                  "Item #9896 · Projects > Social Media > Authentication & Identity > Google Sign-In (OIDC) — OIDC'de state ve nonce nedir, farkları nedir?",
+                  "Item #11538 · System Design Drills > HTTP Status Codes — 301 Moved Permanently"
+                ]
+              }
+            ]
+          },
+          {
             "id": "sd14-dr13",
             "tag": "drills",
             "text": "Kaanki 'System Design Drills (Reverse)' domain'i — HTTP Status Codes (23 item) testini çöz",
@@ -2093,10 +2080,29 @@
             "meta": "15 dk"
           },
           {
+            "id": "sd06-st2",
+            "tag": "kaanki",
+            "text": "Kaanki 'System Design' domain'inde Yıldızlı (Starred) item'lardan 25 tanesini sadece oku (test yok · Tur 1: 50/340)",
+            "meta": "15 dk"
+          },
+          {
+            "tag": "kaanki",
+            "id": "sd-ek-net",
+            "text": "Hafif Ek Okuma (1/11 · 23 item): Kaanki 'Networking' domain'indeki 4 topic'i (23 item) sadece oku (test yok)",
+            "meta": "12 dk"
+          },
+          {
             "id": "sd19-dr17",
             "tag": "drills",
             "text": "Kaanki 'System Design Drills (Reverse)' domain'i — HTTP Status Codes (23 item) testini çöz",
             "meta": "10–15 dk"
+          },
+          {
+            "id": "sd03-sdl",
+            "tag": "decision",
+            "text": "system-design-lab için Kaanki-Cloud ve Freeway Rat'taki gibi deployment-plan.html çıkar ve projenin tamamlanıp deploy edileceği çalışma modeline karar ver",
+            "meta": "Proje kararı",
+            "agentPrompt": "C:\\Users\\ksvs\\Desktop\\masaüstü\\Projects\\system-design-lab projesini kod ve test seviyesinde incele (açık bug veya deploy eksiği varsa tespit et). Ardından Kaanki-Cloud ve Freeway Rat'taki deployment-plan.html formatıyla birebir aynı koyu temalı deployment-plan.html dosyasını oluştur; projenin hızlıca tamamlanıp deploy edilmesi için kalan adımları ve çalışma modeli seçeneklerini çıkar."
           }
         ]
       },
