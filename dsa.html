@@ -492,6 +492,8 @@
     .sync-pill.warn:hover { filter: brightness(1.1); }
     .create-test-btn.is-launch { border-color: rgba(245,158,11,0.5); color: var(--amber); background: var(--amber-bg); }
     .create-test-btn.is-launch:hover:not(:disabled) { filter: brightness(1.12); }
+    .create-test-btn.is-open { border-color: rgba(34,197,94,0.5); color: var(--green); background: var(--green-bg); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+    .create-test-btn.is-open:hover { filter: brightness(1.12); }
 
     @media (max-width: 1120px) {
       .day-row { grid-template-columns: 190px 1fr; }
@@ -524,6 +526,7 @@
 
       <div class="actions">
         <span id="syncStatus" class="sync-pill">Bağlanıyor…</span>
+        <a id="localDsaLink" class="sync-pill ok hidden" href="http://127.0.0.1:8790/" target="_blank" rel="noopener" title="Yerel DSALab (127.0.0.1:8790) bağlı — yeni sekmede aç">⚡ DSALab Aç ↗</a>
         <button id="localDsaBtn" type="button" class="sync-pill hidden" title="Yerel DSALab (127.0.0.1:8790) bağlantı durumu"></button>
         <a id="linkRouter" class="btn-link" href="./" title="Günlük · Genel · Uzun Vade Planlara Dön">← Planlar</a>
         <a id="linkOtherPlan" class="btn-link" href="sd.html" target="_blank" rel="noopener" title="System Design Plan Panelini Yeni Sekmede Aç">🏛️ SD Plan ↗</a>
@@ -6984,13 +6987,41 @@
       return data;
     }
 
+    const creatingTaskIds = new Set();
+
+    function findActivePracticeByName(name) {
+      if (!name || !homeData || !homeData.session || !Array.isArray(homeData.session.practices)) return null;
+      const target = String(name).trim().toLowerCase();
+      return homeData.session.practices.find(p =>
+        p && !p.archived && !p.completed && String(p.name || "").trim().toLowerCase() === target
+      ) || null;
+    }
+
+    function openPendingDsaTab() {
+      try {
+        const win = window.open("about:blank", "_blank");
+        if (win && win.document) {
+          win.document.title = "DSALab · Test Oluşturuluyor…";
+          win.document.body.style.cssText = "margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#070b16;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;text-align:center;padding:24px;";
+          win.document.body.innerHTML = "<div><div style='font-size:1.25rem;font-weight:700;margin-bottom:8px;'>⚡ Test oluşturuluyor…</div><div style='color:#94a3b8;font-size:0.95rem;'>Hazır olunca DSALab (127.0.0.1:8790) otomatik açılacak.</div></div>";
+        }
+        return win;
+      } catch {
+        return null;
+      }
+    }
+
     async function createRedListPractices(btn, baseName = "Kırmızı Liste") {
+      if (creatingTaskIds.has("__red__")) return;
       const slots = resolveRedListReadySlots();
       const chunks = chunkRedListSlots(slots);
       if (!chunks.length) return;
       const origLabel = btn.textContent;
+      creatingTaskIds.add("__red__");
       btn.disabled = true;
+      const popup = openPendingDsaTab();
       try {
+        let lastResp = null;
         for (let i = 0; i < chunks.length; i++) {
           const chunk = chunks[i];
           btn.textContent = chunks.length > 1 ? `Kuruluyor ${i + 1}/${chunks.length}…` : "Kuruluyor…";
@@ -7002,7 +7033,7 @@
           const name = chunks.length > 1
             ? `${baseName} #${i + 1}/${chunks.length} (${chunk.length}x${reps})`
             : `${baseName} (${chunk.length}x${reps})`;
-          await postCreatePractice({
+          lastResp = await postCreatePractice({
             track,
             name,
             level: "easy",
@@ -7011,12 +7042,17 @@
             questionTypeIds
           });
         }
-        btn.textContent = chunks.length > 1 ? `✓ ${chunks.length} Test Kuruldu` : "✓ Oluşturuldu";
-        setTimeout(() => { window.open(APP_URL, "_blank"); }, 350);
+        if (lastResp && lastResp.home) homeData = lastResp.home;
+        if (popup && !popup.closed) popup.location.replace(APP_URL);
+        renderActiveWeek();
+        renderAnalytics();
       } catch (err) {
+        if (popup && !popup.closed) { try { popup.close(); } catch {} }
         alert("Kırmızı liste testi kurulamadı: " + err.message);
         btn.disabled = false;
         btn.textContent = origLabel;
+      } finally {
+        creatingTaskIds.delete("__red__");
       }
     }
 
@@ -7047,19 +7083,27 @@
         level,
         reps,
         name: t.practiceSpec.name,
+        existingPractice: findActivePracticeByName(t.practiceSpec.name),
         slots
       };
     }
 
     async function createPracticeForTask(t, btn) {
+      if (creatingTaskIds.has(t.id)) return;
       const act = resolveCreateAction(t);
       if (!act || !act.canCreate) return;
+      if (act.existingPractice) {
+        window.open(APP_URL, "_blank", "noopener");
+        return;
+      }
+      creatingTaskIds.add(t.id);
       btn.disabled = true;
       btn.textContent = "Kuruluyor…";
+      const popup = openPendingDsaTab();
       try {
         const techniqueIds = [...new Set(act.slots.map(s => s.techniqueId))];
         const questionTypeIds = act.slots.map(s => s.techniqueId + ":" + s.questionTypeId);
-        await postCreatePractice({
+        const resp = await postCreatePractice({
           track: "amazon",
           name: act.name,
           level: act.level,
@@ -7067,12 +7111,16 @@
           techniqueIds,
           questionTypeIds
         });
-        btn.textContent = "✓ Oluşturuldu";
-        setTimeout(() => { window.open(APP_URL, "_blank"); }, 350);
+        if (resp && resp.home) homeData = resp.home;
+        if (popup && !popup.closed) popup.location.replace(APP_URL);
+        renderActiveWeek();
       } catch (err) {
+        if (popup && !popup.closed) { try { popup.close(); } catch {} }
         alert("Test kurulamadı: " + err.message);
         btn.disabled = false;
-        btn.textContent = "⚡ Test Kur";
+        btn.textContent = t.splitPart === 1 ? "⚡ 5'li Test Kur" : "⚡ Test Kur";
+      } finally {
+        creatingTaskIds.delete(t.id);
       }
     }
 
@@ -7080,31 +7128,38 @@
     let localDsaChecked = false;
     let localDsaChecking = false;
     let localDsaLaunching = false;
+    let localDsaConsecFails = 0;
     let lastLocalDsaProbeAt = 0;
     let localDsaPollTimer = null;
 
     function updateLocalDsaUi() {
       const btn = document.getElementById("localDsaBtn");
-      if (!btn) return;
+      const link = document.getElementById("localDsaLink");
+      if (!btn || !link) return;
       if (IS_MOBILE) {
         btn.classList.add("hidden");
+        link.classList.add("hidden");
         return;
       }
-      btn.classList.remove("hidden");
+      link.href = APP_URL;
       if (localDsaOnline && homeData) {
-        btn.className = "sync-pill ok";
-        btn.textContent = "⚡ DSALab Bağlı";
-        btn.title = "Yerel DSALab (127.0.0.1:8790) bağlı — tıklayarak DSALab'ı aç";
-        btn.style.cursor = "pointer";
+        link.classList.remove("hidden");
+        btn.classList.add("hidden");
       } else if (localDsaLaunching) {
+        link.classList.add("hidden");
+        btn.classList.remove("hidden");
         btn.className = "sync-pill warn";
         btn.textContent = "⏳ DSALab Başlatılıyor…";
         btn.title = "dsalab://start tetiklendi, sunucunun açılması bekleniyor…";
-      } else if (localDsaChecking && !localDsaChecked) {
+      } else if (!localDsaChecked) {
+        link.classList.add("hidden");
+        btn.classList.remove("hidden");
         btn.className = "sync-pill local";
-        btn.textContent = "DSALab kontrol…";
+        btn.textContent = "⏳ DSALab kontrol…";
         btn.title = "Yerel DSALab sunucusu (127.0.0.1:8790) kontrol ediliyor…";
       } else {
+        link.classList.add("hidden");
+        btn.classList.remove("hidden");
         btn.className = "sync-pill warn";
         btn.textContent = "▶ DSALab'ı Başlat";
         btn.title = "Test kurmak için yerel DSALab kapalı — tıklayarak dsalab://start ile başlatıp bağlan";
@@ -7112,7 +7167,7 @@
     }
 
     async function syncLocalDsaLab(force = false) {
-      if (IS_MOBILE || localDsaChecking) return localDsaOnline && !!homeData;
+      if (IS_MOBILE || localDsaChecking || creatingTaskIds.size > 0) return localDsaOnline && !!homeData;
       const now = Date.now();
       if (!force && localDsaOnline && homeData && now - lastLocalDsaProbeAt < 5000) return true;
       lastLocalDsaProbeAt = now;
@@ -7120,14 +7175,15 @@
       updateLocalDsaUi();
       let connected = false;
       try {
-        const planRes = await fetchWithTimeout(`${API_BASE}/api/plan-state`, { cache: "no-store" }, 4500);
+        const planRes = await fetchWithTimeout(`${API_BASE}/api/plan-state`, { cache: "no-store" }, 8000);
         if (planRes.ok) {
           const d = await planRes.json();
           if (d?.ok) {
             localDsaOnline = true;
+            localDsaConsecFails = 0;
             if (d.redList) redList = d.redList;
             if (d.analytics) analytics = d.analytics;
-            const homeRes = await fetchWithTimeout(`${API_BASE}/api/home`, { cache: "no-store" }, 10000);
+            const homeRes = await fetchWithTimeout(`${API_BASE}/api/home`, { cache: "no-store" }, 12000);
             if (homeRes.ok) {
               const h = await homeRes.json();
               if (h?.ok) {
@@ -7137,13 +7193,23 @@
             }
           }
         }
-      } catch {
-        localDsaOnline = false;
+      } catch (err) {
+        const isTimeout = err && err.name === "AbortError";
+        if (localDsaOnline && homeData && isTimeout) {
+          /* Server is busy building/compiling; keep online state rather than flashing offline */
+          connected = true;
+        } else {
+          localDsaConsecFails++;
+          if (!localDsaOnline || localDsaConsecFails >= 2 || !isTimeout) {
+            localDsaOnline = false;
+          }
+        }
       } finally {
         localDsaChecked = true;
         localDsaChecking = false;
         if (connected) {
           localDsaLaunching = false;
+          localDsaConsecFails = 0;
           if (localDsaPollTimer) { clearInterval(localDsaPollTimer); localDsaPollTimer = null; }
         }
         updateLocalDsaUi();
@@ -7527,10 +7593,21 @@
       const act = resolveCreateAction(t);
       let createBtnHtml = "";
       if (act) {
-        const btnText = t.splitPart === 1 ? "⚡ 5'li Test Kur" : "⚡ Test Kur";
-        createBtnHtml = act.canCreate
-          ? `<button type="button" class="create-test-btn" data-create-test="${t.id}" title="Amazon tarafında ${act.reps}x${act.total} test oluştur">${btnText}</button>`
-          : `<button type="button" class="create-test-btn" disabled title="Havuz hazır: ${act.readyCount}/${act.total} soru türü — önce 🤖 AGENT ile havuz üret">Havuz ${act.readyCount}/${act.total}</button>`;
+        if (creatingTaskIds.has(t.id)) {
+          createBtnHtml = `<button type="button" class="create-test-btn" disabled>⏳ Kuruluyor…</button>`;
+        } else if (act.existingPractice) {
+          createBtnHtml = `<a class="create-test-btn is-open" href="${escapeHtml(APP_URL)}" target="_blank" rel="noopener" title="Bu test (${escapeHtml(act.existingPractice.practiceId)} · ${act.existingPractice.questionCount} soru) DSALab'da zaten hazır — açmak için tıkla">🚀 DSALab'da Aç (${act.existingPractice.questionCount} soru) ↗</a>`;
+        } else {
+          const btnText = t.splitPart === 1 ? "⚡ 5'li Test Kur" : "⚡ Test Kur";
+          createBtnHtml = act.canCreate
+            ? `<button type="button" class="create-test-btn" data-create-test="${t.id}" title="Amazon tarafında ${act.reps}x${act.total} test oluştur">${btnText}</button>`
+            : `<button type="button" class="create-test-btn" disabled title="Havuz hazır: ${act.readyCount}/${act.total} soru türü — önce 🤖 AGENT ile havuz üret">Havuz ${act.readyCount}/${act.total}</button>`;
+        }
+      } else if (t.splitOf && localDsaOnline && homeData) {
+        const part1Practice = findActivePracticeByName(t.splitOf.packLabel);
+        if (part1Practice) {
+          createBtnHtml = `<a class="create-test-btn is-open" href="${escapeHtml(APP_URL)}" target="_blank" rel="noopener" title="${escapeHtml(part1Practice.practiceId)} pratiğine DSALab'dan devam et">🚀 Devam Et ↗</a>`;
+        }
       } else if (t.tag === "red" && localDsaOnline && homeData) {
         const redSlots = resolveRedListReadySlots();
         const chunks = chunkRedListSlots(redSlots);
@@ -7545,7 +7622,7 @@
       } else if (!IS_MOBILE && (t.practiceSpec || t.tag === "red")) {
         if (localDsaLaunching) {
           createBtnHtml = `<button type="button" class="create-test-btn is-launch" disabled title="Yerel DSALab başlatılıyor…">⏳ DSALab başlatılıyor…</button>`;
-        } else if (localDsaChecking && !localDsaChecked) {
+        } else if (!localDsaChecked) {
           createBtnHtml = `<button type="button" class="create-test-btn" disabled title="Yerel DSALab (127.0.0.1:8790) kontrol ediliyor…">⏳ DSALab…</button>`;
         } else {
           createBtnHtml = `<button type="button" class="create-test-btn is-launch" data-launch-dsalab="1" title="Test kurmak için yerel DSALab sunucusu gerekli — tıkla, dsalab://start ile başlatıp bağlan">▶ DSALab'ı Başlat</button>`;
